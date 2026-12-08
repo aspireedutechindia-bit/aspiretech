@@ -1,0 +1,171 @@
+import { ArrowRight, CalendarDays, Info } from "lucide-react";
+import Link from "next/link";
+
+import { RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { CtaBand } from "@/components/sections/cta-band";
+import { FaqSection } from "@/components/sections/faq-section";
+import { IncludedAndAudience, ProcessSteps } from "@/components/sections/inner/blocks";
+import { PageHero } from "@/components/sections/inner/page-hero";
+import { SectionHeading } from "@/components/shared/section-heading";
+import { getProgramme, programmes } from "@/data/admissions";
+
+/** Shared layout for the admission programme pages (MBA, engineering, medical, other). */
+export function ProgrammePage({ slug }: { slug: string }) {
+  const p = getProgramme(slug);
+  const others = programmes.filter((o) => o.slug !== slug);
+
+  return (
+    <>
+      <PageHero
+        crumbs={[
+          { name: "Admission Counselling", path: "/admission-counselling/" },
+          { name: p.label, path: p.href },
+        ]}
+        eyebrow="Admission guidance · Pune & Mumbai"
+        title={p.title}
+        intro={p.heroIntro}
+        image={p.image}
+      >
+        <ul aria-label="Exams and processes covered" className="mt-8 flex flex-wrap gap-2">
+          {p.exams.map((e) => (
+            <li
+              key={e}
+              className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-ink"
+            >
+              {e}
+            </li>
+          ))}
+        </ul>
+      </PageHero>
+
+      {/* Overview + eligibility */}
+      <section aria-labelledby="overview-title" className="section">
+        <div className="container-page grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+          <div>
+            <SectionHeading id="overview-title" eyebrow="Overview" title="How admission works" />
+            <div className="prose-body mt-6">
+              {p.overview.map((para) => (
+                <p key={para.slice(0, 32)}>{para}</p>
+              ))}
+            </div>
+          </div>
+          <div className="self-start rounded-3xl border border-line bg-white p-8 shadow-soft md:p-10">
+            <h3 className="font-sans text-lg font-bold">Eligibility at a glance</h3>
+            <ul className="mt-6 space-y-4">
+              {p.eligibility.map((e) => (
+                <li key={e} className="flex gap-3 leading-relaxed text-ink">
+                  <span
+                    aria-hidden
+                    className="mt-2.5 size-1.5 shrink-0 rounded-full bg-saffron-500"
+                  />
+                  {e}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-7 flex gap-2.5 rounded-2xl bg-brand-50 p-4 text-sm text-brand-800">
+              <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+              Rules change every year. We check the latest official notices with you before every
+              step.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {p.courses && (
+        <section aria-labelledby="courses-title" className="section bg-white">
+          <div className="container-page">
+            <SectionHeading id="courses-title" eyebrow="Courses" title="Courses we guide you for" />
+            <RevealGroup as="ul" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {p.courses.map((c) => (
+                <RevealItem
+                  as="li"
+                  key={c.title}
+                  className="rounded-3xl border border-line bg-paper p-6"
+                >
+                  <h3 className="font-sans text-base font-bold">{c.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{c.text}</p>
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </div>
+        </section>
+      )}
+
+      <ProcessSteps
+        id="steps-title"
+        eyebrow="How we guide you"
+        title="Step by step, from scores to seat"
+        steps={p.steps}
+        className={p.courses ? undefined : "bg-white"}
+      />
+
+      {/* Typical timeline */}
+      <section
+        aria-labelledby="timeline-title"
+        className={p.courses ? "section bg-white" : "section"}
+      >
+        <div className="container-page">
+          <SectionHeading
+            id="timeline-title"
+            eyebrow="Key dates"
+            title="A typical admission year"
+            intro="Exact dates change every year and are announced in official notices — we track them for you so nothing is missed."
+          />
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {p.timeline.map((t) => (
+              <li key={t.when} className="rounded-3xl border border-line bg-white p-6 shadow-soft">
+                <p className="flex items-center gap-2 text-sm font-bold text-brand-600">
+                  <CalendarDays className="size-4" aria-hidden />
+                  {t.when}
+                </p>
+                <p className="mt-2 font-semibold text-ink">{t.what}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <IncludedAndAudience included={p.included} audience={p.audience} />
+
+      {/* Other programmes */}
+      <section aria-labelledby="more-title" className="section">
+        <div className="container-page">
+          <SectionHeading
+            id="more-title"
+            eyebrow="Explore more"
+            title="Other admissions we guide"
+          />
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link
+                  href={o.href}
+                  className="group flex h-full flex-col rounded-3xl border border-line bg-white p-6 shadow-soft transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-lift"
+                >
+                  <span className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                    <o.icon className="size-5" aria-hidden />
+                  </span>
+                  <span className="mt-5 font-sans text-lg font-bold text-ink">{o.label}</span>
+                  <span className="mt-1.5 text-sm leading-relaxed text-ink-soft">{o.summary}</span>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-600">
+                    Learn more
+                    <ArrowRight
+                      className="size-4 transition-transform group-hover:translate-x-1"
+                      aria-hidden
+                    />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <FaqSection faqs={p.faqs} title={`${p.label} admission FAQs`} className="bg-white" />
+      <CtaBand
+        title="Talk to an admission counsellor — free"
+        text="Share your scores and goals, and we'll help you plan the right colleges and every step of the admission process."
+      />
+    </>
+  );
+}

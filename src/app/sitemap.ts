@@ -1,0 +1,32 @@
+import type { MetadataRoute } from "next";
+
+import { programmes } from "@/data/admissions";
+import { caseStudies } from "@/data/case-studies";
+import { site } from "@/data/site";
+
+export const dynamic = "force-static";
+
+const routes: { path: string; priority: number }[] = [
+  { path: "/", priority: 1 },
+  { path: "/about-us/", priority: 0.8 },
+  { path: "/admission-counselling/", priority: 0.95 },
+  ...programmes.map((p) => ({ path: p.href, priority: 0.9 })),
+  { path: "/test-prep/", priority: 0.8 },
+  { path: "/sat-preparation/", priority: 0.8 },
+  { path: "/gre-preparation/", priority: 0.8 },
+  { path: "/gmat-preparation/", priority: 0.8 },
+  { path: "/study-abroad/", priority: 0.8 },
+  { path: "/case-studies/", priority: 0.7 },
+  { path: "/contact/", priority: 0.8 },
+  ...caseStudies.map((c) => ({ path: c.href, priority: 0.5 })),
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+  return routes.map((r) => ({
+    url: `${site.url}${r.path}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: r.priority,
+  }));
+}

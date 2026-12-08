@@ -1,0 +1,6 @@
+.next
+out
+node_modules
+public/images
+src/lib/image-manifest.json
+package-lock.json

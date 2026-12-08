@@ -1,0 +1,218 @@
+{
+  "about-classroom": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQAgCdASoQAAwAA4BaJYwAD49w9nYBgh7Z7cAA/vT9zMwFeyJemC8C57CVbcHwgP0dWsFGl0lbd323pPW7tn35BbQdbnuutdS0kUfHPD9vJXpYZvj83KUYL7FIgdrq6KMG6bUzBUOvpoMVygAAAA=="
+  },
+  "admission-counselling": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoQAAwAA4BaJZwC7AD6d86PBqyJAAD+7SAlNOOGldyXC+EOYAQNVqyWCt3LV4K9MLdYotE77JdNL2IrPIkA0sj1V38kjqRDlodht0kuaHywNUpjJdJ4OxEWnAArr2AA"
+  },
+  "case-neha-gre": {
+    "width": 580,
+    "height": 435,
+    "widths": [
+      400,
+      580
+    ],
+    "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQAgCdASoQAAwAA4BaJYgCdAYuHvs0GoCsQ4AA/tGBJE1rRbn4oREyVQIre/rZZa9+ifematFUEX3PikeO03z9BlFKOtM7GKtzOdFrSabM+J7uhXVm5ORNY8OcKFBJ5fBGb9XoPp+yzqAA"
+  },
+  "case-priya-sat": {
+    "width": 580,
+    "height": 435,
+    "widths": [
+      400,
+      580
+    ],
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQAgCdASoQAAwAA4BaJQBdgUoAJAxET5UAAP71BLuWdOM5xZTdxUBhnl7VWcPTMXv3XRTKtU7mODRXsNFDdCdcO4r+mxaZVef/RarrbqmkNormT2/9zLg8QlymATBuOA2U0YLusJaAAA=="
+  },
+  "case-rohan-gmat": {
+    "width": 580,
+    "height": 435,
+    "widths": [
+      400,
+      580
+    ],
+    "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoQAAwAA4BaJZwC7AYvrng+/NMlBNQA/u3pg81KS7WNvKtM4kIKdLU0zffecgns5upCXV35JymNVy6MgZlb11dPJ6BZkN+S7kMnfU3J/1dhWMEeLbEx4DxGfUaMrgAA"
+  },
+  "country-australia": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAkAA4BaJbACdAERASipAAD+J4ByIWXw6rtrhEzLnDTBeI2d5zSnXg2Vt9zi9vkpt0V7cK/yeuAXEHAG3R8OrtQveGVBqwAAAA=="
+  },
+  "country-canada": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAkAA4BaJZgCdAEPh9r2T2wAAP7n9xbE9HgjnXk0ahM8xbTKprjkeojvh5PyogtvcN18D+WgIRzErZXKfvH4wA/uC65LkPynMtlAAAA="
+  },
+  "country-uk": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAkAA4BaJQBOgCH4nPuFhIAA/uI8nYC6+20G7ytYoJXEkG2kHVY9vXefuFsEnjK8kPv85ok5LBdVhRgJ12H/pI5wFNJlbqRz3okQnZBeRMjgAAA="
+  },
+  "country-usa": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQAAkAA4BaJZACdH8AE72e7BAaPAAA/nhng6mO39nNCRPjAC9uYp2q/OKZDdcY2o7IABnP7Ua6m1oM9/Tr/d2+EmZSVUhhCMKiObNZVgFD93fMwgQAAA=="
+  },
+  "gmat-blocks": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAwAA4BaJbACdAEOe1rpIAD+52wJmUGRUFKh9VyMEOYPUsajuN7X8lm2dv8HLSn1PhffX+7TezB9AAA="
+  },
+  "gmat-mentoring": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAwAA4BaJZAC7AYv/hnic+wAAP7okmJH3YCY762i1o5179VZqZbtj7xLSJ1eEeTVez+GDwtPXJLgiMaXhilsLKNjvb3M9b7PrHhHyQYBmbOHNgej+gpBwAA="
+  },
+  "gre-mentoring": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAAwAA4BaJQAB8n2CN+yEU6XAAP6t23YvuIOuyaQxq0JWC7RgZiwi/q4ICmYV4ziWmrnQzuia3cM/hMNSTe0LTufAqKvf+EWw0fg2duVrCXmrU6p0D562HM4M4AAA"
+  },
+  "gre-student": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwAgCdASoQAAwAA4BaJYgCdAYwxd144xwAN4QAAPfehhsHbJcqwsvZebY77FJHXD7cdEnJCivTcrjHMLt4ZGO4oD2p/c+Vjdtjc/SnSuBs2FzHU0A6XiYeIuCoJL2YbuJD020WkQoTiJYAAAA="
+  },
+  "hero-counsellors": {
+    "width": 1600,
+    "height": 2014,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JaAC7AB6GnuKgxnXddew5qQAA/vD7asOz+UuJ93nqWTYfk9ipdTyFP05H0wNWtjRARgPJzpoyUVH4fhLjcRzk3J7wHC91UhvK6819E0GP0U79In0Mcr3ANEi2v7uAWX0w8bdhd8rTe5hAhY/nS7X5Gpa/4NMNK4TX+/wYzMyqhYnfv6thSIW8NB37lsYcQAA="
+  },
+  "sat-answer-sheet": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAwAA4BaJYwCw7EXubLHgAAA/qnOBOU+r0vAZlOaNCcsmxhDZVm4rqFvRfZB8VAZMuctHzog4KIhxYqLAAAA"
+  },
+  "sat-mentoring": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoQAAwAA4BaJZwAD4lwKZtJwXGcoAD+8+k/fDUTu7g90Md/bNqkI7OedC8D+YiQdUHr3j6xetyHbDdH7ZeTAWll3dv/tDuVjBzDP7QPru7bWvt6Z+yxxGi2OkTt2mxxxsKgAA=="
+  },
+  "study-abroad-map": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAQCdASoQAAwAA4BaJbACdADR6QjfAAD+7bA3zaOzuMwCtSyvDv+FI9q8IIjRn2v7dmGSDJX+mupcIc9LSMMUQ1/PRBZfO+jnDdM+zE9Ia8cF/LiGoLa0QRwAAA=="
+  },
+  "team-discussion": {
+    "width": 580,
+    "height": 435,
+    "widths": [
+      400,
+      580
+    ],
+    "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQAgCdASoQAAwAA4BaJbACdB2gDYormZCQAP7rt7P46yBB3ptJ8Nd+/ofu0HC0zDbQzc7JZcQw6buFbs2jon+b+gor3tfmBqo7jNU3iHCzLV7ukCbRm6rmK8RMQzddnz5Z1Gi04yQG/sbbdRcznuUTGvaK2AAA"
+  },
+  "test-prep-student": {
+    "width": 1600,
+    "height": 2014,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZACdACLJK/6YGjWMfpdlmkqiAAD0XqnFgp8QXcP735wuojnhCJmORzLzRsqq5HWxVsZqfs7a+nJrmphHLqrQ+nPRsYp7TfoWHpAZ7ZqzMiJwp9UjsOGgFG/8uJKcgkuBmrP0jCObBwIydSUfiu19b3QhSMpeZKE2tPCCmH3b5TAA"
+  },
+  "test-prep-study": {
+    "width": 580,
+    "height": 435,
+    "widths": [
+      400,
+      580
+    ],
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAgCdASoQAAwAA4BaJaACdAYuvs40XPe4AAD+7qE7Ml9YNW0g/J/wGkHfQWyKsfvPNS7uYJh4Av03IdNUOBjHtEWTEUtu6FE3HCJxqpREk7AgnJhMrPbgAAA="
+  }
+}
