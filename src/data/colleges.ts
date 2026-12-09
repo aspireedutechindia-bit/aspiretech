@@ -38,6 +38,8 @@ export type College = {
   route: Route;
   /** Short extra fact, e.g. "Women only". */
   note?: string;
+  /** Shorter name for tight spaces such as the homepage (defaults to `name`). */
+  short?: string;
 };
 
 export type Stream = {
@@ -55,6 +57,8 @@ export type Stream = {
   programmeHref: string;
   intro: string;
   seo: { title: string; description: string };
+  /** Slugs of the colleges shown on the homepage, in order (3 Pune + 3 Mumbai works well). */
+  featured: string[];
   colleges: College[];
 };
 
@@ -68,6 +72,7 @@ const mba: College[] = [
   // Pune
   {
     slug: "sibm-pune",
+    short: "SIBM Pune",
     name: "Symbiosis Institute of Business Management (SIBM), Pune",
     city: "Pune",
     area: "Lavale",
@@ -77,6 +82,7 @@ const mba: College[] = [
   },
   {
     slug: "scmhrd",
+    short: "SCMHRD",
     name: "Symbiosis Centre for Management and Human Resource Development (SCMHRD)",
     city: "Pune",
     area: "Hinjewadi",
@@ -95,6 +101,7 @@ const mba: College[] = [
   },
   {
     slug: "pumba",
+    short: "PUMBA (SPPU)",
     name: "Department of Management Sciences (PUMBA), Savitribai Phule Pune University",
     city: "Pune",
     area: "Ganeshkhind",
@@ -153,6 +160,7 @@ const mba: College[] = [
   // Mumbai
   {
     slug: "jbims",
+    short: "JBIMS",
     name: "Jamnalal Bajaj Institute of Management Studies (JBIMS)",
     city: "Mumbai",
     area: "Churchgate",
@@ -187,6 +195,7 @@ const mba: College[] = [
   },
   {
     slug: "spjimr",
+    short: "SPJIMR",
     name: "S. P. Jain Institute of Management and Research (SPJIMR)",
     city: "Mumbai",
     area: "Andheri West",
@@ -196,6 +205,7 @@ const mba: College[] = [
   },
   {
     slug: "nmims-sbm",
+    short: "NMIMS SBM",
     name: "NMIMS School of Business Management",
     city: "Mumbai",
     area: "Vile Parle West",
@@ -260,6 +270,7 @@ const law: College[] = [
   // Pune
   {
     slug: "ils-law-college",
+    short: "ILS Law College",
     name: "ILS Law College",
     city: "Pune",
     area: "Law College Road",
@@ -268,6 +279,7 @@ const law: College[] = [
   },
   {
     slug: "sls-pune",
+    short: "Symbiosis Law School, Pune",
     name: "Symbiosis Law School (SLS), Pune",
     city: "Pune",
     area: "Viman Nagar",
@@ -277,6 +289,7 @@ const law: College[] = [
   },
   {
     slug: "bv-new-law-college",
+    short: "BV New Law College",
     name: "Bharati Vidyapeeth New Law College",
     city: "Pune",
     area: "Erandwane",
@@ -316,6 +329,7 @@ const law: College[] = [
   // Mumbai
   {
     slug: "glc-mumbai",
+    short: "Government Law College",
     name: "Government Law College (GLC), Mumbai",
     city: "Mumbai",
     area: "Churchgate",
@@ -324,6 +338,7 @@ const law: College[] = [
   },
   {
     slug: "mnlu-mumbai",
+    short: "MNLU Mumbai",
     name: "Maharashtra National Law University (MNLU), Mumbai",
     city: "Mumbai",
     courses: ["BA LLB (Hons)"],
@@ -332,6 +347,7 @@ const law: College[] = [
   },
   {
     slug: "nmims-law",
+    short: "NMIMS School of Law",
     name: "Kirit P. Mehta School of Law, NMIMS",
     city: "Mumbai",
     area: "Vile Parle West",
@@ -387,6 +403,7 @@ const engineering: College[] = [
   // Pune
   {
     slug: "coep",
+    short: "COEP Tech University",
     name: "COEP Technological University",
     city: "Pune",
     area: "Shivajinagar",
@@ -395,6 +412,7 @@ const engineering: College[] = [
   },
   {
     slug: "pict",
+    short: "PICT",
     name: "Pune Institute of Computer Technology (PICT)",
     city: "Pune",
     area: "Dhankawadi",
@@ -403,6 +421,7 @@ const engineering: College[] = [
   },
   {
     slug: "vit-pune",
+    short: "VIT Pune",
     name: "Vishwakarma Institute of Technology (VIT)",
     city: "Pune",
     area: "Bibwewadi",
@@ -527,6 +546,7 @@ const engineering: College[] = [
   // Mumbai
   {
     slug: "iit-bombay",
+    short: "IIT Bombay",
     name: "Indian Institute of Technology (IIT) Bombay",
     city: "Mumbai",
     area: "Powai",
@@ -545,6 +565,7 @@ const engineering: College[] = [
   },
   {
     slug: "vjti",
+    short: "VJTI",
     name: "Veermata Jijabai Technological Institute (VJTI)",
     city: "Mumbai",
     area: "Matunga",
@@ -553,6 +574,7 @@ const engineering: College[] = [
   },
   {
     slug: "spit",
+    short: "SPIT",
     name: "Sardar Patel Institute of Technology (SPIT)",
     city: "Mumbai",
     area: "Andheri West",
@@ -683,6 +705,7 @@ export const streams: Stream[] = [
       description:
         "List of top MBA, MMS and PGDM colleges in Pune and Mumbai with the entrance exams they use — MAH-CET, CAT, CMAT, SNAP, NMAT and more. Apply for free admission guidance from Aspire EduTech.",
     },
+    featured: ["sibm-pune", "scmhrd", "pumba", "jbims", "nmims-sbm", "spjimr"],
     colleges: mba,
   },
   {
@@ -701,6 +724,14 @@ export const streams: Stream[] = [
       description:
         "List of top law colleges in Pune and Mumbai for 5-year and 3-year LLB, with the entrance exams they use — MH-CET Law, CLAT, SLAT and more. Apply for free admission guidance from Aspire EduTech.",
     },
+    featured: [
+      "ils-law-college",
+      "sls-pune",
+      "bv-new-law-college",
+      "glc-mumbai",
+      "mnlu-mumbai",
+      "nmims-law",
+    ],
     colleges: law,
   },
   {
@@ -719,6 +750,7 @@ export const streams: Stream[] = [
       description:
         "List of top engineering colleges in Pune and Mumbai with the entrance exams they use — MHT-CET, JEE Main, JEE Advanced and more. Apply for free admission guidance from Aspire EduTech.",
     },
+    featured: ["coep", "pict", "vit-pune", "iit-bombay", "vjti", "spit"],
     colleges: engineering,
   },
 ];
@@ -740,6 +772,10 @@ export const findCollege = (slug: string) => {
 /** Exams to show on a college card. */
 export const examsFor = (stream: Stream, c: College) =>
   c.exams && c.exams.length > 0 ? c.exams : c.route === "cap" ? stream.capExams : [];
+
+/** The stream's homepage picks, in the order given by `featured`. */
+export const featuredColleges = (stream: Stream) =>
+  stream.featured.flatMap((slug) => stream.colleges.filter((c) => c.slug === slug));
 
 export const applyHref = (slug?: string) => (slug ? `/apply/?college=${slug}` : "/apply/");
 

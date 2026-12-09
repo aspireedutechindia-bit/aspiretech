@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/sections/cta-band";
 import { FaqSection } from "@/components/sections/faq-section";
 import { AboutPreview } from "@/components/sections/home/about-preview";
+import { CollegesSection } from "@/components/sections/home/colleges-section";
 import { ContactSection } from "@/components/sections/home/contact-section";
 import { Hero } from "@/components/sections/home/hero";
 import { Journey } from "@/components/sections/home/journey";
@@ -34,8 +35,9 @@ export default function HomePage() {
       <Hero />
       <ProgrammeStrip />
       <ServicesGrid />
-      <AboutPreview />
+      <CollegesSection />
       <Journey />
+      <AboutPreview />
       <StatsBand />
       <Testimonials items={testimonials} />
       <FaqSection faqs={homeFaqs} />
