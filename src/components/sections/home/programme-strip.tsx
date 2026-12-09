@@ -18,10 +18,10 @@ export function ProgrammeStrip() {
               Admission guidance for
             </h2>
             <Link
-              href="/admission-counselling/"
-              className="hidden text-sm font-semibold text-brand-600 hover:underline sm:inline"
+              href="/colleges/"
+              className="text-sm font-semibold text-brand-600 hover:underline"
             >
-              How we guide you
+              Browse colleges
             </Link>
           </div>
           <ul className="grid grid-cols-2 gap-px bg-line lg:grid-cols-4">

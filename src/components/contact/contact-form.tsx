@@ -1,17 +1,26 @@
 "use client";
 
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { useId, useState } from "react";
-import { type FieldErrors, type Resolver, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 
+import {
+  FieldError,
+  fieldA11y,
+  Honeypot,
+  lazyResolver,
+  selectClass,
+  SubmitError,
+} from "@/components/forms/form-kit";
 import { WhatsAppIcon } from "@/components/shared/brand-icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { primaryPhone, site, whatsappUrl } from "@/data/site";
+import { site, whatsappUrl } from "@/data/site";
 import type { FormValues } from "@/components/contact/contact-schema";
 import { cn } from "@/lib/utils";
+import { submitToWeb3Forms } from "@/lib/web3forms";
 
 export const interestOptions = [
   "MBA / MMS admission",
@@ -32,25 +41,9 @@ export const locationOptions = [
 /** Validation runs on zod, loaded on demand (first focus/submit) to keep it out of the initial page JS. */
 const loadSchema = () => import("@/components/contact/contact-schema").then((m) => m.contactSchema);
 
-/** Minimal zod → react-hook-form bridge (keeps @hookform/resolvers and zod v3 out of the bundle). */
-const resolver: Resolver<FormValues> = async (values) => {
-  const schema = await loadSchema();
-  const result = schema.safeParse(values);
-  if (result.success) return { values: result.data, errors: {} };
-  const errors: FieldErrors<FormValues> = {};
-  for (const issue of result.error.issues) {
-    const key = issue.path[0] as keyof FormValues;
-    errors[key] ??= { type: issue.code, message: issue.message };
-  }
-  return { values: {}, errors };
-};
+const resolver = lazyResolver<FormValues>(loadSchema);
+
 type Status = "idle" | "success" | "error";
-
-const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
-const isConfigured = ACCESS_KEY.length > 0 && !ACCESS_KEY.startsWith("YOUR_");
-
-const selectClass =
-  "h-12 w-full appearance-none rounded-xl border border-input bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2346536d%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:1.1rem] bg-[right_0.9rem_center] bg-no-repeat px-4 pr-10 text-base text-ink md:text-[0.9375rem] shadow-xs transition-[border-color,box-shadow] outline-none focus-visible:border-brand-500 focus-visible:ring-4 focus-visible:ring-brand-500/15 aria-invalid:border-destructive";
 
 export function ContactForm({
   className,
@@ -83,31 +76,23 @@ export function ContactForm({
 
   const onSubmit = async (values: FormValues) => {
     setStatus("idle");
-    if (!isConfigured) {
-      console.warn("Contact form: set NEXT_PUBLIC_WEB3FORMS_KEY in .env.local and rebuild.");
-      setStatus("error");
-      return;
-    }
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: ACCESS_KEY,
+      await submitToWeb3Forms(
+        {
           subject: `New enquiry: ${values.interest} — ${values.name}`,
-          from_name: `${site.shortName} website`,
-          replyto: values.email,
+          fromName: `${site.shortName} website`,
+          replyTo: values.email,
+          botcheck: values.botcheck,
+        },
+        {
           Name: values.name,
           Phone: values.phone,
           Email: values.email,
           "Interested in": values.interest,
           "Preferred location": values.location,
           Message: values.message || "—",
-          botcheck: values.botcheck,
-        }),
-      });
-      const data = (await res.json()) as { success?: boolean };
-      if (!res.ok || !data.success) throw new Error("Submission failed");
+        },
+      );
       setStatus("success");
       reset();
     } catch {
@@ -115,22 +100,10 @@ export function ContactForm({
     }
   };
 
-  const field = (name: keyof FormValues) => ({
-    id: `${uid}-${name}`,
-    "aria-invalid": errors[name] ? true : undefined,
-    "aria-describedby": errors[name] ? `${uid}-${name}-error` : undefined,
-  });
-
-  const errorText = (name: keyof FormValues) =>
-    errors[name] ? (
-      <p
-        id={`${uid}-${name}-error`}
-        className="mt-1.5 flex items-center gap-1.5 text-sm text-destructive"
-      >
-        <AlertCircle className="size-3.5 shrink-0" aria-hidden />
-        {errors[name]?.message}
-      </p>
-    ) : null;
+  const field = (name: keyof FormValues) => fieldA11y(uid, name, Boolean(errors[name]));
+  const errorText = (name: keyof FormValues) => (
+    <FieldError uid={uid} name={name} message={errors[name]?.message} />
+  );
 
   if (status === "success") {
     return (
@@ -254,42 +227,10 @@ export function ContactForm({
           {errorText("message")}
         </div>
 
-        {/* Honeypot — hidden from people and assistive tech */}
-        <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-          <label htmlFor={`${uid}-botcheck`}>Leave this field empty</label>
-          <input
-            id={`${uid}-botcheck`}
-            tabIndex={-1}
-            autoComplete="off"
-            {...register("botcheck")}
-          />
-        </div>
+        <Honeypot uid={uid} inputProps={register("botcheck")} />
       </div>
 
-      <div aria-live="assertive">
-        {status === "error" && (
-          <div
-            role="alert"
-            className="mt-6 flex gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-ink"
-          >
-            <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden />
-            <p>
-              Sorry, we couldn&apos;t send your message. Please try again, or reach us directly on{" "}
-              <a href={whatsappUrl()} className="font-semibold text-brand-600 underline">
-                WhatsApp
-              </a>{" "}
-              or{" "}
-              <a
-                href={`tel:${primaryPhone.tel}`}
-                className="font-semibold text-brand-600 underline"
-              >
-                {primaryPhone.display}
-              </a>
-              .
-            </p>
-          </div>
-        )}
-      </div>
+      <div aria-live="assertive">{status === "error" && <SubmitError />}</div>
 
       <Button type="submit" size="lg" className="mt-7 w-full" disabled={isSubmitting}>
         {isSubmitting ? (

@@ -91,6 +91,7 @@ export const mainNav: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us/" },
   // "Services" dropdown is rendered between these (see SiteHeader).
+  { label: "Colleges", href: "/colleges/" },
   { label: "Case Studies", href: "/case-studies/" },
   { label: "Contact", href: "/contact/" },
 ];

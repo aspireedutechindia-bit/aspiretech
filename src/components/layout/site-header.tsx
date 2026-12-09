@@ -16,7 +16,7 @@ const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname.startsWith(href);
 
 const linkClass =
-  "relative inline-flex h-10 items-center rounded-full px-3.5 text-[0.9375rem] font-medium text-ink/80 transition-colors hover:text-ink aria-[current=page]:text-brand-600 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3.5 aria-[current=page]:after:bottom-1 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-saffron-500";
+  "relative inline-flex h-10 items-center rounded-full px-2.5 text-sm font-medium whitespace-nowrap xl:px-3.5 xl:text-[0.9375rem] text-ink/80 transition-colors hover:text-ink aria-[current=page]:text-brand-600 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-2.5 xl:aria-[current=page]:after:inset-x-3.5 aria-[current=page]:after:bottom-1 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-saffron-500";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -84,7 +84,9 @@ export function SiteHeader() {
           </a>
           <Button asChild size="default" className="hidden sm:inline-flex">
             <Link href={bookingHref}>
-              Book Free Counselling
+              {/* Shorter label where the full menu and button share a narrow row (1024–1279px). */}
+              <span className="lg:hidden xl:inline">Book Free Counselling</span>
+              <span className="hidden lg:inline xl:hidden">Book Free Session</span>
               <ArrowRight className="transition-transform group-hover/button:translate-x-0.5" />
             </Link>
           </Button>
@@ -160,7 +162,7 @@ function ServicesMenu({ active }: { active: boolean }) {
           setOpen((o) => !o);
         }}
         className={cn(
-          "inline-flex h-10 items-center gap-1 rounded-full px-3.5 text-[0.9375rem] font-medium text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink aria-expanded:bg-ink/5 aria-expanded:text-ink",
+          "inline-flex h-10 items-center gap-1 rounded-full px-2.5 text-sm font-medium whitespace-nowrap text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink aria-expanded:bg-ink/5 aria-expanded:text-ink xl:px-3.5 xl:text-[0.9375rem]",
           active && "text-brand-600",
         )}
       >

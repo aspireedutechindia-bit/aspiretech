@@ -15,12 +15,22 @@ type Props = {
   title: string;
   intro: string;
   image?: ImageRef;
+  /** Main button; defaults to "Book Free Counselling". */
+  primaryCta?: { label: string; href: string };
   /** Extra content under the CTAs (e.g. fact chips). */
   children?: React.ReactNode;
 };
 
 /** Inner-page hero: visible breadcrumb + BreadcrumbList JSON-LD, H1, CTAs, optional photo. */
-export function PageHero({ crumbs, eyebrow, title, intro, image, children }: Props) {
+export function PageHero({
+  crumbs,
+  eyebrow,
+  title,
+  intro,
+  image,
+  primaryCta = { label: "Book Free Counselling", href: bookingHref },
+  children,
+}: Props) {
   return (
     <section aria-labelledby="page-title" className="mesh-bg relative overflow-hidden">
       <JsonLd data={breadcrumbSchema(crumbs)} />
@@ -60,8 +70,8 @@ export function PageHero({ crumbs, eyebrow, title, intro, image, children }: Pro
           <p className="mt-6 max-w-2xl text-lead text-ink-soft">{intro}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <Link href={bookingHref}>
-                Book Free Counselling
+              <Link href={primaryCta.href}>
+                {primaryCta.label}
                 <ArrowRight className="transition-transform group-hover/button:translate-x-0.5" />
               </Link>
             </Button>

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { programmes } from "@/data/admissions";
+import { streams } from "@/data/colleges";
 import { caseStudies } from "@/data/case-studies";
 import { site } from "@/data/site";
 
@@ -11,6 +12,9 @@ const routes: { path: string; priority: number }[] = [
   { path: "/about-us/", priority: 0.8 },
   { path: "/admission-counselling/", priority: 0.95 },
   ...programmes.map((p) => ({ path: p.href, priority: 0.9 })),
+  { path: "/colleges/", priority: 0.9 },
+  ...streams.map((s) => ({ path: s.href, priority: 0.9 })),
+  { path: "/apply/", priority: 0.7 },
   { path: "/test-prep/", priority: 0.8 },
   { path: "/sat-preparation/", priority: 0.8 },
   { path: "/gre-preparation/", priority: 0.8 },

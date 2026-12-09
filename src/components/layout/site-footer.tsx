@@ -55,7 +55,7 @@ export function SiteFooter() {
         <nav aria-label="Quick links">
           <p className={heading}>Quick links</p>
           <ul className="mt-5 space-y-3 text-sm">
-            {mainNav.map((l) => (
+            {[...mainNav, { label: "Apply for admission", href: "/apply/" }].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={link}>
                   {l.label}

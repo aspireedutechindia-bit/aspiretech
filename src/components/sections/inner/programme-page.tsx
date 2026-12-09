@@ -8,11 +8,13 @@ import { IncludedAndAudience, ProcessSteps } from "@/components/sections/inner/b
 import { PageHero } from "@/components/sections/inner/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { getProgramme, programmes } from "@/data/admissions";
+import { streams } from "@/data/colleges";
 
 /** Shared layout for the admission programme pages (MBA, engineering, medical, other). */
 export function ProgrammePage({ slug }: { slug: string }) {
   const p = getProgramme(slug);
   const others = programmes.filter((o) => o.slug !== slug);
+  const collegeList = streams.find((s) => s.programmeHref === p.href);
 
   return (
     <>
@@ -48,6 +50,29 @@ export function ProgrammePage({ slug }: { slug: string }) {
                 <p key={para.slice(0, 32)}>{para}</p>
               ))}
             </div>
+            {collegeList && (
+              <Link
+                href={collegeList.href}
+                className="group mt-8 flex items-center gap-4 rounded-2xl border border-line bg-white p-4 pr-5 shadow-soft transition-shadow hover:shadow-lift"
+              >
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-saffron-100 text-saffron-700">
+                  <collegeList.icon className="size-5" aria-hidden />
+                </span>
+                <span className="flex-1">
+                  <span className="block font-semibold text-ink">
+                    Browse {collegeList.noun} colleges in Pune &amp; Mumbai
+                  </span>
+                  <span className="block text-sm text-ink-soft">
+                    {collegeList.colleges.length} colleges, with the exams each one uses — and apply
+                    online
+                  </span>
+                </span>
+                <ArrowRight
+                  className="size-5 text-brand-600 transition-transform group-hover:translate-x-1"
+                  aria-hidden
+                />
+              </Link>
+            )}
           </div>
           <div className="self-start rounded-3xl border border-line bg-white p-8 shadow-soft md:p-10">
             <h3 className="font-sans text-lg font-bold">Eligibility at a glance</h3>

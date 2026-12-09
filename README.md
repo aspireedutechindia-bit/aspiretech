@@ -42,6 +42,7 @@ All text and data live in **`src/data/`** — you rarely need to touch the page 
 | Phone numbers, email, address, WhatsApp, Instagram, map, office hours, homepage stats | `src/data/site.ts`         |
 | Service cards, "why choose us", journey steps, About-page lists, values               | `src/data/services.ts`     |
 | Admission programmes (MBA, engineering, medical, other): exams, steps, dates, FAQs    | `src/data/admissions.ts`   |
+| College lists (MBA, law, engineering) shown on /colleges/ and in the apply form       | `src/data/colleges.ts`     |
 | Services menu entries (header, mobile menu, footer)                                   | `src/data/nav.ts`          |
 | SAT / GRE / GMAT exam format, scoring, coaching details                               | `src/data/exams.ts`        |
 | Study-abroad countries                                                                | `src/data/countries.ts`    |

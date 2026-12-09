@@ -49,7 +49,7 @@ export const admissionFaqs: Faq[] = [
   },
   {
     q: "Which colleges do you help with?",
-    a: "We focus on colleges in Pune and Mumbai — government, aided, private and university-run — and shortlist the ones that fit your score, course, budget and preferences.",
+    a: "We focus on colleges in Pune and Mumbai — government, aided, private and university-run — and shortlist the ones that fit your score, course, budget and preferences. You can browse our lists of MBA, law and engineering colleges on the Colleges page and apply online.",
   },
   homeFaqs[2]!,
   homeFaqs[3]!,
