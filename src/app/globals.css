@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* dark: utilities apply inside the admin when its dark theme is on (the public site is light only). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ------------------------------------------------------------------
    Design tokens — "Departure Board"
    Brand colours are sampled from the Aspire logo:
@@ -342,4 +345,41 @@
     background-repeat: repeat-x;
     background-position: center;
   }
+}
+
+/* ------------------------------------------------------------------
+   Admin dark theme (src/app/admin/layout.tsx adds .dark to .admin-theme).
+   The neutrals flip; brand colours stay. Admin-only, the public site is unaffected.
+   ------------------------------------------------------------------ */
+.admin-theme {
+  --admin-canvas: #f5f3ef;
+}
+.admin-theme.dark {
+  color-scheme: dark;
+  --admin-canvas: #0e131b;
+  --color-white: #171d28;
+  --color-paper: #1c2331;
+  --color-sand: #121822;
+  --color-ink: #e8ecf4;
+  --color-ink-soft: #a0abc0;
+  --color-line: #2a3345;
+  --color-brand-50: #1a2840;
+  --color-brand-100: #213354;
+  --input: #364156;
+  --border: #2a3345;
+  --background: var(--admin-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-white);
+  --popover: var(--color-white);
+}
+/* "White" surfaces are dark now, but white text on coloured buttons must stay white. */
+.admin-theme.dark .text-white {
+  color: #fff;
+}
+.admin-theme.dark :is(.text-brand-600, .text-brand-700, .hover\:text-brand-600:hover) {
+  color: var(--color-brand-300);
+}
+.admin-theme.dark ::selection {
+  background: var(--color-brand-700);
+  color: #fff;
 }

@@ -18,6 +18,16 @@ export const leadInputSchema = z.object({
   location: text(120),
   message: text(1500),
   page: text(200),
+  /** Which form on the site: "Apply pop-up", "Contact page" … */
+  formLabel: text(80),
+  /** First touch of the visit (src/lib/traffic-source.ts). */
+  landingPage: text(300),
+  referrer: text(300),
+  utmSource: text(100),
+  utmMedium: text(100),
+  utmCampaign: text(150),
+  /** A Google / Microsoft / Meta ad click id was on the landing page. */
+  adClick: z.optional(z.enum(["google", "microsoft", "meta"])),
   /** Honeypot. Real people never fill it. */
   botcheck: text(200),
 });

@@ -4,11 +4,14 @@ import { exportLeads } from "@/lib/server/leads";
 
 /** CSV download of the leads matching the list's filters. Opens directly in Excel. */
 export async function GET(request: Request) {
-  if (!(await currentAdmin())) return new Response("Not signed in", { status: 401 });
+  const viewer = await currentAdmin();
+  if (!viewer) return new Response("Not signed in", { status: 401 });
+  // The whole list leaves the admin in a download: admins only.
+  if (viewer.role !== "admin") return new Response("Admins only", { status: 403 });
 
   const url = new URL(request.url);
   const filters = readFilters(Object.fromEntries(url.searchParams));
-  const leads = await exportLeads(filters);
+  const leads = await exportLeads(filters, viewer);
 
   const header = [
     "ID",
@@ -26,8 +29,19 @@ export async function GET(request: Request) {
     "Message",
     "Page",
     "Status",
+    "Assigned to",
     "Follow-up",
     "Notes",
+    "Form name",
+    "Source",
+    "Landing page",
+    "Referrer",
+    "UTM source",
+    "UTM medium",
+    "UTM campaign",
+    "Times asked",
+    "Last enquiry",
+    "Also asked about",
   ];
   const rows = leads.map((l) => [
     l.id,
@@ -45,8 +59,19 @@ export async function GET(request: Request) {
     l.message,
     l.page,
     statusLabel(l.status),
+    l.assignee_name ?? "",
     l.follow_up ? formatDate(l.follow_up) : "",
     l.notes,
+    l.form_label,
+    l.source,
+    l.landing_page,
+    l.referrer,
+    l.utm_source,
+    l.utm_medium,
+    l.utm_campaign,
+    l.repeat_count + 1,
+    formatDateTime(l.last_enquiry_at),
+    l.also_asked.join("; "),
   ]);
 
   // BOM so Excel reads UTF-8 (₹, names in Indian scripts); CRLF line ends.

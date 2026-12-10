@@ -187,20 +187,40 @@ Open **https://aspireedutech.in/admin/** and sign in with `ADMIN_EMAIL` / `ADMIN
 crawlers, and every page and download checks the login.
 
 - **Dashboard** — total leads, today, last 7 and 30 days, new (not yet contacted) leads,
-  follow-ups due, and a breakdown by status, course, page and form. Click any number to see
-  those leads.
-- **Leads** — every apply and contact form, newest first. Search by name, phone, email, city,
-  college or notes; filter by status, course, seat type (merit / management quota), form,
+  follow-ups due, unassigned leads, repeat enquiries, and breakdowns by status, source,
+  counsellor, course, form and landing page. Click any number to see those leads.
+- **Leads** — every apply and contact form, latest activity first, with the form used
+  ("Apply pop-up", "Contact page" …), the page the visit **landed on** and the **source**
+  (Google, Google Ads, Instagram, Facebook, WhatsApp, YouTube, AI assistant, Referral, Direct).
+  Search and filter by status, course, seat type, form, source, counsellor, repeat enquiries,
   date range or "follow-up due". One tap to **call**, **WhatsApp** or **email** a student.
-- **A lead's page** — all the details they sent, plus **status** (New → Contacted →
-  Counselling booked → Admitted / Not interested), a **follow-up date** and **notes**.
-- **Export CSV** — downloads the leads you are looking at (with the current filters) for
-  Excel or Google Sheets.
+  Admins tick leads and **Assign / update** them to a counsellor in one go.
+- **One lead per phone number** — when the same number sends another form, it is added to that
+  lead's **enquiry history** ("Also asked about: BBA – Symbiosis") instead of becoming a
+  duplicate, and the lead moves back to the top. A lead marked "Not interested" is reopened.
+- **A lead's page** — the details they sent, where they came from, the enquiry history,
+  **status** (New, Not picked, Call back later, Contacted, Interested, Counselling booked,
+  Admitted, Not interested, Wrong number / spam), who it is **assigned to**, a **follow-up
+  date** and **notes**.
+- **Team** (admins) — add counsellors and admins with their own email and password.
+  Counsellors see and update only the leads assigned to them; they can't export, delete or
+  assign. Changing a role, turning off a sign-in or setting a new password signs that person
+  out everywhere. Leads of a removed member become unassigned. Everyone can change their own
+  password under **My account**.
+- **Export CSV** (admins) — downloads the leads you are looking at (with the current filters),
+  including source, campaign tags and counsellor, for Excel or Google Sheets.
+- **Dark mode** and **Refresh** are in the sidebar and header.
 
-Security: after 8 wrong passwords from one address, sign-in is blocked for 15 minutes. The
-login lasts 7 days; **Log out** on shared computers. To change the password, change
-`ADMIN_PASSWORD` in Vercel and redeploy. Spam protection on the forms: a hidden honeypot field,
-and at most 5 enquiries per visitor every 10 minutes.
+Where a lead came from is read from the visit's first page (kept in the browser tab only, no
+cookies): campaign tags (`?utm_source=…`), ad clicks, or the site the visitor came from.
+WhatsApp and many apps send no referrer, so links you share there should carry a tag, e.g.
+`https://aspireedutech.in/mba-admission/?utm_source=whatsapp&utm_campaign=dec-broadcast`.
+
+Security: the **owner** signs in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from Vercel (change the
+password there and redeploy); team passwords are stored only as scrypt hashes. After 8 wrong
+passwords from one address, sign-in is blocked for 15 minutes. A login lasts 7 days; **Log
+out** on shared computers. Spam protection on the forms: a hidden honeypot field, and at most
+5 enquiries per visitor every 10 minutes.
 
 ## 7. After launch: Google
 
@@ -243,7 +263,7 @@ assets/images/          original photos (input for the image optimiser)
 public/                 files copied as-is: logo, og-image, generated images
 scripts/                image optimiser, OG-image generator
 src/app/(site)/         the public pages, one folder per URL (with header and footer)
-src/app/admin/          admin login, dashboard, leads, CSV export
+src/app/admin/          admin login, dashboard, leads, team, account, CSV export
 src/app/api/leads/      receives form submissions and saves them as leads
 src/app/                root layout, 404, sitemap, robots, llms.txt
 src/proxy.ts            sends signed-out visitors from /admin/ to the login page
@@ -255,7 +275,7 @@ src/components/
   shared/ ui/           picture, icons, flags, buttons, inputs, sheet (shadcn/ui)
 src/data/               ALL editable content (see section 2)
 src/lib/                SEO helpers, structured data (JSON-LD), form sending, utilities
-src/lib/server/         server-only: database, leads, admin login
+src/lib/server/         server-only: database, leads, team accounts, sign-in, traffic sources
 ```
 
 ### Performance notes (for developers)

@@ -2,7 +2,16 @@ import { ChevronLeft, ChevronRight, Download, Search, X } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ContactLinks, DbError, PageTitle, StatusBadge } from "@/components/admin/lead-bits";
+import { BulkAssign, BULK_FORM, TickAll } from "@/components/admin/bulk-assign";
+import {
+  AssigneeTag,
+  ContactLinks,
+  DbError,
+  PageTitle,
+  RepeatBadge,
+  SourceTag,
+  StatusBadge,
+} from "@/components/admin/lead-bits";
 import { selectClass } from "@/components/forms/form-kit";
 import { Input } from "@/components/ui/input";
 import {
@@ -12,17 +21,20 @@ import {
   leadForms,
   leadStatuses,
   one,
+  pageName,
   type Params,
   readFilters,
 } from "@/lib/lead-meta";
 import { requireAdmin } from "@/lib/server/auth";
 import { filterOptions, listLeads, PAGE_SIZE } from "@/lib/server/leads";
+import { assignableUsers } from "@/lib/server/users";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Leads" };
 
 export default async function LeadsPage({ searchParams }: { searchParams: Promise<Params> }) {
-  await requireAdmin();
+  const viewer = await requireAdmin();
+  const isAdmin = viewer.role === "admin";
   const sp = await searchParams;
   const filters = readFilters(sp);
   const page = Math.max(1, Number(one(sp.page)) || 1);
@@ -30,8 +42,12 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
 
   let data;
   try {
-    const [list, options] = await Promise.all([listLeads(filters, page), filterOptions()]);
-    data = { ...list, options };
+    const [list, options, users] = await Promise.all([
+      listLeads(filters, page, viewer),
+      filterOptions(viewer),
+      isAdmin ? assignableUsers() : Promise.resolve([]),
+    ]);
+    data = { ...list, options, users };
   } catch (error) {
     console.error("Leads query failed:", error);
     return (
@@ -41,20 +57,22 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
       </>
     );
   }
-  const { leads, total, options } = data;
+  const { leads, total, options, users } = data;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const first = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
 
   return (
     <>
-      <PageTitle title="Leads">
-        <a
-          href={`/admin/leads/export/${toQuery(filters)}`}
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-ink/15 bg-white px-4 text-sm font-semibold hover:border-brand-500 hover:text-brand-600"
-        >
-          <Download className="size-4" aria-hidden />
-          Export CSV{filtered ? " (filtered)" : ""}
-        </a>
+      <PageTitle title={isAdmin ? "Leads" : "My leads"}>
+        {isAdmin && (
+          <a
+            href={`/admin/leads/export/${toQuery(filters)}`}
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-ink/15 bg-white px-4 text-sm font-semibold hover:border-brand-500 hover:text-brand-600"
+          >
+            <Download className="size-4" aria-hidden />
+            Export CSV{filtered ? " (filtered)" : ""}
+          </a>
+        )}
       </PageTitle>
 
       <form
@@ -63,7 +81,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
         className="rounded-2xl border border-line bg-white p-4"
         aria-label="Filter leads"
       >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-6">
           <div className="relative sm:col-span-2">
             <label htmlFor="q" className="sr-only">
               Search
@@ -106,6 +124,29 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
             options={leadForms.map((f) => ({ value: f.value, label: f.label }))}
           />
           <FilterSelect
+            name="source"
+            label="Source"
+            value={filters.source}
+            options={options.sources.map((v) => ({ value: v, label: v }))}
+          />
+          {isAdmin && (
+            <FilterSelect
+              name="assigned"
+              label="Assigned to"
+              value={filters.assigned}
+              options={[
+                { value: "none", label: "Unassigned" },
+                ...users.map((u) => ({ value: String(u.id), label: u.name })),
+              ]}
+            />
+          )}
+          <FilterSelect
+            name="repeat"
+            label="Repeat enquiries"
+            value={filters.repeat}
+            options={[{ value: "yes", label: "Asked more than once" }]}
+          />
+          <FilterSelect
             name="followUp"
             label="Follow-up"
             value={filters.followUp}
@@ -139,79 +180,129 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
         </div>
       </form>
 
+      {isAdmin && leads.length > 0 && (
+        <div className="mt-4">
+          <BulkAssign users={users.map((u) => ({ id: u.id, name: u.name }))} />
+        </div>
+      )}
+
       {leads.length === 0 ? (
         <div className="mt-4 rounded-2xl border border-dashed border-line bg-white p-10 text-center text-ink-soft">
           {filtered
             ? "No leads match these filters."
-            : "No leads yet. Every apply and contact form sent from the website will appear here."}
+            : isAdmin
+              ? "No leads yet. Every apply and contact form sent from the website will appear here."
+              : "No leads are assigned to you yet. An admin assigns them from the Leads page."}
         </div>
       ) : (
         <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-white">
-          <table className="w-full min-w-[960px] text-left text-sm">
-            <thead className="border-b border-line bg-[#faf8f5] text-xs tracking-wide text-ink-soft uppercase">
+          <table className="w-full min-w-[1080px] text-left text-sm">
+            <thead className="border-b border-line bg-paper text-xs tracking-wide text-ink-soft uppercase">
               <tr>
+                {isAdmin && (
+                  <th scope="col" className="w-10 py-3 pr-1 pl-4">
+                    <TickAll />
+                  </th>
+                )}
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  Received
+                  Lead
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  Student
+                  Form &amp; source
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  Contact
-                </th>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Course &amp; college
-                </th>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Seat type / location
+                  Interest
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
                   Status
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  Follow-up
+                  Received
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {leads.map((lead) => (
                 <tr key={lead.id} className="align-top hover:bg-brand-50/40">
-                  <td className="px-4 py-3 whitespace-nowrap text-ink-soft">
-                    {formatDateTime(lead.created_at)}
-                    <span className="block text-xs">
-                      {lead.form === "apply" ? "Apply form" : "Contact form"}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3">
+                  {isAdmin && (
+                    <td className="py-3.5 pr-1 pl-4">
+                      <input
+                        type="checkbox"
+                        name="ids"
+                        value={lead.id}
+                        form={BULK_FORM}
+                        aria-label={`Tick ${lead.name}`}
+                        className="size-4 accent-brand-500"
+                      />
+                    </td>
+                  )}
+                  <td className="max-w-64 px-4 py-3">
                     <Link
                       href={`/admin/leads/${lead.id}/`}
                       className="font-semibold text-ink hover:text-brand-600 hover:underline"
                     >
                       {lead.name}
                     </Link>
-                    <span className="block text-xs text-ink-soft">{lead.city ?? ""}</span>
-                  </td>
-                  <td className="px-4 py-3">
-                    <span className="block whitespace-nowrap tabular-nums">{lead.phone}</span>
-                    <span className="mb-1.5 block max-w-52 truncate text-xs text-ink-soft">
+                    <span className="mt-0.5 block whitespace-nowrap tabular-nums">
+                      {lead.phone}
+                    </span>
+                    <span className="mb-1.5 block truncate text-xs text-ink-soft">
                       {lead.email}
+                      {lead.city ? ` · ${lead.city}` : ""}
                     </span>
                     <ContactLinks name={lead.name} phone={lead.phone} email={lead.email} />
                   </td>
-                  <td className="max-w-64 px-4 py-3">
+                  <td className="max-w-60 px-4 py-3">
+                    <span className="block font-medium">
+                      {lead.form_label ?? (lead.form === "apply" ? "Apply form" : "Contact form")}
+                    </span>
+                    {(lead.landing_page ?? lead.page) && (
+                      <span className="block truncate text-xs text-ink-soft">
+                        Landed on {pageName(lead.landing_page ?? lead.page)}
+                      </span>
+                    )}
+                    <span className="mt-1 flex flex-wrap items-center gap-1 text-xs text-ink-soft">
+                      Source: <SourceTag source={lead.source} />
+                    </span>
+                  </td>
+                  <td className="max-w-72 px-4 py-3">
                     {lead.course ?? "—"}
                     {lead.college && (
                       <span className="block text-xs text-ink-soft">{lead.college}</span>
                     )}
+                    {lead.quota && (
+                      <span className="block text-xs text-ink-soft">{lead.quota}</span>
+                    )}
+                    {lead.also_asked.length > 0 && (
+                      <span className="mt-1 block text-xs">
+                        <span className="font-semibold text-saffron-700 dark:text-saffron-300">
+                          Also asked about:
+                        </span>{" "}
+                        <span className="text-ink-soft">{lead.also_asked.join(", ")}</span>
+                      </span>
+                    )}
                   </td>
-                  <td className="max-w-48 px-4 py-3 text-ink-soft">
-                    {lead.quota ?? lead.location ?? "—"}
-                  </td>
-                  <td className="px-4 py-3">
+                  <td className="max-w-52 space-y-1.5 px-4 py-3">
                     <StatusBadge status={lead.status} />
+                    <span className="block">
+                      <AssigneeTag name={lead.assignee_name} />
+                    </span>
+                    {lead.follow_up && (
+                      <span className="block text-xs whitespace-nowrap text-ink-soft">
+                        Follow up {formatDate(lead.follow_up)}
+                      </span>
+                    )}
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap text-ink-soft">
-                    {lead.follow_up ? formatDate(lead.follow_up) : "—"}
+                    {formatDateTime(lead.created_at)}
+                    {lead.repeat_count > 0 && (
+                      <span className="mt-1.5 block space-y-1">
+                        <RepeatBadge count={lead.repeat_count} />
+                        <span className="block text-xs">
+                          Last {formatDateTime(lead.last_enquiry_at)}
+                        </span>
+                      </span>
+                    )}
                   </td>
                 </tr>
               ))}

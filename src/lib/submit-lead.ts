@@ -1,3 +1,4 @@
+import { readVisit } from "@/lib/visit";
 import { isFormConfigured, submitToWeb3Forms } from "@/lib/web3forms";
 
 /** A form submission as the admin stores it (see src/lib/server/lead-input.ts). */
@@ -13,6 +14,8 @@ export type LeadPayload = {
   exam?: string;
   location?: string;
   message?: string;
+  /** Which form on the site, e.g. "Apply pop-up". */
+  formLabel: string;
   botcheck: string;
 };
 
@@ -20,7 +23,7 @@ async function saveLead(lead: LeadPayload) {
   const res = await fetch("/api/leads/", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...lead, page: window.location.pathname }),
+    body: JSON.stringify({ ...lead, ...readVisit(), page: window.location.pathname }),
   });
   if (!res.ok) throw new Error(`Lead not saved (${res.status})`);
 }

@@ -86,6 +86,9 @@ export function ContactForm({
           course: values.interest,
           location: values.location,
           message: values.message,
+          formLabel: window.location.pathname.startsWith("/contact")
+            ? "Contact page"
+            : "Contact section",
           botcheck: values.botcheck,
         },
         {

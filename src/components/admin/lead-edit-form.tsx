@@ -15,11 +15,14 @@ export function LeadEditForm({
   status,
   notes,
   followUp,
+  assignee,
 }: {
   id: number;
   status: string;
   notes: string;
   followUp: string;
+  /** Only for admins: who handles the lead. */
+  assignee?: { current: number | null; users: { id: number; name: string }[] };
 }) {
   const [state, action, pending] = useActionState<FormState, FormData>(updateLeadAction, {});
 
@@ -36,6 +39,24 @@ export function LeadEditForm({
           ))}
         </select>
       </div>
+      {assignee && (
+        <div className="space-y-1.5">
+          <Label htmlFor="assigned_to">Assigned to</Label>
+          <select
+            id="assigned_to"
+            name="assigned_to"
+            defaultValue={assignee.current ? String(assignee.current) : "none"}
+            className={selectClass}
+          >
+            <option value="none">Nobody yet</option>
+            {assignee.users.map((u) => (
+              <option key={u.id} value={u.id}>
+                {u.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       <div className="space-y-1.5">
         <Label htmlFor="follow_up">Follow-up date</Label>
         <input
@@ -69,7 +90,10 @@ export function LeadEditForm({
           Save
         </Button>
         {state.saved && !pending && (
-          <span role="status" className="flex items-center gap-1 text-sm text-emerald-700">
+          <span
+            role="status"
+            className="flex items-center gap-1 text-sm text-emerald-700 dark:text-emerald-300"
+          >
             <Check className="size-4" aria-hidden /> Saved
           </span>
         )}

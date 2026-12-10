@@ -42,6 +42,7 @@ export async function POST(request: Request) {
       return json({ error: "too-many" }, 429);
     }
     await insertLead(parsed.data, ipHash);
+    // Same answer for a new lead and a repeat enquiry: the visitor doesn't need to know.
     return json({ ok: true }, 201);
   } catch (error) {
     console.error("Saving lead failed:", error);

@@ -6,6 +6,7 @@ import { TopBar } from "@/components/layout/top-bar";
 import { RevealObserver } from "@/components/motion/reveal-observer";
 import { Analytics } from "@/components/shared/analytics";
 import { JsonLd } from "@/components/shared/json-ld";
+import { VisitTracker } from "@/components/shared/visit-tracker";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 
 /** Header, footer and site-wide extras for every public page (not the admin area). */
@@ -30,6 +31,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <RevealObserver />
       <ApplyDialogHost />
       <Analytics />
+      <VisitTracker />
     </>
   );
 }

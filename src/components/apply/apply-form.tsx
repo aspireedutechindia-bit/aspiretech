@@ -109,6 +109,7 @@ export function ApplyForm({ className, variant = "page", preset }: Props) {
           quota: v.quota,
           exam: v.exam,
           message: v.message,
+          formLabel: inDialog ? "Apply pop-up" : "Apply page",
           botcheck: v.botcheck,
         },
         {

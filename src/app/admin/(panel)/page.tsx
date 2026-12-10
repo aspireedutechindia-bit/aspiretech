@@ -3,25 +3,35 @@ import {
   BellRing,
   CalendarDays,
   Inbox,
+  Repeat2,
   Sparkles,
   TrendingUp,
+  UserRoundX,
   Users,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ContactLinks, DbError, PageTitle, StatusBadge } from "@/components/admin/lead-bits";
-import { formatDate, formatDateTime, type Lead, statusLabel } from "@/lib/lead-meta";
+import {
+  AssigneeTag,
+  ContactLinks,
+  DbError,
+  PageTitle,
+  RepeatBadge,
+  StatusBadge,
+} from "@/components/admin/lead-bits";
+import { formatDate, formatDateTime, type Lead, pageName, statusLabel } from "@/lib/lead-meta";
 import { requireAdmin } from "@/lib/server/auth";
 import { dashboardStats } from "@/lib/server/leads";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
-  await requireAdmin();
+  const viewer = await requireAdmin();
+  const isAdmin = viewer.role === "admin";
   let stats;
   try {
-    stats = await dashboardStats();
+    stats = await dashboardStats(viewer);
   } catch (error) {
     console.error("Dashboard query failed:", error);
     return (
@@ -62,20 +72,37 @@ export default async function DashboardPage() {
       href: "/admin/leads/?followUp=due",
       accent: true,
     },
+    ...(isAdmin
+      ? [
+          {
+            label: "Unassigned",
+            value: totals.unassigned,
+            icon: UserRoundX,
+            href: "/admin/leads/?assigned=none",
+            accent: true,
+          },
+        ]
+      : []),
+    {
+      label: "Asked more than once",
+      value: totals.repeats,
+      icon: Repeat2,
+      href: "/admin/leads/?repeat=yes",
+    },
   ];
 
   return (
     <>
-      <PageTitle title="Dashboard">
+      <PageTitle title={isAdmin ? "Dashboard" : `Hello, ${viewer.name.split(" ")[0]}`}>
         <Link
           href="/admin/leads/"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:underline"
         >
-          All leads <ArrowRight className="size-4" aria-hidden />
+          {isAdmin ? "All leads" : "My leads"} <ArrowRight className="size-4" aria-hidden />
         </Link>
       </PageTitle>
 
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         {tiles.map(({ label, value, icon: Icon, href, accent }) => (
           <li key={label}>
             <Link
@@ -105,7 +132,9 @@ export default async function DashboardPage() {
 
       {totals.total === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-line bg-white p-10 text-center text-ink-soft">
-          No leads yet. Every apply and contact form sent from the website will appear here.
+          {isAdmin
+            ? "No leads yet. Every apply and contact form sent from the website will appear here."
+            : "No leads are assigned to you yet. An admin assigns them from the Leads page."}
         </div>
       ) : (
         <>
@@ -119,7 +148,7 @@ export default async function DashboardPage() {
             <LeadList title="Latest leads" empty="No leads yet." leads={stats.recent} />
           </div>
 
-          <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             <Breakdown
               title="By status"
               rows={stats.byStatus.map((r) => ({
@@ -128,6 +157,22 @@ export default async function DashboardPage() {
                 href: `/admin/leads/?status=${r.label}`,
               }))}
             />
+            <Breakdown
+              title="By source"
+              rows={stats.bySource.map((r) => ({
+                ...r,
+                href: `/admin/leads/?source=${encodeURIComponent(r.label)}`,
+              }))}
+            />
+            {isAdmin && (
+              <Breakdown
+                title="By counsellor"
+                rows={stats.byAssignee.map((r) => ({
+                  ...r,
+                  href: `/admin/leads/?assigned=${r.key}`,
+                }))}
+              />
+            )}
             <Breakdown
               title="By course"
               rows={stats.byCourse.map((r) => ({
@@ -138,14 +183,10 @@ export default async function DashboardPage() {
                     : `/admin/leads/?course=${encodeURIComponent(r.label)}`,
               }))}
             />
-            <Breakdown title="By page the form was sent from" rows={stats.byPage} />
+            <Breakdown title="By form" rows={stats.byForm} />
             <Breakdown
-              title="By form"
-              rows={stats.byForm.map((r) => ({
-                ...r,
-                label: r.label === "apply" ? "Apply form" : "Contact form",
-                href: `/admin/leads/?form=${r.label}`,
-              }))}
+              title="By landing page"
+              rows={stats.byLanding.map((r) => ({ ...r, label: pageName(r.label) ?? r.label }))}
             />
           </div>
         </>
@@ -188,8 +229,12 @@ function LeadList({
                 <span className="block truncate text-sm text-ink-soft">
                   {followUp && lead.follow_up
                     ? `Follow up ${formatDate(lead.follow_up)} · `
-                    : `${formatDateTime(lead.created_at)} · `}
+                    : `${formatDateTime(lead.last_enquiry_at)} · `}
                   {lead.course ?? "—"}
+                </span>
+                <span className="mt-1 flex flex-wrap items-center gap-2">
+                  <AssigneeTag name={lead.assignee_name} />
+                  <RepeatBadge count={lead.repeat_count} />
                 </span>
               </Link>
               <StatusBadge status={lead.status} />
