@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { CtaBand } from "@/components/sections/cta-band";
 import { StatsBand } from "@/components/sections/home/stats-band";
+import { AtAGlance } from "@/components/sections/inner/at-a-glance";
 import { CheckList, ProcessSteps } from "@/components/sections/inner/blocks";
 import { PageHero } from "@/components/sections/inner/page-hero";
 import { Flag } from "@/components/shared/flag";
@@ -17,9 +18,9 @@ import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us — 10+ Years of Admission Counselling in Pune",
+  title: "About Us — 20+ Years of Admission Guidance",
   description:
-    "Aspire EduTech Services, Wakad, Pune: 10+ years of guiding students from across Maharashtra into top colleges in Pune and Mumbai — MBA, engineering, medical and more — plus study abroad and test prep.",
+    "Aspire EduTech, Wakad, Pune: 20+ years and 5340+ admissions guiding students into top engineering, MBBS, MBA and law colleges — plus study abroad and test prep.",
   path: "/about-us/",
 });
 
@@ -36,6 +37,8 @@ export default function AboutPage() {
           alt: "An Aspire mentor teaching a classroom of students",
         }}
       />
+
+      <AtAGlance className="pt-4" />
 
       {/* Story */}
       <section aria-labelledby="story-title" className="section">

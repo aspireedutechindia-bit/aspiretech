@@ -15,9 +15,9 @@ import { examTips, testPrepProcess, testPrepWhy } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Test Preparation — SAT, GRE & GMAT Coaching in Pune",
+  title: "SAT, GRE & GMAT Coaching in Pune",
   description:
-    "Top-rated SAT, GRE and GMAT coaching in Wakad, Pune for study abroad aspirants. Free assessment, personalised study plans, weekly mock tests and expert trainers with proven results.",
+    "SAT, GRE and GMAT coaching in Wakad, Pune for study abroad aspirants: a free assessment, personal study plans, weekly mock tests and expert trainers.",
   path: "/test-prep/",
 });
 

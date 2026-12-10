@@ -12,9 +12,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Apply for Admission Guidance — MBA, Law & Engineering Colleges",
+  title: "Apply for Admission — Merit & Management Quota",
   description:
-    "Apply for free admission guidance from Aspire EduTech for MBA, law, engineering and other colleges in Pune and Mumbai. Tell us your course, preferred college and score — a counsellor will call you.",
+    "Apply for admission help for engineering, MBBS, MBA, law and BBA colleges in Pune, Mumbai and across India. Tell us your course and college — we'll call you.",
   path: "/apply/",
 });
 
@@ -64,9 +64,9 @@ export default function ApplyPage() {
             Apply for admission guidance
           </h1>
           <p className="mt-6 max-w-2xl text-lead text-ink-soft">
-            Tell us the course and college you&apos;re aiming for in Pune or Mumbai. A counsellor
-            will call you and guide you through every step of the admission process — the first
-            session is free.
+            Tell us the course and college you&apos;re aiming for. We&apos;ll help you get admission
+            through merit rounds or the management quota (paid seats) — a 100% legal, transparent
+            process — and the first advisory meet is free.
           </p>
         </div>
       </section>

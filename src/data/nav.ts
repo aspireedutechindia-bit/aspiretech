@@ -4,7 +4,9 @@
  * Keep labels and links in sync with `programmes` in admissions.ts.
  */
 import {
+  BadgeIndianRupee,
   BookOpenCheck,
+  Globe,
   BriefcaseBusiness,
   Cog,
   GraduationCap,
@@ -56,5 +58,21 @@ export const abroadMenu: MenuItem[] = [
     href: "/test-prep/",
     description: "SAT · GRE · GMAT coaching",
     icon: BookOpenCheck,
+  },
+];
+
+/** Answer-style guides (src/data/guides.ts). */
+export const guideMenu: MenuItem[] = [
+  {
+    label: "Management quota",
+    href: "/management-quota-admission/",
+    description: "Paid seats · legal process · FAQs",
+    icon: BadgeIndianRupee,
+  },
+  {
+    label: "NRI admission (UAE & Gulf)",
+    href: "/nri-admission/",
+    description: "DASA · CIWG · NRI quota",
+    icon: Globe,
   },
 ];

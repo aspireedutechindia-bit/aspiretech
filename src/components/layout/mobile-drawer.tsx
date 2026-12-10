@@ -13,7 +13,7 @@ import {
   SheetDescription,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { abroadMenu, admissionMenu, admissionOverviewHref } from "@/data/nav";
+import { abroadMenu, admissionMenu, admissionOverviewHref, guideMenu } from "@/data/nav";
 import { bookingHref, mainNav, site, testPrepLinks, whatsappUrl } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -76,6 +76,7 @@ export default function MobileDrawer({ pathname, open, onOpenChange, returnFocus
             {[
               { heading: "Admissions · Pune & Mumbai", items: admissionMenu, overview: true },
               { heading: "Study abroad & test prep", items: abroadMenu, overview: false },
+              { heading: "Guides", items: guideMenu, overview: false },
             ].map((group) => (
               <li key={group.heading} className="pt-2">
                 <p className="px-3 pb-1 text-xs font-bold tracking-[0.16em] text-ink-soft uppercase">

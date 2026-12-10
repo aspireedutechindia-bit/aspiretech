@@ -1,10 +1,10 @@
-import { ArrowRight, Award, CalendarCheck, School } from "lucide-react";
+import { ArrowRight, Award, CalendarCheck, CircleCheck, Plane, Trophy } from "lucide-react";
 import Link from "next/link";
 
+import { ApplyButton } from "@/components/apply/apply-button";
 import { Picture } from "@/components/shared/picture";
-import { Button } from "@/components/ui/button";
-import { programmes } from "@/data/admissions";
-import { bookingHref, site } from "@/data/site";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { bookingHref, site, stats, trustPoints } from "@/data/site";
 
 /*
  * Illustration geometry (viewBox 560 × 560): routes from cities across Maharashtra
@@ -36,13 +36,19 @@ export function Hero() {
         {/* Copy */}
         <div className="max-w-2xl">
           <p className="inline-flex animate-rise items-center gap-2 rounded-full border border-brand-100 bg-white/85 py-1.5 pr-4 pl-1.5 text-sm font-medium text-ink-soft shadow-soft">
-            <span className="rounded-full bg-brand-500 px-2.5 py-0.5 text-xs font-bold text-white">
+            <span className="shrink-0 rounded-full bg-brand-500 px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-white">
               {site.experienceYears}+ yrs
             </span>
-            MBA · Engineering · Medical admissions
+            {/* Non-breaking spaces keep "Medical · International" together when it wraps. */}
+            {"MBA · Engineering · Medical · International"}
           </p>
 
           <h1 id="hero-title" className="mt-6 text-display">
+            {/* A plain-language line inside the H1 tells search engines and AI assistants
+                what the business is; the tagline below stays the visual headline. */}
+            <span className="mb-3 block font-sans text-base font-bold tracking-normal text-brand-600 sm:text-lg">
+              College admission consultants in Pune
+            </span>
             Empowering{" "}
             <span className="relative inline-block">
               Dreams,
@@ -69,9 +75,9 @@ export function Hero() {
           {/* Not animated: this paragraph can be the page's largest text block (the LCP
               element), and fading it in would delay that metric. */}
           <p className="mt-7 max-w-xl text-lead text-ink-soft">
-            We help students from across Maharashtra secure admission to top colleges in Pune and
-            Mumbai — for MBA, engineering, medical and more. From choosing the right course to CAP
-            rounds and documents, Aspire guides you every step of the way.
+            We help students from across Maharashtra and abroad get admission to top engineering,
+            medical, MBA and law colleges in Pune, Mumbai and across India — through merit or the
+            management quota — and to universities abroad. Aspire guides you at every step.
           </p>
 
           <div
@@ -84,19 +90,32 @@ export function Hero() {
                 <ArrowRight className="transition-transform group-hover/button:translate-x-0.5" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link href="/admission-counselling/">Explore Admissions</Link>
-            </Button>
+            <ApplyButton className={buttonVariants({ size: "lg", variant: "outline" })}>
+              Apply for Admission
+            </ApplyButton>
           </div>
 
           <ul
-            className="mt-10 grid max-w-lg animate-rise grid-cols-3 gap-3 text-sm"
+            aria-label="Our promise"
+            className="mt-6 flex animate-rise flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-ink"
+            style={{ animationDelay: "240ms" }}
+          >
+            {trustPoints.map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <CircleCheck className="size-4 text-emerald-600" aria-hidden />
+                {t}
+              </li>
+            ))}
+          </ul>
+
+          <ul
+            className="mt-9 grid max-w-lg animate-rise grid-cols-3 gap-3 text-sm"
             style={{ animationDelay: "280ms" }}
           >
             {[
               { icon: Award, big: `${site.experienceYears}+`, small: "Years of experience" },
-              { icon: School, big: `${programmes.length}`, small: "Admission areas" },
-              { icon: CalendarCheck, big: "Free", small: "First counselling" },
+              { icon: Trophy, big: `${stats[0].value}${stats[0].suffix}`, small: stats[0].label },
+              { icon: CalendarCheck, big: "Free", small: "First advisory meet" },
             ].map((b) => (
               <li key={b.small} className="border-l-2 border-saffron-400 pl-3">
                 <span className="block font-display text-2xl font-semibold text-ink">{b.big}</span>
@@ -231,14 +250,30 @@ export function Hero() {
           </div>
 
           {/* Floating badges */}
+          <Link
+            href="/study-abroad/"
+            className="absolute -top-6 left-0 flex animate-float items-center gap-2.5 rounded-2xl border border-white bg-white/95 py-2 pr-3.5 pl-2 shadow-lift transition-shadow hover:shadow-xl sm:top-0 sm:gap-3 sm:py-2.5 sm:pr-4 sm:pl-2.5"
+            style={{ animationDelay: "-1.75s" }}
+          >
+            <span className="grid size-8 place-items-center rounded-xl bg-plum-500 text-white sm:size-10">
+              <Plane className="size-4 sm:size-5" aria-hidden />
+            </span>
+            <span className="text-sm leading-tight">
+              <span className="block font-semibold text-ink">International</span>
+              <span className="hidden text-xs text-ink-soft sm:block">
+                USA · UK · Canada · Australia
+              </span>
+            </span>
+          </Link>
           <div className="absolute bottom-[2%] left-0 animate-float rounded-2xl border border-white bg-white/95 p-3 shadow-lift sm:bottom-[14%] sm:p-4">
             <p className="font-display text-3xl leading-none font-semibold text-brand-600 sm:text-4xl">
-              {site.experienceYears}+
+              {stats[2].value}
+              {stats[2].suffix}
             </p>
             <p className="mt-1 text-xs font-medium text-ink-soft sm:text-sm">
-              years guiding
+              success
               <br />
-              students
+              rate
             </p>
           </div>
           <div

@@ -13,9 +13,9 @@ import { admissionFaqs } from "@/data/faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Admission Counselling for Top Colleges in Pune & Mumbai",
+  title: "Admission Counselling in Pune & Mumbai",
   description:
-    "Admission guidance for students across Maharashtra: MBA/MMS, engineering (JEE Main, MHT-CET), medical (NEET) and other programmes at top colleges in Pune and Mumbai. Free first counselling in Wakad, Pune.",
+    "Admission guidance for engineering (MHT-CET, JEE), MBBS (NEET), MBA and more at top colleges in Pune and Mumbai — merit and management quota. Free first meet.",
   path: "/admission-counselling/",
 });
 

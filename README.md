@@ -37,18 +37,22 @@ The page reloads automatically as you edit files. Press `Ctrl + C` to stop.
 
 All text and data live in **`src/data/`** — you rarely need to touch the page code.
 
-| To change…                                                                            | Edit                       |
-| ------------------------------------------------------------------------------------- | -------------------------- |
-| Phone numbers, email, address, WhatsApp, Instagram, map, office hours, homepage stats | `src/data/site.ts`         |
-| Service cards, "why choose us", journey steps, About-page lists, values               | `src/data/services.ts`     |
-| Admission programmes (MBA, engineering, medical, other): exams, steps, dates, FAQs    | `src/data/admissions.ts`   |
-| College lists (MBA, law, engineering) shown on /colleges/ and in the apply form       | `src/data/colleges.ts`     |
-| Services menu entries (header, mobile menu, footer)                                   | `src/data/nav.ts`          |
-| SAT / GRE / GMAT exam format, scoring, coaching details                               | `src/data/exams.ts`        |
-| Study-abroad countries                                                                | `src/data/countries.ts`    |
-| Testimonials                                                                          | `src/data/testimonials.ts` |
-| Case studies (success stories)                                                        | `src/data/case-studies.ts` |
-| FAQs (homepage and each service page)                                                 | `src/data/faqs.ts`         |
+| To change…                                                                             | Edit                       |
+| -------------------------------------------------------------------------------------- | -------------------------- |
+| Phone numbers, email, address, WhatsApp, Instagram, map, office hours, homepage stats  | `src/data/site.ts`         |
+| Service cards, "why choose us", journey steps, About-page lists, values                | `src/data/services.ts`     |
+| Admission programmes (MBA, engineering, medical, other): exams, steps, dates, FAQs     | `src/data/admissions.ts`   |
+| College lists (engineering, MBBS, MBA, law, BBA): fees, placements, cut-offs, featured | `src/data/colleges.ts`     |
+| College types, regions and route labels (safe to import in client components)          | `src/data/college-meta.ts` |
+| Guides: management quota, NRI admission (quick answer, table, FAQs, review date)       | `src/data/guides.ts`       |
+| College-page FAQs (written automatically from the college lists)                       | `src/data/college-faqs.ts` |
+| Helplines, NRI contact, office cities, brochure trust points                           | `src/data/site.ts`         |
+| Services menu entries (header, mobile menu, footer)                                    | `src/data/nav.ts`          |
+| SAT / GRE / GMAT exam format, scoring, coaching details                                | `src/data/exams.ts`        |
+| Study-abroad countries                                                                 | `src/data/countries.ts`    |
+| Testimonials                                                                           | `src/data/testimonials.ts` |
+| Case studies (success stories)                                                         | `src/data/case-studies.ts` |
+| FAQs (homepage and each service page)                                                  | `src/data/faqs.ts`         |
 
 Search the project for `TODO` to find every placeholder that still needs real information.
 
@@ -62,6 +66,14 @@ slug inside it.
 **Page-specific text** (headlines, intros) is in each page's file under `src/app/`, e.g.
 `src/app/about-us/page.tsx`. SEO titles and descriptions are at the top of each of those files
 (`pageMetadata({...})`).
+
+**Adding a college:** add it to the right list in `src/data/colleges.ts` (give it a unique
+`slug`). It then appears on its course page, in the apply form's college list and in the
+sitemap. To show it on the homepage, add its slug to that course's `featured` list.
+
+**Apply pop-up:** every "Apply" button (`src/components/apply/apply-button.tsx`) opens the
+admission pop-up (`apply-dialog.tsx`) with the college pre-filled. It is a normal link to
+`/apply/?college=<slug>`, so it still works without JavaScript or when opened in a new tab.
 
 ### Images
 
@@ -114,13 +126,53 @@ npm run preview     # then open http://localhost:3000
 
 ---
 
-## 5. Deploy to GoDaddy (cPanel)
+## 5. Deploy to Vercel (current setup)
 
-> **Check your host first.** The current site's server responds like **Hostinger**, not
-> GoDaddy. The steps are almost identical on Hostinger (hPanel → File Manager →
-> `public_html`), but confirm where the domain is actually hosted before you start.
+The code lives on GitHub; Vercel builds and hosts it, and redeploys automatically on every
+push to `master`. The domain's DNS stays at **Hostinger** (where it is managed today).
 
-### First time: switch over safely from WordPress
+### First time
+
+1. **Import the project:** <https://vercel.com/new> → sign in with GitHub → import the
+   `aspire-edutech` repository. Vercel detects Next.js — keep the default settings (build
+   command `npm run build`, which also generates the images).
+2. **Environment variables** (Project → Settings → Environment Variables), then redeploy:
+   - `NEXT_PUBLIC_WEB3FORMS_KEY` — **required** for the contact and apply forms
+     (free key from <https://web3forms.com>).
+   - `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_GSC_VERIFICATION` — optional.
+3. **Check the preview address** Vercel gives you (`…vercel.app`): click through every page,
+   open an Apply pop-up and send a test enquiry.
+4. **Add the domain:** Project → Settings → **Domains** → add `aspireedutech.in` and
+   `www.aspireedutech.in` (set `www` to redirect to `aspireedutech.in`). Vercel then shows the
+   exact DNS records to create.
+5. **Point the domain (Hostinger hPanel → Domains / DNS Zone Editor for `aspireedutech.in`):**
+   - change the **A** record for `@` to the IP Vercel shows (usually `76.76.21.21`) and delete
+     any other A / AAAA records for `@`;
+   - change the **CNAME** for `www` to the value Vercel shows (e.g. `cname.vercel-dns.com`);
+   - **do not touch the MX, TXT (SPF/DKIM) or other email records** — email keeps working.
+
+   DNS changes take from a few minutes to a few hours. Vercel issues the HTTPS certificate
+   automatically once the records are correct.
+
+6. **Test the live site** — see the checklist below. If something is badly wrong, put the old
+   A / CNAME values back in Hostinger and the WordPress site returns.
+7. **After a few weeks without problems:** take a final backup of the WordPress site in
+   Hostinger, then delete it (old WordPress installs are a security risk).
+
+`vercel.json` carries the redirects from old WordPress addresses, the trailing-slash rule,
+image caching and security headers (Vercel's equivalent of `.htaccess`).
+
+### Later updates
+
+Edit → commit → `git push`. Vercel rebuilds and publishes in a minute or two; every pull
+request also gets its own preview address.
+
+### Alternative: Apache / LiteSpeed hosting (Hostinger, GoDaddy cPanel)
+
+The site can also be uploaded as plain files to any Apache or LiteSpeed host, where
+`public/.htaccess` takes over the role of `vercel.json`. The steps below describe that route.
+
+#### First time: switch over safely from WordPress
 
 Do this at a quiet time (e.g. late evening). Nothing here is hard to undo **as long as you
 make the backups first.**
@@ -154,19 +206,19 @@ make the backups first.**
    database (keep your downloaded backup). Leaving WordPress files on the server is a security
    risk.
 
-### Later updates
+#### Later updates (Apache hosting)
 
 Edit → `npm run build` → zip the contents of `out/` → upload to `public_html` → extract,
 overwriting existing files. HTML is never cached by the browser (see `.htaccess`), so changes
 show up right away.
 
-### SSL and DNS
+#### SSL and DNS
 
 The domain must keep pointing to the same hosting account and HTTPS must stay active
 (cPanel → **SSL/TLS Status** / AutoSSL). If you move hosting, update the domain's DNS
 **A record** to the new server and wait for SSL to be issued before going live.
 
-### What `.htaccess` does
+#### What `.htaccess` does
 
 `public/.htaccess` is copied into the build automatically. It:
 
@@ -192,7 +244,28 @@ worked without problems for a few weeks.
 3. Use **URL Inspection → Request indexing** for the homepage and main service pages.
 4. Check **PageSpeed Insights** (<https://pagespeed.web.dev>) for the live site — this is the
    authoritative performance score (local Lighthouse runs vary a lot with the computer's load).
-5. Update the **Google Business Profile** website link if needed.
+5. Update the **Google Business Profile** website link if needed — and make sure its name,
+   address and phone match the website exactly.
+6. **Bing Webmaster Tools** (<https://www.bing.com/webmasters>): import the site from Search
+   Console and submit the sitemap. Bing's index also feeds ChatGPT search and Microsoft Copilot.
+
+### Being found by AI assistants (AEO / GEO)
+
+The site is set up to be read, understood and quoted by answer engines and AI assistants
+(ChatGPT, Claude, Perplexity, Gemini, Copilot, Google AI Overviews):
+
+- **`/llms.txt`** and **`/llms-full.txt`** — plain-text summaries of the business, every college
+  list with its figures, the guides and FAQs. Generated from `src/data/` on every build.
+- **`robots.txt`** explicitly allows search and AI crawlers (list in `src/app/robots.ts`).
+- **Structured data** on every page: the organisation (address, phones, NRI contact, services,
+  areas served incl. the Gulf), the website, breadcrumbs, FAQs, college lists, and `Article`
+  with a review date on the guides.
+- **Answer-first pages:** the guides open with a short "Quick answer" and key facts; headings are
+  phrased as the questions people ask; the About page has an "at a glance" fact sheet.
+
+To keep this working: update the `reviewed` date in `src/data/guides.ts` when you check a guide,
+refresh college fees and cut-offs each admission year, and keep phone numbers and the address
+identical everywhere (website, Google Business Profile, Instagram, directories).
 
 ---
 

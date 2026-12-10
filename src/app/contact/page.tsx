@@ -11,9 +11,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us — Book a Free Counselling Session in Wakad, Pune",
+  title: "Contact Us — Free Counselling in Wakad, Pune",
   description:
-    "Contact Aspire EduTech Services, 327 The Address Commercia, Wakad, Pune. Call +91 9270143334 / +91 8767331852, WhatsApp or email us to book your free admission counselling session.",
+    "Call, WhatsApp or visit Aspire EduTech in Wakad, Pune. Book a free advisory meet for engineering, MBBS, MBA, law or study abroad admission guidance.",
   path: "/contact/",
 });
 

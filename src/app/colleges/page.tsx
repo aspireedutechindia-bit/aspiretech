@@ -2,18 +2,20 @@ import { ArrowRight, Info } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { ApplyButton } from "@/components/apply/apply-button";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ProcessSteps } from "@/components/sections/inner/blocks";
 import { PageHero } from "@/components/sections/inner/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { applyHref, collegesDisclaimer, streams } from "@/data/colleges";
+import { buttonVariants } from "@/components/ui/button";
+import { applyHref, collegesDisclaimer, regionLabels, streams, type Region } from "@/data/colleges";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Top MBA, Law & Engineering Colleges in Pune & Mumbai",
+  title: "Top Colleges in Pune, Mumbai & India",
   description:
-    "Browse well-known MBA, law and engineering colleges in Pune and Mumbai, see the entrance exams each one uses, and apply for free admission guidance from Aspire EduTech, Wakad, Pune.",
+    "Top engineering, MBBS, MBA, law and BBA colleges in Pune, Mumbai and across India with fees, placements and cut-offs. Apply for merit or management quota help.",
   path: "/colleges/",
 });
 
@@ -32,7 +34,7 @@ const applySteps = [
   },
   {
     title: "We guide every step",
-    text: "Entrance exams, registrations, documents, CAP rounds and the college's own process — until you're admitted.",
+    text: "Entrance exams, registrations, documents, CAP rounds, the college's own process and management quota seats — until you're admitted.",
   },
 ];
 
@@ -42,8 +44,8 @@ export default function CollegesPage() {
       <PageHero
         crumbs={[{ name: "Colleges", path: "/colleges/" }]}
         eyebrow="Colleges"
-        title="Top MBA, law & engineering colleges in Pune & Mumbai"
-        intro="Browse well-known colleges, see which entrance exams and admission process each one uses, and apply — we'll guide you all the way to admission."
+        title="Top colleges in Pune, Mumbai & across India"
+        intro="Engineering, MBBS, MBA, law and BBA — see fees, placements and cut-offs, then apply. We'll help you get admission through merit rounds or the management quota."
         image={{
           name: "about-classroom",
           alt: "Students in a classroom listening to a mentor",
@@ -58,9 +60,11 @@ export default function CollegesPage() {
             eyebrow="Choose a course"
             title="Browse colleges by course"
           />
-          <RevealGroup as="ul" className="mt-12 grid gap-5 md:grid-cols-3">
+          <RevealGroup as="ul" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {streams.map((s) => {
-              const pune = s.colleges.filter((c) => c.city === "Pune").length;
+              const counts = (["Pune", "Mumbai", "Maharashtra", "India"] as Region[])
+                .map((r) => ({ r, n: s.colleges.filter((c) => c.region === r).length }))
+                .filter((x) => x.n > 0);
               return (
                 <RevealItem as="li" key={s.key}>
                   <Link
@@ -75,13 +79,19 @@ export default function CollegesPage() {
                     </span>
                     <span className="mt-1 text-sm font-semibold text-ink-soft">{s.label}</span>
                     <span className="mt-4 text-sm leading-relaxed text-ink-soft">{s.intro}</span>
-                    <span className="mt-6 flex gap-2 text-xs font-bold">
-                      <span className="rounded-full bg-saffron-100 px-2.5 py-1 text-saffron-700">
-                        Pune · {pune}
-                      </span>
-                      <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">
-                        Mumbai · {s.colleges.length - pune}
-                      </span>
+                    <span className="mt-6 flex flex-wrap gap-2 text-xs font-bold">
+                      {counts.map(({ r, n }) => (
+                        <span
+                          key={r}
+                          className={
+                            r === "Pune"
+                              ? "rounded-full bg-saffron-100 px-2.5 py-1 text-saffron-700"
+                              : "rounded-full bg-brand-50 px-2.5 py-1 text-brand-700"
+                          }
+                        >
+                          {regionLabels[r]} · {n}
+                        </span>
+                      ))}
                     </span>
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-brand-600">
                       See all {s.colleges.length} colleges
@@ -94,6 +104,21 @@ export default function CollegesPage() {
                 </RevealItem>
               );
             })}
+            <RevealItem
+              as="li"
+              className="flex flex-col justify-between gap-6 rounded-3xl bg-ink p-7 text-white"
+            >
+              <div>
+                <p className="font-display text-2xl">Get admission with Aspire</p>
+                <p className="mt-3 leading-relaxed text-white/75">
+                  Through merit rounds or the management quota (paid seats) — a 100% legal,
+                  transparent process, with 20+ years of experience behind it.
+                </p>
+              </div>
+              <ApplyButton className={buttonVariants({ size: "lg", className: "self-start" })}>
+                Apply for admission <ArrowRight />
+              </ApplyButton>
+            </RevealItem>
           </RevealGroup>
           <p className="mt-10 flex gap-2.5 rounded-2xl bg-brand-50 p-4 text-sm leading-relaxed text-brand-800">
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -112,7 +137,7 @@ export default function CollegesPage() {
 
       <CtaBand
         title="Looking for a college that isn't listed?"
-        text="We guide admissions to many more colleges in Pune and Mumbai — and for medical, pharmacy and other programmes too. Talk to us, free."
+        text="We guide admissions to many more colleges across Maharashtra and India — and for pharmacy, architecture and other programmes too. Talk to us, free."
       />
     </>
   );

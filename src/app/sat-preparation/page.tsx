@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "SAT Coaching in Pune for Study Abroad",
   description:
-    "Expert SAT coaching in Wakad, Pune: digital SAT format, personalised study plans, weekly mock tests and experienced mentors to help you score high for US, UK and Canadian universities.",
+    "Digital SAT coaching in Wakad, Pune: personal study plans, weekly mock tests and experienced mentors to help you score high for US, UK and Canadian colleges.",
   path: "/sat-preparation/",
 });
 

@@ -46,12 +46,16 @@ export type Programme = {
 
 const sharedFaqs: Faq[] = [
   {
+    q: "Can you help with management quota admission?",
+    a: "Yes. Private and unaided colleges may fill a share of seats at institute level (management quota or paid seats), as government rules allow. We explain the options and fees transparently and help you apply through the college's legal process — alongside the merit rounds.",
+  },
+  {
     q: "I live outside Pune. Can you still guide me?",
     a: "Yes. Most of the process — counselling, shortlisting, form filling and admission rounds — can be handled over phone and WhatsApp, and you're welcome to visit our Wakad office whenever you're in Pune.",
   },
   {
     q: "Do you guarantee admission?",
-    a: "No one can honestly guarantee a seat — allotments depend on your score, category and the competition each year. What we do is make sure your choices, forms and deadlines give you the best realistic chance.",
+    a: "We don't make fake promises. Seats depend on your score, category, budget and each year's competition. What we do is work with accountability — a realistic college list across merit and management quota options, and forms and deadlines handled so you get the best possible chance.",
   },
 ];
 
@@ -66,9 +70,9 @@ export const programmes: Programme[] = [
     summary:
       "From choosing your entrance exams to Maharashtra CAP rounds and final reporting — guidance for MBA and MMS admissions at top colleges in Pune and Mumbai.",
     seo: {
-      title: "MBA / MMS Admission Guidance — Pune & Mumbai Colleges",
+      title: "MBA / MMS Admission Guidance — Pune & Mumbai",
       description:
-        "MBA and MMS admission guidance for students across Maharashtra: MAH-CET, CAT and CMAT scores, college shortlisting, CAP rounds and documents. Free first counselling in Wakad, Pune.",
+        "MBA and MMS admission guidance for top colleges in Pune and Mumbai — MAH-CET, CAT and CMAT, CAP rounds, institute rounds and management quota. Free first meet.",
     },
     heroIntro:
       "Your entrance score is only half the story. We help you choose the right colleges in Pune and Mumbai, handle every registration and make smart decisions in each CAP round.",
@@ -151,9 +155,9 @@ export const programmes: Programme[] = [
     summary:
       "Using your MHT-CET or JEE Main score to find the right college and branch in Pune and Mumbai — with guidance through every CAP and JoSAA round.",
     seo: {
-      title: "Engineering Admission Guidance — MHT-CET, JEE Main & CAP Rounds",
+      title: "Engineering Admission — MHT-CET, JEE & CAP",
       description:
-        "B.E./B.Tech admission guidance for students across Maharashtra: MHT-CET and JEE Main, college and branch shortlisting, CAP option forms, JoSAA and documents. Free first counselling in Pune.",
+        "Engineering admission guidance in Pune and Mumbai — MHT-CET and JEE Main, CAP and JoSAA rounds, management quota and documents. Free first advisory meet.",
     },
     heroIntro:
       "Hundreds of colleges, dozens of branches and cut-offs that change every round. We help you build the right option form and make confident choices at each step.",
@@ -240,9 +244,9 @@ export const programmes: Programme[] = [
     summary:
       "Admission guidance for MBBS, BDS, BAMS, BHMS and related courses through NEET-UG — state-quota and all-India counselling, step by step.",
     seo: {
-      title: "NEET Admission Guidance — MBBS, BDS & AYUSH Counselling",
+      title: "NEET Admission Guidance — MBBS, BDS & AYUSH",
       description:
-        "NEET-UG admission guidance for MBBS, BDS, BAMS and BHMS: All India Quota and Maharashtra state counselling, college shortlisting, choice filling and documents. Free first counselling in Pune.",
+        "NEET-UG admission guidance for MBBS, BDS and AYUSH — state and all-India counselling, private and deemed colleges, management and NRI quota. Free first meet.",
     },
     heroIntro:
       "Two counselling processes, several rounds and rules that change every year. We help you understand your options and make the right choice in each round.",
@@ -333,9 +337,9 @@ export const programmes: Programme[] = [
     summary:
       "Pharmacy, law, BBA/BCA, nursing, architecture and more — guidance through the entrance exam and admission process for each.",
     seo: {
-      title: "Admission Guidance for Pharmacy, Law, BBA/BCA, Nursing & More",
+      title: "Pharmacy, Law, BBA & More — Admission Help",
       description:
-        "Admission guidance for pharmacy, law, BBA/BCA/BMS, nursing and architecture courses at colleges in Pune and Mumbai — entrance exams, CAP rounds and documents.",
+        "Admission guidance for pharmacy, law, BBA/BCA, nursing, architecture and more in Pune and Mumbai — entrance exams, CAP rounds, documents and management quota.",
     },
     heroIntro:
       "Every course has its own entrance test, admission rounds and rules. Tell us what you want to study and we'll guide you through the process for it.",

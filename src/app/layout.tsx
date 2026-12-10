@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 
+import { ApplyDialogHost } from "@/components/apply/apply-dialog-host";
 import { ContactDock } from "@/components/layout/contact-dock";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TopBar } from "@/components/layout/top-bar";
 import { RevealObserver } from "@/components/motion/reveal-observer";
 import { Analytics } from "@/components/shared/analytics";
+import { JsonLd } from "@/components/shared/json-ld";
 import { site } from "@/data/site";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { ogImage } from "@/lib/seo";
 
 import "./globals.css";
@@ -31,10 +34,10 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Admission Counselling for Pune & Mumbai Colleges`,
-    template: `%s | ${site.name}`,
+    default: `${site.shortName} | College Admission Consultants in Pune`,
+    template: `%s | ${site.shortName}`,
   },
-  description: site.description,
+  description: site.metaDescription,
   applicationName: site.name,
   alternates: { canonical: "/" },
   openGraph: {
@@ -62,6 +65,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${fraunces.variable} ${jakarta.variable}`}>
       <body className="flex min-h-dvh flex-col">
+        {/* Who we are, on every page: helps search engines and AI assistants identify the business. */}
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <a
           href="#main"
           className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white shadow-lift transition-transform focus:translate-y-0"
@@ -76,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <ContactDock />
         <RevealObserver />
+        <ApplyDialogHost />
         <Analytics />
       </body>
     </html>

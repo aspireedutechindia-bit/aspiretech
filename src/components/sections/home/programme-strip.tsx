@@ -1,4 +1,4 @@
-import { ArrowUpRight, GraduationCap } from "lucide-react";
+import { ArrowUpRight, GraduationCap, Plane } from "lucide-react";
 import Link from "next/link";
 
 import { programmes } from "@/data/admissions";
@@ -24,9 +24,24 @@ export function ProgrammeStrip() {
               Browse colleges
             </Link>
           </div>
-          <ul className="grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
-            {programmes.map((p) => (
-              <li key={p.slug} className="bg-white">
+          <ul className="grid grid-cols-2 gap-px bg-line lg:grid-cols-5">
+            {[
+              ...programmes.map((p) => ({
+                key: p.slug,
+                href: p.href,
+                icon: p.icon,
+                label: p.label,
+                sub: p.exams.slice(0, 3).join(" · "),
+              })),
+              {
+                key: "international",
+                href: "/study-abroad/",
+                icon: Plane,
+                label: "International",
+                sub: "USA · UK · Canada · Australia · Europe",
+              },
+            ].map((p) => (
+              <li key={p.key} className="bg-white last:col-span-2 lg:last:col-span-1">
                 <Link
                   href={p.href}
                   className="group flex h-full flex-col gap-3 p-5 transition-colors hover:bg-brand-50/60 sm:p-6"
@@ -44,9 +59,7 @@ export function ProgrammeStrip() {
                     <span className="block font-display text-xl font-semibold text-ink">
                       {p.label}
                     </span>
-                    <span className="mt-1 block text-sm leading-snug text-ink-soft">
-                      {p.exams.slice(0, 3).join(" · ")}
-                    </span>
+                    <span className="mt-1 block text-sm leading-snug text-ink-soft">{p.sub}</span>
                   </span>
                 </Link>
               </li>

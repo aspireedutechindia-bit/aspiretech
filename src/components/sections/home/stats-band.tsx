@@ -1,5 +1,7 @@
 import { Counter } from "@/components/motion/counter";
-import { stats } from "@/data/site";
+import { MapPin } from "lucide-react";
+
+import { site, stats } from "@/data/site";
 
 export function StatsBand() {
   return (
@@ -28,6 +30,16 @@ export function StatsBand() {
           </div>
         ))}
       </dl>
+      <div className="container-page relative mt-12 flex flex-col gap-3 border-t border-white/15 pt-8 text-sm text-white/75 md:flex-row md:items-center md:gap-6">
+        <p className="flex shrink-0 items-center gap-2 font-semibold text-white">
+          <MapPin className="size-4 text-saffron-300" aria-hidden />
+          Headquarters: Wakad, Pune
+        </p>
+        <p>
+          <span className="sr-only">Offices in: </span>
+          {site.officeCities.join(" · ")}
+        </p>
+      </div>
     </section>
   );
 }

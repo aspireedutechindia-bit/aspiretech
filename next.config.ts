@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 /**
- * Fully static export for GoDaddy shared hosting (no Node server).
+ * Fully static export (no Node server): hosted on Vercel, and also deployable as plain files
+ * to Apache/LiteSpeed hosting (see vercel.json and public/.htaccess for redirects and headers).
  * `trailingSlash: true` keeps every URL identical to the old WordPress site
  * (e.g. /about-us/ → out/about-us/index.html).
  */

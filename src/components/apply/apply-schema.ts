@@ -12,6 +12,7 @@ export const applySchema = z.object({
   city: z.string().check(z.trim(), z.minLength(2, "Please tell us which city you live in.")),
   stream: z.string().check(z.minLength(1, "Please choose a course.")),
   college: z.string(),
+  quota: z.string().check(z.minLength(1, "Please choose a seat type.")),
   exam: z.string().check(z.trim(), z.maxLength(200, "Please keep this under 200 characters.")),
   message: z
     .string()

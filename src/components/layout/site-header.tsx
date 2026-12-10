@@ -8,7 +8,13 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Logo } from "@/components/layout/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Button } from "@/components/ui/button";
-import { abroadMenu, admissionMenu, admissionOverviewHref, type MenuItem } from "@/data/nav";
+import {
+  abroadMenu,
+  admissionMenu,
+  admissionOverviewHref,
+  guideMenu,
+  type MenuItem,
+} from "@/data/nav";
 import { bookingHref, mainNav, primaryPhone, testPrepLinks } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -33,6 +39,7 @@ export function SiteHeader() {
     admissionOverviewHref,
     ...admissionMenu.map((m) => m.href),
     ...abroadMenu.map((m) => m.href),
+    ...guideMenu.map((m) => m.href),
     ...testPrepLinks.map((l) => l.href),
   ].some((href) => isActive(pathname, href));
 
@@ -248,6 +255,12 @@ function ServicesPanel() {
                   </ul>
                 )}
               </MenuLink>
+            ))}
+          </ul>
+          <p className={groupHeading + " pt-3 pb-1.5"}>Guides</p>
+          <ul className="space-y-0.5">
+            {guideMenu.map((item) => (
+              <MenuLink key={item.href} item={item} />
             ))}
           </ul>
         </div>

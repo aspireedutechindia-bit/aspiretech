@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { programmes } from "@/data/admissions";
 import { streams } from "@/data/colleges";
 import { caseStudies } from "@/data/case-studies";
+import { guides } from "@/data/guides";
 import { site } from "@/data/site";
 
 export const dynamic = "force-static";
@@ -14,6 +15,7 @@ const routes: { path: string; priority: number }[] = [
   ...programmes.map((p) => ({ path: p.href, priority: 0.9 })),
   { path: "/colleges/", priority: 0.9 },
   ...streams.map((s) => ({ path: s.href, priority: 0.9 })),
+  ...guides.map((g) => ({ path: g.href, priority: 0.9 })),
   { path: "/apply/", priority: 0.7 },
   { path: "/test-prep/", priority: 0.8 },
   { path: "/sat-preparation/", priority: 0.8 },

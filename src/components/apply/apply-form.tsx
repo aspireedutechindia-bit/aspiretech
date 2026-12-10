@@ -2,7 +2,7 @@
 
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { useEffect, useId, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 
 import type { ApplyValues } from "@/components/apply/apply-schema";
 import {
@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { findCollege, streams } from "@/data/colleges";
+import { findCollege, type Region, regionLabels, streams } from "@/data/colleges";
 import { site, whatsappUrl } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { submitToWeb3Forms } from "@/lib/web3forms";
@@ -29,15 +29,30 @@ const resolver = lazyResolver<ApplyValues>(loadSchema);
 /** Course choices: the college-list streams plus programmes without a list. */
 const streamOptions = [
   ...streams.map((s) => ({ value: s.key as string, label: s.label })),
-  { value: "medical", label: "Medical (NEET)" },
+  { value: "abroad", label: "International (study abroad)" },
   { value: "other", label: "Other programme" },
 ];
 const HELP_ME_CHOOSE = "Not sure yet — help me choose";
+const quotaOptions = [
+  "Merit seat (CAP / entrance merit)",
+  "Management quota (paid seat)",
+  "Either — please advise me",
+];
+const regionOrder: Region[] = ["Pune", "Mumbai", "Maharashtra", "India"];
 
 type Status = "idle" | "success" | "error";
 
-/** Admission-guidance application. Opening /apply/?college=<slug> pre-selects that college. */
-export function ApplyForm({ className }: { className?: string }) {
+type Props = {
+  className?: string;
+  /** "dialog": inside the apply pop-up — no card frame or title (the pop-up has its own). */
+  variant?: "page" | "dialog";
+  /** Pre-selected course and college (slug). Without it, ?college= / ?stream= in the URL is used. */
+  preset?: { stream?: string; college?: string };
+};
+
+/** Admission application. Opening /apply/?college=<slug> pre-selects that college. */
+export function ApplyForm({ className, variant = "page", preset }: Props) {
+  const inDialog = variant === "dialog";
   const uid = useId();
   const [status, setStatus] = useState<Status>("idle");
 
@@ -45,7 +60,7 @@ export function ApplyForm({ className }: { className?: string }) {
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<ApplyValues>({
@@ -57,22 +72,24 @@ export function ApplyForm({ className }: { className?: string }) {
       city: "",
       stream: "",
       college: "",
+      quota: "",
       exam: "",
       message: "",
       botcheck: "",
     },
   });
 
-  // Pre-fill from the link a college card points to (?college=slug or ?stream=mba).
+  // Pre-fill from the pop-up's preset, or from the link (?college=slug or ?stream=mba).
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const found = findCollege(params.get("college") ?? "");
-    const stream = found?.stream.key ?? params.get("stream") ?? "";
+    const slug = preset ? preset.college : params.get("college");
+    const found = findCollege(slug ?? "");
+    const stream = found?.stream.key ?? (preset ? preset.stream : params.get("stream")) ?? "";
     if (streamOptions.some((o) => o.value === stream)) setValue("stream", stream);
     if (found) setValue("college", found.college.name);
-  }, [setValue]);
+  }, [setValue, preset]);
 
-  const streamKey = watch("stream");
+  const streamKey = useWatch({ control, name: "stream" });
   const stream = streams.find((s) => s.key === streamKey);
 
   const onSubmit = async (v: ApplyValues) => {
@@ -94,6 +111,7 @@ export function ApplyForm({ className }: { className?: string }) {
           "Home city": v.city,
           Course: course,
           "Preferred college": college,
+          "Seat type": v.quota,
           "Entrance exam & score": v.exam || "—",
           Message: v.message || "—",
         },
@@ -115,7 +133,8 @@ export function ApplyForm({ className }: { className?: string }) {
       <div
         role="status"
         className={cn(
-          "flex flex-col items-center rounded-3xl border border-line bg-white p-10 text-center shadow-lift",
+          "flex flex-col items-center bg-white text-center",
+          inDialog ? "p-8" : "rounded-3xl border border-line p-10 shadow-lift",
           className,
         )}
       >
@@ -146,21 +165,31 @@ export function ApplyForm({ className }: { className?: string }) {
       onSubmit={handleSubmit(onSubmit)}
       onFocus={() => void loadSchema()}
       noValidate
-      aria-labelledby={`${uid}-title`}
+      aria-labelledby={inDialog ? undefined : `${uid}-title`}
+      aria-label={inDialog ? "Admission application" : undefined}
       className={cn(
-        "relative rounded-3xl border border-line bg-white p-6 shadow-lift sm:p-8",
+        "relative bg-white",
+        inDialog ? "p-6 sm:p-8" : "rounded-3xl border border-line p-6 shadow-lift sm:p-8",
         className,
       )}
     >
-      <h2 id={`${uid}-title`} className="text-h3">
-        Admission application
-      </h2>
-      <p className="mt-2 text-sm text-ink-soft">
-        Tell us about the student and the college you&apos;re aiming for. Fields marked * are
-        required.
-      </p>
+      {inDialog ? (
+        <p className="text-sm text-ink-soft">
+          Share a few details and a counsellor will call you. Fields marked * are required.
+        </p>
+      ) : (
+        <>
+          <h2 id={`${uid}-title`} className="text-h3">
+            Admission application
+          </h2>
+          <p className="mt-2 text-sm text-ink-soft">
+            Tell us about the student and the college you&apos;re aiming for. Fields marked * are
+            required.
+          </p>
+        </>
+      )}
 
-      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+      <div className={cn("grid gap-5 sm:grid-cols-2", inDialog ? "mt-5" : "mt-7")}>
         <div className="sm:col-span-2">
           <Label htmlFor={`${uid}-name`}>Student&apos;s full name *</Label>
           <Input {...field("name")} autoComplete="name" className="mt-2" {...register("name")} />
@@ -228,28 +257,58 @@ export function ApplyForm({ className }: { className?: string }) {
               {...register("college")}
             >
               <option value="">{HELP_ME_CHOOSE}</option>
-              {(["Pune", "Mumbai"] as const).map((city) => (
-                <optgroup key={city} label={city}>
-                  {stream.colleges
-                    .filter((c) => c.city === city)
-                    .map((c) => (
+              {regionOrder.map((region) => {
+                const list = stream.colleges.filter((c) => c.region === region);
+                return list.length === 0 ? null : (
+                  <optgroup key={region} label={regionLabels[region]}>
+                    {list.map((c) => (
                       <option key={c.slug} value={c.name}>
                         {c.name}
                       </option>
                     ))}
-                </optgroup>
-              ))}
+                  </optgroup>
+                );
+              })}
             </select>
           ) : (
             <Input
               {...field("college")}
-              placeholder={streamKey ? "College name, or leave blank" : "Choose a course first"}
+              placeholder={
+                streamKey === "abroad"
+                  ? "Country or university, or leave blank"
+                  : streamKey
+                    ? "College name, or leave blank"
+                    : "Choose a course first"
+              }
               className="mt-2"
               {...register("college")}
             />
           )}
           {errorText("college")}
         </div>
+        <fieldset className="sm:col-span-2">
+          <legend className="text-sm font-semibold text-ink">Seat type *</legend>
+          <div
+            className="mt-2 grid gap-2 sm:grid-cols-3"
+            aria-describedby={errors.quota ? `${uid}-quota-error` : undefined}
+          >
+            {quotaOptions.map((q) => (
+              <label
+                key={q}
+                className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-input bg-white px-3.5 py-3 text-sm leading-snug text-ink transition-colors hover:border-brand-500 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand-500/15"
+              >
+                <input
+                  type="radio"
+                  value={q}
+                  className="mt-0.5 size-4 shrink-0 accent-brand-600"
+                  {...register("quota")}
+                />
+                {q}
+              </label>
+            ))}
+          </div>
+          {errorText("quota")}
+        </fieldset>
         <div className="sm:col-span-2">
           <Label htmlFor={`${uid}-exam`}>Entrance exam &amp; score</Label>
           <Input
@@ -260,7 +319,7 @@ export function ApplyForm({ className }: { className?: string }) {
           />
           {errorText("exam")}
         </div>
-        <div className="sm:col-span-2">
+        <div className={cn("sm:col-span-2", inDialog && "hidden")}>
           <Label htmlFor={`${uid}-message`}>Anything else?</Label>
           <Textarea
             {...field("message")}
@@ -276,9 +335,10 @@ export function ApplyForm({ className }: { className?: string }) {
       </div>
 
       <p className="mt-6 text-xs leading-relaxed text-ink-soft">
-        This is an application for Aspire&apos;s admission guidance, not an application to the
-        college itself. Final admission is through the college&apos;s official process; we help you
-        through every step.
+        This is a request for Aspire&apos;s admission help, not an application to the college
+        itself. Admission is completed through the college&apos;s official process — merit rounds or
+        the institute&apos;s management quota, as per the rules — and we guide you through every
+        step.
       </p>
 
       <div aria-live="assertive">{status === "error" && <SubmitError what="application" />}</div>

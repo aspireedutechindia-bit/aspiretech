@@ -59,8 +59,8 @@ export const services: Service[] = [
 export const whyChooseUs = [
   {
     icon: GraduationCap,
-    title: "10+ years of expertise",
-    text: "A decade of guiding students and families through admissions — in India and abroad.",
+    title: "20+ years of expertise",
+    text: "Over two decades and 5340+ successful admissions — guiding students and families in India and abroad.",
   },
   {
     icon: Target,
@@ -106,12 +106,13 @@ export const studyAbroadSteps = [
 export const aboutFeatures = [
   "MBA, engineering & medical admission guidance",
   "CAP and counselling-round strategy",
+  "Merit & management quota (paid seats) guidance",
   "Certified test prep experts",
   "Personalised counselling",
   "Free first counselling session",
   "SOP, LOR & essay writing help",
   "High success & scholarship rate",
-  "1000+ students placed abroad",
+  "5340+ successful admissions",
   "Global university network",
   "End-to-end visa support",
   "IELTS, SAT & GRE coaching available",

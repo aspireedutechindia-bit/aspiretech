@@ -1,13 +1,14 @@
 import { ArrowRight, Info } from "lucide-react";
 import Link from "next/link";
 
+import { ApplyButton } from "@/components/apply/apply-button";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { Button } from "@/components/ui/button";
-import { applyHref, featuredColleges, streams } from "@/data/colleges";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { featuredColleges, streams } from "@/data/colleges";
 import { cn } from "@/lib/utils";
 
-/** Homepage: a few popular colleges per course, linking to the full lists and the apply form. */
+/** Homepage: a few popular colleges per course. "Apply" opens the admission pop-up. */
 export function CollegesSection() {
   return (
     <section aria-labelledby="colleges-title" className="section bg-white">
@@ -16,8 +17,8 @@ export function CollegesSection() {
           <SectionHeading
             id="colleges-title"
             eyebrow="Colleges"
-            title="Popular colleges in Pune & Mumbai"
-            intro="A few of the MBA, law and engineering colleges our students aim for. Pick one and apply — we'll guide you through its admission process."
+            title="Top colleges our students aim for"
+            intro="Engineering, MBBS, MBA, law and BBA colleges in Pune, Mumbai and across India. Tap Apply — we'll help you with admission through merit or the management quota."
           />
           <Button asChild variant="outline" size="lg" className="self-start lg:self-auto">
             <Link href="/colleges/">
@@ -26,12 +27,19 @@ export function CollegesSection() {
           </Button>
         </div>
 
-        <RevealGroup as="ul" className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <p className="mt-10 flex items-center gap-2 text-sm font-semibold text-ink-soft md:hidden">
+          Swipe to see all {streams.length} courses
+          <ArrowRight className="size-4" aria-hidden />
+        </p>
+        <RevealGroup
+          as="ul"
+          className="relative -mx-5 mt-4 flex snap-x snap-mandatory scroll-px-5 [scrollbar-width:none] gap-4 overflow-x-auto px-5 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-3"
+        >
           {streams.map((s) => (
             <RevealItem
               as="li"
               key={s.key}
-              className="flex min-w-0 flex-col rounded-3xl border border-line bg-paper p-6 sm:p-7"
+              className="flex w-[86%] min-w-0 shrink-0 snap-start flex-col rounded-3xl border border-line bg-paper p-5 sm:w-[70%] sm:p-7 md:w-auto"
             >
               <div className="flex items-center gap-4">
                 <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-brand-600 shadow-soft">
@@ -50,26 +58,28 @@ export function CollegesSection() {
                       <span className="block truncate font-semibold text-ink" title={c.name}>
                         {c.short ?? c.name}
                       </span>
-                      <span className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-soft">
+                      <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-ink-soft">
                         <span
                           className={cn(
-                            "rounded-full px-2 py-px font-bold",
-                            c.city === "Pune"
+                            "shrink-0 rounded-full px-2 py-px font-bold",
+                            c.region === "Pune"
                               ? "bg-saffron-100 text-saffron-700"
                               : "bg-brand-50 text-brand-700",
                           )}
                         >
                           {c.city}
                         </span>
-                        {c.area}
+                        <span className="truncate">
+                          {c.cutoff ? `Cut-off ${c.cutoff}` : c.fees ? c.fees : c.area}
+                        </span>
                       </span>
                     </span>
-                    <Link
-                      href={applyHref(c.slug)}
+                    <ApplyButton
+                      college={c.slug}
                       className="shrink-0 rounded-full px-3 py-1.5 text-sm font-bold text-brand-600 transition-colors hover:bg-brand-50"
                     >
-                      Apply<span className="sr-only"> for admission guidance: {c.name}</span>
-                    </Link>
+                      Apply<span className="sr-only"> for admission: {c.name}</span>
+                    </ApplyButton>
                   </li>
                 ))}
               </ul>
@@ -86,25 +96,28 @@ export function CollegesSection() {
               </Link>
             </RevealItem>
           ))}
+
+          <RevealItem
+            as="li"
+            className="flex w-[86%] min-w-0 shrink-0 snap-start flex-col justify-between gap-6 rounded-3xl bg-ink p-6 text-white sm:w-[70%] sm:p-7 md:w-auto"
+          >
+            <div>
+              <p className="font-display text-2xl">Aiming for a college that isn&apos;t listed?</p>
+              <p className="mt-3 leading-relaxed text-white/75">
+                We guide admissions to many more colleges across Maharashtra and India — on merit or
+                through the management quota (paid seats). 100% legal, transparent process.
+              </p>
+            </div>
+            <ApplyButton className={buttonVariants({ size: "lg", className: "self-start" })}>
+              Apply for admission <ArrowRight aria-hidden />
+            </ApplyButton>
+          </RevealItem>
         </RevealGroup>
 
-        <div className="mt-10 flex flex-col gap-5 rounded-3xl bg-ink p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div>
-            <p className="font-display text-xl">Aiming for a college that isn&apos;t listed?</p>
-            <p className="mt-1 text-sm text-white/70">
-              We guide admissions to many more colleges in Pune and Mumbai — tell us your choice.
-            </p>
-          </div>
-          <Button asChild size="lg" className="shrink-0">
-            <Link href={applyHref()}>
-              Apply now <ArrowRight />
-            </Link>
-          </Button>
-        </div>
-        <p className="mt-5 flex gap-2 text-xs leading-relaxed text-ink-soft">
+        <p className="mt-6 flex gap-2 text-xs leading-relaxed text-ink-soft">
           <Info className="mt-px size-3.5 shrink-0" aria-hidden />
-          Aspire is an independent counselling service, not affiliated with these colleges.
-          Admission is through each college&apos;s official process.
+          Fees and cut-offs are indicative. Aspire is an independent counselling service, not
+          affiliated with these colleges; admission is through each college&apos;s official process.
         </p>
       </div>
     </section>

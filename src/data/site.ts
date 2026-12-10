@@ -7,16 +7,44 @@ export const site = {
   shortName: "Aspire EduTech",
   tagline: "Empowering Dreams, Guiding Futures",
   description:
-    "Aspire EduTech Services is a Pune-based education consultancy with 10+ years of experience, helping students across Maharashtra secure admission to top colleges in Pune and Mumbai for MBA, engineering, medical and other programmes — plus study abroad guidance and SAT, GRE and GMAT coaching.",
+    "Aspire EduTech Services is a Pune-based admission consultancy with 20+ years of experience, helping students across Maharashtra — and NRI students from the Gulf — secure admission to top engineering, medical, law, MBA and BBA colleges in Pune, Mumbai and across India, through merit and management quota seats. Plus study abroad guidance and SAT, GRE and GMAT coaching.",
+  /** Short default meta description (≤ 160 characters, so search results show it whole). */
+  metaDescription:
+    "Admission consultants in Wakad, Pune: 20+ years, 5340+ admissions — engineering, MBBS, MBA, law and BBA, merit or management quota. Free first advisory meet.",
   url: "https://aspireedutech.in",
   locale: "en_IN",
-  foundingNote: "10+ years of education consulting",
-  experienceYears: 10,
+  foundingNote: "20+ years of education consulting",
+  // From the January 2026 brochure ("20+ years of experience").
+  experienceYears: 20,
+  /** Brochure strapline. */
+  mission: "Moulding aspiring students into outstanding engineers, doctors & lawyers",
 
+  // Shown in the header, footer and menus.
   phones: [
     { display: "+91 92701 43334", tel: "+919270143334" },
     { display: "+91 87673 31852", tel: "+918767331852" },
   ],
+  /**
+   * Further helplines from the January 2026 brochure, listed on the contact page.
+   * TODO-review: the brochure's front page also prints "927014334" (9 digits) — assumed to be
+   * +91 92701 43334 above. Please confirm these numbers are current.
+   */
+  helplines: [
+    { display: "+91 72181 33538", tel: "+917218133538" },
+    { display: "+91 93227 37690", tel: "+919322737690" },
+    { display: "+91 81081 09581", tel: "+918108109581" },
+    { display: "+91 79033 34159", tel: "+917903334159" },
+  ],
+  /** Contact for NRI / Gulf students (from the "Study in India" flyer). */
+  nriContact: {
+    name: "Amit Kumar",
+    role: "Business Development Manager",
+    display: "+91 87673 31852",
+    tel: "+918767331852",
+    whatsapp: "918767331852",
+  },
+  /** Brochure: headquarters in Wakad, Pune; "14+ offices across India" in these cities. */
+  officeCities: ["Pune", "Mumbai", "Delhi", "Kota", "Bengaluru", "Chennai", "Patna", "Ranchi"],
   whatsapp: {
     number: "919270143334",
     display: "+91 92701 43334",
@@ -67,17 +95,16 @@ export function whatsappUrl(message: string = site.whatsapp.defaultMessage) {
 
 export const primaryPhone = site.phones[0];
 
-/**
- * Homepage counters.
- * TODO: confirm these figures — they are copied from the old About page
- * ("1000+ Students Placed Abroad", 90% Success Rate, 88% Success Admission, 95% Satisfied Student).
- */
+/** Homepage counters — from the January 2026 brochure. */
 export const stats = [
-  { value: 1000, suffix: "+", label: "Students placed abroad" },
-  { value: 90, suffix: "%", label: "Success rate" },
-  { value: 88, suffix: "%", label: "Admission success" },
-  { value: 95, suffix: "%", label: "Satisfied students" },
+  { value: 5340, suffix: "+", label: "Successful admissions" },
+  { value: 20, suffix: "+", label: "Years of experience" },
+  { value: 99, suffix: "%", label: "Success rate" },
+  { value: 14, suffix: "+", label: "Offices across India" },
 ] as const;
+
+/** Brochure promises, shown as ticks. "Guaranteed admissions" is deliberately left out. */
+export const trustPoints = ["100% legal process", "Transparent fees", "Merit & management quota"];
 
 export type NavLink = { label: string; href: string; description?: string };
 

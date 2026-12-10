@@ -43,12 +43,15 @@ ErrorDocument 404 /404.html
   RewriteRule ^admission-counseling/?$ /admission-counselling/ [L,R=301,NC]
   RewriteRule ^(test-preparation|testprep)/?$ /test-prep/ [L,R=301,NC]
   # Short, easy-to-share addresses for the admission pages
-  RewriteRule ^(mba|mms|mba-admissions?)/?$ /mba-admission/ [L,R=301,NC]
+  RewriteRule ^(mba|mms|mba-admissions)/?$ /mba-admission/ [L,R=301,NC]
   RewriteRule ^(engineering|jee|mht-cet|engineering-admissions)/?$ /engineering-admission/ [L,R=301,NC]
   RewriteRule ^(medical|neet|mbbs|medical-admissions)/?$ /medical-admission/ [L,R=301,NC]
   RewriteRule ^(admissions?|admission-guidance)/?$ /admission-counselling/ [L,R=301,NC]
-  RewriteRule ^(mba|law|engineering)-colleges/?$ /colleges/$1/ [L,R=301,NC]
+  RewriteRule ^(mba|law|engineering|medical|bba)-colleges/?$ /colleges/$1/ [L,R=301,NC]
+  RewriteRule ^(mbbs|medical)-colleges?/?$ /colleges/medical/ [L,R=301,NC]
   RewriteRule ^(college|college-list)/?$ /colleges/ [L,R=301,NC]
+  RewriteRule ^(management-quota|mq|paid-seats?)/?$ /management-quota-admission/ [L,R=301,NC]
+  RewriteRule ^(nri|nri-admissions|study-in-india)/?$ /nri-admission/ [L,R=301,NC]
   RewriteRule ^(apply-now|application)/?$ /apply/ [L,R=301,NC]
 
   # --- 3. Add the trailing slash to page URLs (/about-us -> /about-us/) ---

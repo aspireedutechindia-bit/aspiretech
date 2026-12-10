@@ -17,9 +17,9 @@ import { bookingHref } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Study Abroad Consultants in Pune — USA, UK, Canada, Australia & Europe",
+  title: "Study Abroad Consultants in Pune",
   description:
-    "End-to-end study abroad guidance from Aspire EduTech, Wakad, Pune: country and university selection, applications, SOPs, scholarships and student visas for the USA, UK, Canada, Australia and Europe.",
+    "Study abroad guidance in Wakad, Pune: university selection, applications, SOPs, scholarships and visas for the USA, UK, Canada, Australia and Europe.",
   path: "/study-abroad/",
 });
 

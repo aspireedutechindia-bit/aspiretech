@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Globe, Mail, MapPin, Phone } from "lucide-react";
 
 import { WhatsAppIcon } from "@/components/shared/brand-icons";
 import { fullAddress, site, whatsappUrl } from "@/data/site";
@@ -32,7 +32,7 @@ export function ContactCards({ full = false, className }: { full?: boolean; clas
         </span>
         <span>
           <span className={label}>Call us</span>
-          {site.phones.map((p) => (
+          {[...site.phones, ...(full ? site.helplines : [])].map((p) => (
             <a
               key={p.tel}
               href={`tel:${p.tel}`}
@@ -56,6 +56,28 @@ export function ContactCards({ full = false, className }: { full?: boolean; clas
       </li>
       {full && (
         <>
+          <li>
+            <a
+              href={`https://wa.me/${site.nriContact.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={card}
+            >
+              <span className={iconWrap}>
+                <Globe className="size-5" aria-hidden />
+              </span>
+              <span>
+                <span className={label}>NRI & Gulf students</span>
+                <span className="mt-1 block font-semibold text-ink">
+                  {site.nriContact.name} · {site.nriContact.display}
+                </span>
+                <span className="block text-sm text-ink-soft">
+                  {site.nriContact.role} (WhatsApp)
+                </span>
+                <span className="sr-only">(opens WhatsApp in a new tab)</span>
+              </span>
+            </a>
+          </li>
           <li>
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={card}>
               <span className={iconWrap}>

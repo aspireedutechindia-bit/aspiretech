@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "GMAT Coaching in Pune for MBA Abroad",
   description:
-    "GMAT Focus Edition coaching in Wakad, Pune: Quant, Verbal and Data Insights strategy, weekly mock tests and personalised mentoring for top business schools worldwide.",
+    "GMAT Focus Edition coaching in Wakad, Pune: Quant, Verbal and Data Insights strategy, weekly mock tests and personal mentoring for top business schools.",
   path: "/gmat-preparation/",
 });
 

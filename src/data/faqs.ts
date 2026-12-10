@@ -13,7 +13,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Which courses do you help with?",
-    a: "Admission guidance for MBA/MMS, engineering (JEE Main / MHT-CET), medical courses through NEET, and other programmes such as pharmacy, law, BBA/BCA, nursing and architecture — mainly at colleges in Pune and Mumbai. We also guide students who plan to study abroad.",
+    a: "Admission guidance for engineering (JEE Main / MHT-CET and institute exams such as BITSAT and VITEEE), MBBS through NEET, MBA/MMS, law, BBA/BMS and other programmes such as pharmacy and architecture — at colleges in Pune, Mumbai and across India. We also guide students who plan to study abroad.",
   },
   {
     q: "I'm not from Pune. Can you still help me?",
@@ -22,6 +22,14 @@ export const homeFaqs: Faq[] = [
   {
     q: "What is CAP?",
     a: "CAP (Centralised Admission Process) is how Maharashtra's State CET Cell fills seats in professional courses such as engineering, MBA/MMS and pharmacy. You register, verify your documents and submit an option form listing colleges in order of preference; seats are then allotted on merit over several rounds.",
+  },
+  {
+    q: "What is management quota admission?",
+    a: "Private and unaided colleges may fill a share of their seats at institute level — often called management quota or paid seats — as government rules allow. Fees are usually higher than merit seats, and you still need to meet the eligibility (and, for MBBS, NEET) requirements. We explain the options, fees and process transparently, and help you apply through the college's legal process.",
+  },
+  {
+    q: "Do you help NRI students from the UAE and Gulf countries?",
+    a: "Yes. We guide NRI students and parents in the UAE and other Gulf countries through engineering admission in top Indian colleges — NITs, BITS Pilani, VIT, SRM, COEP, VJTI and more — including NRI and international student routes. Most of the process can be handled over WhatsApp and phone.",
   },
   {
     q: "When should I contact you?",
@@ -33,7 +41,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Do you guarantee admission?",
-    a: "No one can honestly guarantee a seat — allotments depend on your score, category and the competition each year. What we do is make sure your choices, forms and deadlines give you the best realistic chance.",
+    a: "We don't make fake promises. Seats depend on your score, category, budget and each year's competition. What we do is work with accountability — a realistic college list across merit and management quota options, and forms and deadlines handled so you get the best possible chance.",
   },
   {
     q: "Do you still help with study abroad and test prep?",
@@ -49,15 +57,16 @@ export const admissionFaqs: Faq[] = [
   },
   {
     q: "Which colleges do you help with?",
-    a: "We focus on colleges in Pune and Mumbai — government, aided, private and university-run — and shortlist the ones that fit your score, course, budget and preferences. You can browse our lists of MBA, law and engineering colleges on the Colleges page and apply online.",
+    a: "Mainly colleges in Pune and Mumbai, plus top institutes across India — government, aided, private, deemed and university-run — shortlisted to fit your score, course, budget and preferences. Browse our engineering, MBBS, MBA, law and BBA college lists on the Colleges page and apply online.",
   },
   homeFaqs[2]!,
   homeFaqs[3]!,
+  homeFaqs[4]!,
   {
     q: "Is there a fee for counselling?",
     a: "Your first counselling session is free. After that we'll recommend a guidance plan based on your course and needs, and explain the fee upfront.",
   },
-  homeFaqs[6]!,
+  homeFaqs[8]!,
 ];
 
 /** Test prep overview (new copy, TODO-review). */

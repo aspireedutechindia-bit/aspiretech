@@ -60,11 +60,11 @@ export function ProgrammePage({ slug }: { slug: string }) {
                 </span>
                 <span className="flex-1">
                   <span className="block font-semibold text-ink">
-                    Browse {collegeList.noun} colleges in Pune &amp; Mumbai
+                    Browse top {collegeList.noun} colleges
                   </span>
                   <span className="block text-sm text-ink-soft">
-                    {collegeList.colleges.length} colleges, with the exams each one uses — and apply
-                    online
+                    {collegeList.colleges.length} colleges with fees and cut-offs — apply for merit
+                    or management quota admission
                   </span>
                 </span>
                 <ArrowRight

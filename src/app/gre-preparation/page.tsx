@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "GRE Coaching in Pune for MS & PhD Abroad",
   description:
-    "GRE preparation in Wakad, Pune: the current shorter GRE format explained, diagnostic test, personalised plan, weekly mocks and expert mentors for Master's and PhD admissions abroad.",
+    "GRE preparation in Wakad, Pune: the shorter GRE format explained, a diagnostic test, a personal plan, weekly mocks and expert mentors for MS and PhD admissions.",
   path: "/gre-preparation/",
 });
 
