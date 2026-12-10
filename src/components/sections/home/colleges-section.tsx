@@ -8,26 +8,27 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { featuredColleges, streams } from "@/data/colleges";
 import { cn } from "@/lib/utils";
 
-/** Homepage: a few popular colleges per course. "Apply" opens the admission pop-up. */
+/** Homepage: featured colleges per course, in a dark band. Each button opens the admission pop-up. */
 export function CollegesSection() {
   return (
-    <section aria-labelledby="colleges-title" className="section bg-white">
+    <section aria-labelledby="colleges-title" className="section bg-ink text-white">
       <div className="container-page">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             id="colleges-title"
-            eyebrow="Colleges"
-            title="Top colleges our students aim for"
-            intro="Engineering, MBBS, MBA, law and BBA colleges in Pune, Mumbai and across India. Tap Apply — we'll help you with admission through merit or the management quota."
+            eyebrow="Featured colleges"
+            title="Get admission in top colleges"
+            intro="Engineering, MBA, law, BBA and MBBS colleges in Pune, Mumbai and across India. Tap a college — we'll help you get in through merit rounds, or direct admission under the management quota where the college offers it."
+            invert
           />
-          <Button asChild variant="outline" size="lg" className="self-start lg:self-auto">
+          <Button asChild variant="outline-inverse" size="lg" className="self-start lg:self-auto">
             <Link href="/colleges/">
               Browse all colleges <ArrowRight />
             </Link>
           </Button>
         </div>
 
-        <p className="mt-10 flex items-center gap-2 text-sm font-semibold text-ink-soft md:hidden">
+        <p className="mt-10 flex items-center gap-2 text-sm font-semibold text-white/70 md:hidden">
           Swipe to see all {streams.length} courses
           <ArrowRight className="size-4" aria-hidden />
         </p>
@@ -39,7 +40,7 @@ export function CollegesSection() {
             <RevealItem
               as="li"
               key={s.key}
-              className="flex w-[86%] min-w-0 shrink-0 snap-start flex-col rounded-3xl border border-line bg-paper p-5 sm:w-[70%] sm:p-7 md:w-auto"
+              className="flex w-[86%] min-w-0 shrink-0 snap-start flex-col rounded-3xl bg-paper p-5 text-ink sm:w-[70%] sm:p-7 md:w-auto"
             >
               <div className="flex items-center gap-4">
                 <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-brand-600 shadow-soft">
@@ -76,9 +77,9 @@ export function CollegesSection() {
                     </span>
                     <ApplyButton
                       college={c.slug}
-                      className="shrink-0 rounded-full px-3 py-1.5 text-sm font-bold text-brand-600 transition-colors hover:bg-brand-50"
+                      className="shrink-0 rounded-full bg-saffron-500 px-3 py-1.5 text-xs font-bold whitespace-nowrap text-ink transition-colors hover:bg-saffron-400"
                     >
-                      Apply<span className="sr-only"> for admission: {c.name}</span>
+                      Get admission help<span className="sr-only">: {c.name}</span>
                     </ApplyButton>
                   </li>
                 ))}
@@ -99,7 +100,7 @@ export function CollegesSection() {
 
           <RevealItem
             as="li"
-            className="flex w-[86%] min-w-0 shrink-0 snap-start flex-col justify-between gap-6 rounded-3xl bg-ink p-6 text-white sm:w-[70%] sm:p-7 md:w-auto"
+            className="flex w-[86%] min-w-0 shrink-0 snap-start flex-col justify-between gap-6 rounded-3xl bg-gradient-to-br from-brand-700 to-plum-600 p-6 text-white sm:w-[70%] sm:p-7 md:w-auto"
           >
             <div>
               <p className="font-display text-2xl">Aiming for a college that isn&apos;t listed?</p>
@@ -114,7 +115,7 @@ export function CollegesSection() {
           </RevealItem>
         </RevealGroup>
 
-        <p className="mt-6 flex gap-2 text-xs leading-relaxed text-ink-soft">
+        <p className="mt-6 flex gap-2 text-xs leading-relaxed text-white/65">
           <Info className="mt-px size-3.5 shrink-0" aria-hidden />
           Fees and cut-offs are indicative. Aspire is an independent counselling service, not
           affiliated with these colleges; admission is through each college&apos;s official process.

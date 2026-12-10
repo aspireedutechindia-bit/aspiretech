@@ -20,6 +20,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { site, whatsappUrl } from "@/data/site";
 import type { FormValues } from "@/components/contact/contact-schema";
 import { cn } from "@/lib/utils";
+import { markEnquirySent } from "@/lib/apply-link";
 import { submitLead } from "@/lib/submit-lead";
 
 export const interestOptions = [
@@ -105,6 +106,7 @@ export function ContactForm({
         },
       );
       setStatus("success");
+      markEnquirySent();
       reset();
     } catch {
       setStatus("error");

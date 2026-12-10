@@ -1,10 +1,44 @@
-import { ArrowRight, Award, CalendarCheck, CircleCheck, Plane, Trophy } from "lucide-react";
+import { Award, CalendarCheck, CircleCheck, Plane, Trophy } from "lucide-react";
 import Link from "next/link";
 
-import { ApplyButton } from "@/components/apply/apply-button";
+import { type HeroSlide, HeroSlider } from "@/components/sections/home/hero-slider";
 import { Picture } from "@/components/shared/picture";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { bookingHref, site, stats, trustPoints } from "@/data/site";
+import { site, stats, trustPoints } from "@/data/site";
+
+/** The rotating messages: direct admission by course, then quota seats. */
+const heroSlides: HeroSlide[] = [
+  {
+    eyebrow: "Engineering · B.E. / B.Tech",
+    title: "Direct admission in top",
+    highlight: "engineering colleges",
+    text: "Pune, Mumbai and across India — through MHT-CET / JEE Main merit (CAP) rounds, or direct admission under the management quota at private colleges.",
+    stream: "engineering",
+    more: { href: "/colleges/engineering/", label: "See engineering colleges" },
+  },
+  {
+    eyebrow: "MBA · PGDM · MMS",
+    title: "Direct admission in top",
+    highlight: "MBA colleges",
+    text: "With your CAT, MAH-MBA CET, CMAT or MAT score — or direct admission under the management quota. We shortlist colleges that fit your score and budget.",
+    stream: "mba",
+    more: { href: "/colleges/mba/", label: "See MBA colleges" },
+  },
+  {
+    eyebrow: "Law · BA LLB · BBA LLB · LLB",
+    title: "Direct admission in top",
+    highlight: "law colleges",
+    text: "Five-year and three-year law in Pune and Mumbai — through CLAT or MH-CET Law merit, or the management quota where the college offers it.",
+    stream: "law",
+    more: { href: "/colleges/law/", label: "See law colleges" },
+  },
+  {
+    eyebrow: "Management & NRI quota",
+    title: "Management & NRI quota seats,",
+    highlight: "done the legal way",
+    text: "For students from Maharashtra, other states and NRI / Gulf families. Transparent fees, official process, and one counsellor with you until admission.",
+    more: { href: "/management-quota-admission/", label: "How the management quota works" },
+  },
+];
 
 /*
  * Illustration geometry (viewBox 560 × 560): routes from cities across Maharashtra
@@ -43,56 +77,17 @@ export function Hero() {
             {"MBA · Engineering · Medical · International"}
           </p>
 
-          <h1 id="hero-title" className="mt-6 text-display">
-            {/* A plain-language line inside the H1 tells search engines and AI assistants
-                what the business is; the tagline below stays the visual headline. */}
-            <span className="mb-3 block font-sans text-base font-bold tracking-normal text-brand-600 sm:text-lg">
-              College admission consultants in Pune
-            </span>{" "}
-            Empowering{" "}
-            <span className="relative inline-block">
-              Dreams,
-              <svg
-                aria-hidden
-                viewBox="0 0 300 24"
-                preserveAspectRatio="none"
-                className="absolute -bottom-2 left-0 h-3 w-full text-saffron-500"
-              >
-                <path
-                  d="M3 17C60 7 160 3 297 11"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>{" "}
-            <span className="bg-gradient-to-r from-brand-600 via-brand-500 to-plum-500 bg-clip-text text-transparent">
-              Guiding Futures
-            </span>
+          <h1
+            id="hero-title"
+            className="mt-6 font-sans text-base font-bold tracking-normal text-brand-600 sm:text-lg"
+          >
+            College admission consultants in Pune — merit, direct &amp; management quota admission
           </h1>
 
-          {/* Not animated: this paragraph can be the page's largest text block (the LCP
-              element), and fading it in would delay that metric. */}
-          <p className="mt-7 max-w-xl text-lead text-ink-soft">
-            We help students from across Maharashtra and abroad get admission to top engineering,
-            medical, MBA and law colleges in Pune, Mumbai and across India — through merit or the
-            management quota — and to universities abroad. Aspire guides you at every step.
-          </p>
-
-          <div
-            className="mt-9 flex animate-rise flex-col gap-3 sm:flex-row"
-            style={{ animationDelay: "200ms" }}
-          >
-            <Button asChild size="lg">
-              <Link href={bookingHref}>
-                Book Free Counselling
-                <ArrowRight className="transition-transform group-hover/button:translate-x-0.5" />
-              </Link>
-            </Button>
-            <ApplyButton className={buttonVariants({ size: "lg", variant: "outline" })}>
-              Apply for Admission
-            </ApplyButton>
+          {/* The first message is in the HTML and visible straight away (no fade-in), so it
+              doesn't delay the page's first paint. */}
+          <div className="mt-5">
+            <HeroSlider slides={heroSlides} />
           </div>
 
           <ul

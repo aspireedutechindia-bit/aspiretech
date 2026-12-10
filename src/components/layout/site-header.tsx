@@ -7,7 +7,8 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import { Logo } from "@/components/layout/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
-import { Button } from "@/components/ui/button";
+import { ApplyButton } from "@/components/apply/apply-button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   abroadMenu,
   admissionMenu,
@@ -82,21 +83,29 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <a
             href={`tel:${primaryPhone.tel}`}
-            className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-brand-600 xl:inline-flex"
+            className="hidden items-center gap-2.5 rounded-full py-1 pr-2 pl-1 text-ink transition-colors hover:text-brand-600 xl:inline-flex"
           >
-            <span className="grid size-8 place-items-center rounded-full bg-brand-50 text-brand-600">
+            <span className="grid size-10 place-items-center rounded-full border-2 border-saffron-500 text-saffron-600">
               <Phone className="size-4" aria-hidden />
             </span>
-            {primaryPhone.display}
+            <span className="leading-tight">
+              <span className="block text-xs text-ink-soft">Call anytime</span>
+              <span className="block text-sm font-bold tabular-nums">{primaryPhone.display}</span>
+            </span>
           </a>
-          <Button asChild size="default" className="hidden sm:inline-flex">
-            <Link href={bookingHref}>
-              {/* Shorter label where the full menu and button share a narrow row (1024–1279px). */}
-              <span className="lg:hidden xl:inline">Book Free Counselling</span>
-              <span className="hidden lg:inline xl:hidden">Book Free Session</span>
-              <ArrowRight className="transition-transform group-hover/button:translate-x-0.5" />
-            </Link>
-          </Button>
+          <a
+            href={`tel:${primaryPhone.tel}`}
+            aria-label={`Call ${primaryPhone.display}`}
+            className="hidden size-10 place-items-center rounded-full border-2 border-saffron-500 text-saffron-600 sm:grid xl:hidden"
+          >
+            <Phone className="size-4" aria-hidden />
+          </a>
+          <ApplyButton
+            className={cn(buttonVariants(), "h-10 px-4 text-sm sm:h-11 sm:px-6 sm:text-[0.95rem]")}
+          >
+            Enquire Now
+            <ArrowRight className="hidden transition-transform group-hover/button:translate-x-0.5 min-[400px]:block" />
+          </ApplyButton>
           <MobileNav pathname={pathname} />
         </div>
       </div>

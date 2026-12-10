@@ -19,10 +19,11 @@ export const site = {
   /** Brochure strapline. */
   mission: "Moulding aspiring students into outstanding engineers, doctors & lawyers",
 
-  // Shown in the header, footer and menus.
+  // Shown in the header, footer and menus. The first one is the main number (call buttons,
+  // Google's business details).
   phones: [
-    { display: "+91 92701 43334", tel: "+919270143334" },
     { display: "+91 87673 31852", tel: "+918767331852" },
+    { display: "+91 92701 43334", tel: "+919270143334" },
   ],
   /**
    * Further helplines from the January 2026 brochure, listed on the contact page.
@@ -46,8 +47,8 @@ export const site = {
   /** Brochure: headquarters in Wakad, Pune; "14+ offices across India" in these cities. */
   officeCities: ["Pune", "Mumbai", "Delhi", "Kota", "Bengaluru", "Chennai", "Patna", "Ranchi"],
   whatsapp: {
-    number: "919270143334",
-    display: "+91 92701 43334",
+    number: "918767331852",
+    display: "+91 87673 31852",
     defaultMessage:
       "Hi Aspire EduTech! I'd like to book a free counselling session. Please share the available slots.",
   },

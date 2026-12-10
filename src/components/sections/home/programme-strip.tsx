@@ -3,10 +3,10 @@ import Link from "next/link";
 
 import { programmes } from "@/data/admissions";
 
-/** Admission programmes at a glance, overlapping the bottom of the hero. */
+/** Admission programmes at a glance, under the service cards. */
 export function ProgrammeStrip() {
   return (
-    <section aria-labelledby="programmes-strip-title" className="relative z-10 -mt-16 lg:-mt-20">
+    <section aria-labelledby="programmes-strip-title" className="relative pt-10 lg:pt-12">
       <div className="container-page">
         <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-lift">
           <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5 sm:px-6">

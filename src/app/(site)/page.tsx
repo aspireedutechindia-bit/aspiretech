@@ -11,6 +11,7 @@ import { ExamsSection } from "@/components/sections/home/exams-section";
 import { Journey } from "@/components/sections/home/journey";
 import { NriSection } from "@/components/sections/home/nri-section";
 import { ProgrammeStrip } from "@/components/sections/home/programme-strip";
+import { ServiceCards } from "@/components/sections/home/service-cards";
 import { ServicesGrid } from "@/components/sections/home/services-grid";
 import { StatsBand } from "@/components/sections/home/stats-band";
 import { Testimonials } from "@/components/sections/home/testimonials";
@@ -34,9 +35,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <ServiceCards />
       <ProgrammeStrip />
-      <WhyUsSection />
       <CollegesSection />
+      <WhyUsSection />
       <StatsBand />
       <ServicesGrid />
       <NriSection />

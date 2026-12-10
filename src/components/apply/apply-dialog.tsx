@@ -4,7 +4,7 @@ import { BadgeCheck, X } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
 
 import { ApplyForm } from "@/components/apply/apply-form";
-import { findCollege } from "@/data/colleges";
+import { findCollege, streams } from "@/data/colleges";
 import { site, trustPoints } from "@/data/site";
 import type { ApplyRequest } from "@/lib/apply-link";
 
@@ -23,6 +23,12 @@ export default function ApplyDialog({
   const titleId = useId();
   const found = request.college ? findCollege(request.college) : undefined;
   const collegeName = found ? (found.college.short ?? found.college.name) : undefined;
+  const stream = streams.find((s) => s.key === (found?.stream.key ?? request.stream));
+  const title = collegeName
+    ? `Get admission in ${collegeName}`
+    : stream
+      ? `Get direct admission in a top ${stream.noun} college`
+      : "Get direct admission in your dream college";
 
   useEffect(() => {
     const dialog = ref.current;
@@ -48,7 +54,7 @@ export default function ApplyDialog({
       className="apply-dialog m-auto max-h-[calc(100dvh-1.5rem)] w-[min(40rem,calc(100vw-1.5rem))] overflow-hidden rounded-3xl bg-transparent p-0 text-ink shadow-2xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
     >
       <div className="flex max-h-[calc(100dvh-1.5rem)] flex-col overflow-y-auto overscroll-contain rounded-3xl bg-white">
-        <div className="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-plum-600 px-6 pt-6 pb-7 text-white sm:px-8">
+        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-plum-600 px-6 pt-6 pb-7 text-white sm:px-8">
           <div aria-hidden className="dot-grid absolute inset-0 opacity-20 invert" />
           <button
             type="button"
@@ -63,16 +69,16 @@ export default function ApplyDialog({
           </p>
           <h2
             id={titleId}
-            className="relative mt-2 pr-10 font-display text-2xl leading-tight sm:text-3xl"
+            className="relative mt-2 pr-10 font-display text-2xl leading-tight text-white sm:text-3xl"
           >
-            {collegeName
-              ? `Get admission in ${collegeName}`
-              : "Get admission in your dream college"}
+            {title}
           </h2>
           <p className="relative mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
-            We&apos;ll help you with your college admission — through merit rounds or the{" "}
-            <strong className="font-semibold text-white">management quota (paid seats)</strong>,
-            with a 100% legal and transparent process.
+            We&apos;ll help you get admission — through merit (CAP) rounds or{" "}
+            <strong className="font-semibold text-white">
+              direct admission under the management quota
+            </strong>
+            , with a 100% legal and transparent process.
           </p>
           <ul className="relative mt-4 flex flex-wrap gap-2">
             {[...trustPoints, "Free first advisory meet"].map((t) => (
@@ -89,6 +95,7 @@ export default function ApplyDialog({
         <ApplyForm
           variant="dialog"
           preset={{ stream: found?.stream.key ?? request.stream, college: request.college }}
+          formLabel={request.auto ? "Auto pop-up" : "Apply pop-up"}
         />
       </div>
     </dialog>

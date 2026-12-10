@@ -21,6 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { findCollege, type Region, regionLabels, streams } from "@/data/colleges";
 import { site, whatsappUrl } from "@/data/site";
 import { cn } from "@/lib/utils";
+import { markEnquirySent } from "@/lib/apply-link";
 import { submitLead } from "@/lib/submit-lead";
 
 const loadSchema = () => import("@/components/apply/apply-schema").then((m) => m.applySchema);
@@ -48,10 +49,12 @@ type Props = {
   variant?: "page" | "dialog";
   /** Pre-selected course and college (slug). Without it, ?college= / ?stream= in the URL is used. */
   preset?: { stream?: string; college?: string };
+  /** How the admin names this form, e.g. "Auto pop-up". */
+  formLabel?: string;
 };
 
 /** Admission application. Opening /apply/?college=<slug> pre-selects that college. */
-export function ApplyForm({ className, variant = "page", preset }: Props) {
+export function ApplyForm({ className, variant = "page", preset, formLabel }: Props) {
   const inDialog = variant === "dialog";
   const uid = useId();
   const [status, setStatus] = useState<Status>("idle");
@@ -109,7 +112,7 @@ export function ApplyForm({ className, variant = "page", preset }: Props) {
           quota: v.quota,
           exam: v.exam,
           message: v.message,
-          formLabel: inDialog ? "Apply pop-up" : "Apply page",
+          formLabel: formLabel ?? (inDialog ? "Apply pop-up" : "Apply page"),
           botcheck: v.botcheck,
         },
         {
@@ -129,6 +132,7 @@ export function ApplyForm({ className, variant = "page", preset }: Props) {
         },
       );
       setStatus("success");
+      markEnquirySent();
       reset();
     } catch {
       setStatus("error");
