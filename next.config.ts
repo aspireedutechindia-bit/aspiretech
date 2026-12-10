@@ -63,11 +63,28 @@ const nextConfig: NextConfig = {
     // WordPress query links (/?p=123, /?page_id=…) are not redirected: Next.js keeps the query
     // string on the destination, so "/?p=1 → /" would loop. They simply serve the homepage,
     // whose canonical URL is "/".
-    return legacyRedirects.map(([source, destination]) => ({
-      source,
-      destination,
-      permanent: true,
-    }));
+    return [
+      // www → main domain, kept in code so it works whatever the host's domain settings say.
+      // Two rules so the trailing slash is kept and it is a single hop.
+      ...[
+        { source: "/", destination: "https://aspireedutech.in/" },
+        // Files (sitemap.xml, llms.txt, images) keep their address without a trailing slash.
+        {
+          source: "/:file((?:.+/)?[^/]+\\.[a-zA-Z0-9]+)",
+          destination: "https://aspireedutech.in/:file",
+        },
+        { source: "/:path+", destination: "https://aspireedutech.in/:path+/" },
+      ].map((r) => ({
+        ...r,
+        has: [{ type: "host" as const, value: "www.aspireedutech.in" }],
+        permanent: true,
+      })),
+      ...legacyRedirects.map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
+    ];
   },
   async headers() {
     return [
