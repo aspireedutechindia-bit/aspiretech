@@ -56,7 +56,10 @@ export function CollegesSection() {
                 {featuredColleges(s).map((c) => (
                   <li key={c.slug} className="flex items-center gap-3 px-4 py-3">
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold text-ink" title={c.name}>
+                      <span
+                        className="line-clamp-2 block leading-snug font-semibold text-ink"
+                        title={c.name}
+                      >
                         {c.short ?? c.name}
                       </span>
                       <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-ink-soft">
@@ -77,9 +80,9 @@ export function CollegesSection() {
                     </span>
                     <ApplyButton
                       college={c.slug}
-                      className="shrink-0 rounded-full bg-saffron-500 px-3 py-1.5 text-xs font-bold whitespace-nowrap text-ink transition-colors hover:bg-saffron-400"
+                      className="shrink-0 rounded-full bg-saffron-500 px-3.5 py-1.5 text-sm font-bold whitespace-nowrap text-ink transition-colors hover:bg-saffron-400"
                     >
-                      Get admission help<span className="sr-only">: {c.name}</span>
+                      Enquire<span className="sr-only"> about admission: {c.name}</span>
                     </ApplyButton>
                   </li>
                 ))}

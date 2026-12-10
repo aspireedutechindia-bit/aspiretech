@@ -50,7 +50,11 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
       }}
     >
-      <div className="grid [grid-template-areas:'slide']">
+      {/* Slides move sideways from outside a clipped box rather than fading in. Chrome then
+          counts each message as painted when the page loads, so a later, larger message
+          isn't reported as the page's "largest paint" 30 s in (which would hurt mobile
+          Core Web Vitals). */}
+      <div className="grid overflow-x-clip [grid-template-areas:'slide']">
         {slides.map((s, i) => {
           const active = i === index;
           return (
@@ -62,8 +66,12 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               aria-hidden={!active}
               inert={!active}
               className={cn(
-                "transition-[opacity,translate] duration-500 ease-out [grid-area:slide]",
-                active ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0",
+                "transition-[translate] duration-700 ease-out [grid-area:slide] motion-reduce:transition-none",
+                active
+                  ? "translate-x-0"
+                  : i < index
+                    ? "pointer-events-none -translate-x-[110%]"
+                    : "pointer-events-none translate-x-[110%]",
               )}
             >
               <p className="text-sm font-bold tracking-[0.14em] text-saffron-600 uppercase">

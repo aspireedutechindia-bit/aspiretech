@@ -35,19 +35,25 @@ export function ServiceCards() {
       <h2 id="service-cards-title" className="sr-only">
         How we help you get admission
       </h2>
-      <ul className="container-page grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="container-page grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         {cards.map((c) => (
           <li key={c.title}>
             <Link
               href={c.href}
-              className="group flex h-full flex-col rounded-3xl border border-line bg-white p-6 shadow-lift transition-transform duration-300 hover:-translate-y-1"
+              className="group grid h-full grid-cols-[auto_1fr] gap-x-4 rounded-3xl border border-line bg-white p-4 shadow-lift transition-transform duration-300 hover:-translate-y-1 sm:flex sm:flex-col sm:p-6"
             >
-              <span className="grid size-12 place-items-center rounded-2xl bg-saffron-50 text-saffron-600 transition-colors group-hover:bg-saffron-500 group-hover:text-ink">
+              <span className="row-span-2 grid size-11 place-items-center rounded-2xl bg-saffron-50 text-saffron-600 transition-colors group-hover:bg-saffron-500 group-hover:text-ink sm:size-12">
                 <c.icon className="size-6" aria-hidden />
               </span>
-              <span className="mt-5 font-display text-xl font-semibold text-ink">{c.title}</span>
-              <span className="mt-2 text-sm leading-relaxed text-ink-soft">{c.text}</span>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-600">
+              <span className="flex items-center justify-between gap-2 font-display text-lg font-semibold text-ink sm:mt-5 sm:text-xl">
+                {c.title}
+                <ArrowRight
+                  className="size-4 shrink-0 text-brand-600 transition-transform group-hover:translate-x-1 sm:hidden"
+                  aria-hidden
+                />
+              </span>
+              <span className="mt-1 text-sm leading-relaxed text-ink-soft sm:mt-2">{c.text}</span>
+              <span className="mt-auto hidden items-center gap-1.5 pt-5 text-sm font-semibold text-brand-600 sm:inline-flex">
                 Learn more
                 <ArrowRight
                   className="size-4 transition-transform group-hover:translate-x-1"
