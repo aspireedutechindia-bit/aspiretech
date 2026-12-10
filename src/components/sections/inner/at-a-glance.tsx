@@ -47,10 +47,10 @@ export function AtAGlance({ className }: { className?: string }) {
             {facts.map((f) => (
               <div
                 key={f.label}
-                className="grid grid-cols-[8.5rem_1fr] gap-4 border-t border-line py-3.5 text-sm md:text-[0.9375rem]"
+                className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-t border-line py-3.5 text-sm md:text-[0.9375rem]"
               >
                 <dt className="font-semibold text-ink-soft">{f.label}</dt>
-                <dd className="text-ink">{f.value}</dd>
+                <dd className="min-w-0 break-words text-ink">{f.value}</dd>
               </div>
             ))}
           </dl>

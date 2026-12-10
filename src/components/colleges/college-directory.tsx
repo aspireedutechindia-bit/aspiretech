@@ -116,12 +116,12 @@ export function CollegeDirectory({ streamKey, noun, feesLabel, capExams, college
             <li
               key={c.slug}
               className={cn(
-                "flex flex-col rounded-3xl border border-line bg-white p-6 shadow-soft",
+                "flex min-w-0 flex-col rounded-3xl border border-line bg-white p-6 shadow-soft",
                 !matches(c) && "hidden",
               )}
             >
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-sans text-[1.0625rem] leading-snug font-bold text-ink">
+                <h3 className="min-w-0 font-sans text-[1.0625rem] leading-snug font-bold break-words text-ink">
                   {c.name}
                 </h3>
                 <span

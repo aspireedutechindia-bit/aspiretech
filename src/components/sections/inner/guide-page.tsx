@@ -93,8 +93,8 @@ export function GuidePage({
       </section>
 
       <section className="section bg-white" aria-label="Guide">
-        <div className="container-page grid gap-12 lg:grid-cols-[16rem_1fr] lg:gap-16">
-          <nav aria-label="On this page" className="lg:sticky lg:top-28 lg:self-start">
+        <div className="container-page grid grid-cols-1 gap-12 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+          <nav aria-label="On this page" className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <p className="text-xs font-bold tracking-[0.14em] text-ink-soft uppercase">
               On this page
             </p>
