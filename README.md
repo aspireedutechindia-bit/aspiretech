@@ -1,12 +1,13 @@
 # Aspire EduTech Services — website
 
-The website for **aspireedutech.in**, rebuilt as a fast static site (it replaces the old
-WordPress + Elementor site). It is built with Next.js, but the output is plain HTML, CSS,
-JavaScript and images — no database, no PHP, nothing to update or patch on the server.
+The website for **aspireedutech.in**, rebuilt with Next.js (it replaces the old WordPress +
+Elementor site), plus a private **admin area** where every enquiry from the website's forms is
+saved as a lead.
 
-- **Stack:** Next.js 16 (App Router, static export) · TypeScript · Tailwind CSS 4 · shadcn/ui ·
-  Motion · Lucide icons · react-hook-form + zod · Web3Forms
-- **Output:** the `out/` folder — upload its contents to your hosting and you're done.
+- **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn/ui · Motion ·
+  Lucide icons · react-hook-form + zod · Web3Forms (email) · Neon Postgres (leads)
+- **Hosting:** Vercel. All public pages are pre-rendered static HTML (as fast as a plain
+  static site); only `/api/leads/` and `/admin/` run on the server.
 
 ---
 
@@ -21,15 +22,15 @@ npm run dev        # starts the site at http://localhost:3000
 
 The page reloads automatically as you edit files. Press `Ctrl + C` to stop.
 
-| Command             | What it does                                               |
-| ------------------- | ---------------------------------------------------------- |
-| `npm run dev`       | Local development server with live reload                  |
-| `npm run build`     | Production build into `out/` (also optimises images first) |
-| `npm run preview`   | Serves the built `out/` folder at http://localhost:3000    |
-| `npm run images`    | Re-generates optimised images from `assets/images/`        |
-| `npm run lint`      | Checks the code for problems                               |
-| `npm run typecheck` | Checks TypeScript types                                    |
-| `npm run format`    | Formats all files with Prettier                            |
+| Command             | What it does                                        |
+| ------------------- | --------------------------------------------------- |
+| `npm run dev`       | Local development server with live reload           |
+| `npm run build`     | Production build (also optimises images first)      |
+| `npm run preview`   | Runs the production build at http://localhost:3000  |
+| `npm run images`    | Re-generates optimised images from `assets/images/` |
+| `npm run lint`      | Checks the code for problems                        |
+| `npm run typecheck` | Checks TypeScript types                             |
+| `npm run format`    | Formats all files with Prettier                     |
 
 ---
 
@@ -97,14 +98,23 @@ change: `node scripts/generate-og.mjs`.
 
 ## 3. Settings (environment variables)
 
-Copy `.env.example` to **`.env.local`** and fill in the values. They are built into the site,
-so **run `npm run build` again after changing them.**
+On Vercel: Project → Settings → **Environment Variables** (then redeploy). On your computer:
+copy `.env.example` to **`.env.local`**. Never commit `.env.local`.
 
-| Variable                       | What it is                                                                                                                                                                       |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_WEB3FORMS_KEY`    | Free key from <https://web3forms.com> — enquiries are emailed to the address you register there. **Until this is set the form shows an error and asks people to call/WhatsApp.** |
-| `NEXT_PUBLIC_GA_ID`            | Google Analytics 4 ID, e.g. `G-XXXXXXXXXX` (leave empty to disable)                                                                                                              |
-| `NEXT_PUBLIC_GSC_VERIFICATION` | Google Search Console "HTML tag" verification code (only the `content` value)                                                                                                    |
+| Variable                       | What it is                                                                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                 | Neon Postgres connection string, where leads are stored. **Added automatically** when you connect Neon in Vercel → Storage (see section 5). |
+| `ADMIN_EMAIL`                  | The email you sign in to `/admin/` with.                                                                                                    |
+| `ADMIN_PASSWORD`               | The admin password — at least 10 characters; use a long, unique one.                                                                        |
+| `SESSION_SECRET`               | Random text (32+ characters) that signs the login cookie. Create one with `openssl rand -base64 32`. Changing it signs everyone out.        |
+| `NEXT_PUBLIC_WEB3FORMS_KEY`    | Free key from <https://web3forms.com> — each enquiry is also emailed to the address you register there.                                     |
+| `NEXT_PUBLIC_GA_ID`            | Google Analytics 4 ID, e.g. `G-XXXXXXXXXX` (leave empty to disable)                                                                         |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | Google Search Console "HTML tag" verification code (only the `content` value)                                                               |
+
+`NEXT_PUBLIC_…` values are built into the pages, so they need a rebuild (redeploy) to change.
+
+**Forms keep working if one channel is down:** each enquiry is saved to the database _and_
+emailed through Web3Forms at the same time; the visitor sees "sent" if either succeeds.
 
 ---
 
@@ -112,17 +122,13 @@ so **run `npm run build` again after changing them.**
 
 ```bash
 npm run build
-```
-
-This creates the **`out/`** folder — the complete website. Check it locally before uploading:
-
-```bash
 npm run preview     # then open http://localhost:3000
 ```
 
-> Building on Windows: a small post-build step (`scripts/fix-export-segments.mjs`) fixes the
-> file names of Next.js's page-prefetch files, which come out wrong on Windows. It runs
-> automatically after `npm run build`; you don't need to do anything.
+**On your computer you don't need a database:** without `DATABASE_URL`, leads are stored in a
+local database file in `.data/` (PGlite — git-ignored, delete the folder to start fresh). To
+try the admin locally, put `ADMIN_EMAIL`, `ADMIN_PASSWORD` and `SESSION_SECRET` in
+`.env.local` and open http://localhost:3000/admin/.
 
 ---
 
@@ -137,11 +143,16 @@ push to `master`. The domain's DNS stays at **Hostinger** (where it is managed t
    `aspire-edutech` repository. Vercel detects Next.js — keep the default settings (build
    command `npm run build`, which also generates the images).
 2. **Environment variables** (Project → Settings → Environment Variables), then redeploy:
-   - `NEXT_PUBLIC_WEB3FORMS_KEY` — **required** for the contact and apply forms
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SESSION_SECRET` — **required** for the admin login.
+   - `NEXT_PUBLIC_WEB3FORMS_KEY` — enquiries are also emailed to you
      (free key from <https://web3forms.com>).
    - `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_GSC_VERIFICATION` — optional.
+   - **Database:** Project → **Storage** → Create → **Neon** (Postgres, free plan) → connect
+     it to this project for all environments. This adds `DATABASE_URL` for you. The tables
+     are created automatically on the first enquiry or login.
 3. **Check the preview address** Vercel gives you (`…vercel.app`): click through every page,
-   open an Apply pop-up and send a test enquiry.
+   open an Apply pop-up and send a test enquiry, then sign in at `/admin/` and check that it
+   appears under **Leads**.
 4. **Add the domain:** Project → Settings → **Domains** → add `aspireedutech.in` and
    `www.aspireedutech.in` (set `www` to redirect to `aspireedutech.in`). Vercel then shows the
    exact DNS records to create.
@@ -159,83 +170,39 @@ push to `master`. The domain's DNS stays at **Hostinger** (where it is managed t
 7. **After a few weeks without problems:** take a final backup of the WordPress site in
    Hostinger, then delete it (old WordPress installs are a security risk).
 
-`vercel.json` carries the redirects from old WordPress addresses, the trailing-slash rule,
-image caching and security headers (Vercel's equivalent of `.htaccess`).
+`next.config.ts` carries the redirects from old WordPress addresses, the trailing-slash rule,
+image caching and security headers.
 
 ### Later updates
 
 Edit → commit → `git push`. Vercel rebuilds and publishes in a minute or two; every pull
 request also gets its own preview address.
 
-### Alternative: Apache / LiteSpeed hosting (Hostinger, GoDaddy cPanel)
-
-The site can also be uploaded as plain files to any Apache or LiteSpeed host, where
-`public/.htaccess` takes over the role of `vercel.json`. The steps below describe that route.
-
-#### First time: switch over safely from WordPress
-
-Do this at a quiet time (e.g. late evening). Nothing here is hard to undo **as long as you
-make the backups first.**
-
-1. **Back up the WordPress site — files and database.**
-   - cPanel → **Backup** (or Backup Wizard) → download a **full backup**, _or_
-   - cPanel → **File Manager** → select everything in `public_html` → **Compress** → download
-     the zip; and cPanel → **phpMyAdmin** → select the WordPress database → **Export** → download.
-   - Keep these downloads safe until the new site has been live for a few weeks.
-2. **Build the new site** on your computer: `npm run build`, then `npm run preview` and click
-   through every page once.
-3. **Zip the build:** open the `out/` folder, select **everything inside it** (not the folder
-   itself) and compress it to `site.zip`. Make sure the hidden file **`.htaccess`** is included
-   (on Windows: View → Show → Hidden items).
-4. **Move WordPress aside (don't delete yet):** cPanel → File Manager → `public_html` →
-   create a folder `old-wordpress` and move all existing files into it.
-5. **Upload:** in `public_html`, click **Upload**, choose `site.zip`, then right-click it →
-   **Extract**. Delete `site.zip` afterwards. `public_html` should now contain `index.html`,
-   `404.html`, `.htaccess`, `_next/`, `images/`, `about-us/` and so on.
-   (In File Manager, enable _Settings → Show Hidden Files_ to see `.htaccess`.)
-6. **Test the live site** (on phone and computer):
-   - [ ] Home and every menu page open; the Services menu works.
-   - [ ] `http://` and `www.` addresses redirect to `https://aspireedutech.in/`.
-   - [ ] Old links redirect: e.g. `/wp-admin`, `/contact-us/`, `/sat`. Old case-study pages (`/case-study/`, `/case-studies-2/`, `/case-studies-3/`) keep their addresses.
-   - [ ] A made-up address (e.g. `/xyz`) shows the custom 404 page.
-   - [ ] Send a test enquiry through the contact form and confirm the email arrives.
-   - [ ] Call, WhatsApp and map links work.
-7. **If something is badly wrong:** move the new files out and the contents of
-   `old-wordpress` back into `public_html` — the old site is back immediately.
-8. **After a week or two without problems:** delete `old-wordpress` and the WordPress
-   database (keep your downloaded backup). Leaving WordPress files on the server is a security
-   risk.
-
-#### Later updates (Apache hosting)
-
-Edit → `npm run build` → zip the contents of `out/` → upload to `public_html` → extract,
-overwriting existing files. HTML is never cached by the browser (see `.htaccess`), so changes
-show up right away.
-
-#### SSL and DNS
-
-The domain must keep pointing to the same hosting account and HTTPS must stay active
-(cPanel → **SSL/TLS Status** / AutoSSL). If you move hosting, update the domain's DNS
-**A record** to the new server and wait for SSL to be issued before going live.
-
-#### What `.htaccess` does
-
-`public/.htaccess` is copied into the build automatically. It:
-
-- forces **HTTPS** and the address without `www`;
-- sends visitors from old WordPress addresses (`wp-admin`, `/feed`, `/category/…`, the demo
-  blog posts, `?p=123` links, `/contact-us`, `/about`, `/sat` etc.) to the right new page with
-  a permanent (301) redirect, so Google rankings and old links carry over;
-- shows the custom **404** page for unknown addresses;
-- turns on **compression** (Brotli/gzip) and sensible **browser caching**;
-- adds basic **security headers**.
-
-`Strict-Transport-Security` (HSTS) is included but commented out — enable it once HTTPS has
-worked without problems for a few weeks.
-
 ---
 
-## 6. After launch: Google
+## 6. Admin: your leads
+
+Open **https://aspireedutech.in/admin/** and sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+(`/login` also takes you there). The admin is private: it is hidden from Google and AI
+crawlers, and every page and download checks the login.
+
+- **Dashboard** — total leads, today, last 7 and 30 days, new (not yet contacted) leads,
+  follow-ups due, and a breakdown by status, course, page and form. Click any number to see
+  those leads.
+- **Leads** — every apply and contact form, newest first. Search by name, phone, email, city,
+  college or notes; filter by status, course, seat type (merit / management quota), form,
+  date range or "follow-up due". One tap to **call**, **WhatsApp** or **email** a student.
+- **A lead's page** — all the details they sent, plus **status** (New → Contacted →
+  Counselling booked → Admitted / Not interested), a **follow-up date** and **notes**.
+- **Export CSV** — downloads the leads you are looking at (with the current filters) for
+  Excel or Google Sheets.
+
+Security: after 8 wrong passwords from one address, sign-in is blocked for 15 minutes. The
+login lasts 7 days; **Log out** on shared computers. To change the password, change
+`ADMIN_PASSWORD` in Vercel and redeploy. Spam protection on the forms: a hidden honeypot field,
+and at most 5 enquiries per visitor every 10 minutes.
+
+## 7. After launch: Google
 
 1. **Search Console** (<https://search.google.com/search-console>): add the property
    `https://aspireedutech.in`, verify with the HTML-tag method (put the code in
@@ -269,13 +236,17 @@ identical everywhere (website, Google Business Profile, Instagram, directories).
 
 ---
 
-## 7. Project structure
+## 8. Project structure
 
 ```
 assets/images/          original photos (input for the image optimiser)
-public/                 files copied as-is: .htaccess, logo, og-image, generated images
-scripts/                image optimiser, OG-image generator, post-build fix
-src/app/                one folder per page (URL), plus layout, 404, sitemap, robots
+public/                 files copied as-is: logo, og-image, generated images
+scripts/                image optimiser, OG-image generator
+src/app/(site)/         the public pages, one folder per URL (with header and footer)
+src/app/admin/          admin login, dashboard, leads, CSV export
+src/app/api/leads/      receives form submissions and saves them as leads
+src/app/                root layout, 404, sitemap, robots, llms.txt
+src/proxy.ts            sends signed-out visitors from /admin/ to the login page
 src/components/
   layout/               header, footer, mobile menu, top bar, WhatsApp/call dock
   sections/             page sections (hero, services, FAQ, CTA, inner-page blocks)
@@ -283,12 +254,13 @@ src/components/
   motion/               scroll reveals, counters
   shared/ ui/           picture, icons, flags, buttons, inputs, sheet (shadcn/ui)
 src/data/               ALL editable content (see section 2)
-src/lib/                SEO helpers, structured data (JSON-LD), utilities
+src/lib/                SEO helpers, structured data (JSON-LD), form sending, utilities
+src/lib/server/         server-only: database, leads, admin login
 ```
 
 ### Performance notes (for developers)
 
-- Every page is pre-rendered HTML; JavaScript only adds interactivity.
+- Every public page is pre-rendered HTML; JavaScript only adds interactivity.
 - Heavier pieces load on demand: the mobile menu drawer (on first tap), the homepage enquiry
   form (as you scroll towards it), form validation (on first use), the Google map (when
   scrolled into view or clicked), and the Motion animation engine (when a counter is visible).

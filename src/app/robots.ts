@@ -27,8 +27,9 @@ const aiCrawlers = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
-      { userAgent: aiCrawlers, allow: "/" },
+      // The admin area and the form API are private (they also send noindex headers).
+      { userAgent: "*", allow: "/", disallow: ["/admin/", "/api/"] },
+      { userAgent: aiCrawlers, allow: "/", disallow: ["/admin/", "/api/"] },
     ],
     sitemap: `${site.url}/sitemap.xml`,
   };

@@ -16,7 +16,7 @@ export function AboutPreview() {
           <div className="overflow-hidden rounded-[2rem] shadow-lift">
             <Picture
               name="about-classroom"
-              alt="An Aspire mentor teaching a classroom of students"
+              alt="A teacher with a classroom of students"
               sizes="(min-width: 1024px) 560px, 100vw"
               imgClassName="aspect-[4/3] w-full object-cover"
             />

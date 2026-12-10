@@ -26,8 +26,11 @@ export default function CaseStudiesPage() {
         intro="Real-world transformations powered by expert guidance, strategic planning and student-first solutions."
       />
 
-      <section aria-label="Success stories" className="section pt-4 md:pt-8">
+      <section aria-labelledby="stories-title" className="section pt-4 md:pt-8">
         <div className="container-page">
+          <h2 id="stories-title" className="sr-only">
+            Success stories
+          </h2>
           <RevealGroup as="ul" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {caseStudies.map((c) => (
               <RevealItem as="li" key={c.slug}>

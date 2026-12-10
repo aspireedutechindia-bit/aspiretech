@@ -21,7 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { findCollege, type Region, regionLabels, streams } from "@/data/colleges";
 import { site, whatsappUrl } from "@/data/site";
 import { cn } from "@/lib/utils";
-import { submitToWeb3Forms } from "@/lib/web3forms";
+import { submitLead } from "@/lib/submit-lead";
 
 const loadSchema = () => import("@/components/apply/apply-schema").then((m) => m.applySchema);
 const resolver = lazyResolver<ApplyValues>(loadSchema);
@@ -97,23 +97,34 @@ export function ApplyForm({ className, variant = "page", preset }: Props) {
     const course = streamOptions.find((o) => o.value === v.stream)?.label ?? v.stream;
     const college = v.college || HELP_ME_CHOOSE;
     try {
-      await submitToWeb3Forms(
+      await submitLead(
         {
-          subject: `Admission application: ${course} — ${v.name}`,
-          fromName: `${site.shortName} website`,
-          replyTo: v.email,
+          form: "apply",
+          name: v.name,
+          phone: v.phone,
+          email: v.email,
+          city: v.city,
+          course,
+          college,
+          quota: v.quota,
+          exam: v.exam,
+          message: v.message,
           botcheck: v.botcheck,
         },
         {
-          "Student name": v.name,
-          Phone: v.phone,
-          Email: v.email,
-          "Home city": v.city,
-          Course: course,
-          "Preferred college": college,
-          "Seat type": v.quota,
-          "Entrance exam & score": v.exam || "—",
-          Message: v.message || "—",
+          subject: `Admission application: ${course} — ${v.name}`,
+          fromName: `${site.shortName} website`,
+          fields: {
+            "Student name": v.name,
+            Phone: v.phone,
+            Email: v.email,
+            "Home city": v.city,
+            Course: course,
+            "Preferred college": college,
+            "Seat type": v.quota,
+            "Entrance exam & score": v.exam || "—",
+            Message: v.message || "—",
+          },
         },
       );
       setStatus("success");

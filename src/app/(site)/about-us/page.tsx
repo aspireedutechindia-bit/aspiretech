@@ -34,7 +34,7 @@ export default function AboutPage() {
         intro={`For over ${site.experienceYears} years, ${site.name} has helped students and families make one of their biggest decisions — which course, which college, and how to get there — with honest, personal guidance from Wakad, Pune.`}
         image={{
           name: "about-classroom",
-          alt: "An Aspire mentor teaching a classroom of students",
+          alt: "A teacher with a classroom of students",
         }}
       />
 

@@ -90,7 +90,7 @@ export const exams: Exam[] = [
     image: { name: "sat-answer-sheet", alt: "SAT answer sheet with a pencil marking an answer" },
     secondaryImage: {
       name: "sat-mentoring",
-      alt: "Aspire mentor discussing an SAT study plan with a student",
+      alt: "A tutor discussing an SAT study plan with a student",
     },
   },
   {
@@ -152,7 +152,7 @@ export const exams: Exam[] = [
     image: { name: "gre-student", alt: "Student solving GRE practice questions at a desk" },
     secondaryImage: {
       name: "gre-mentoring",
-      alt: "Aspire mentor reviewing GRE progress with a student",
+      alt: "A tutor reviewing GRE progress with a student",
     },
   },
   {
@@ -214,7 +214,7 @@ export const exams: Exam[] = [
     image: { name: "gmat-blocks", alt: "Wooden blocks spelling out GMAT EXAM" },
     secondaryImage: {
       name: "gmat-mentoring",
-      alt: "Aspire mentor helping a student plan GMAT preparation",
+      alt: "A tutor helping a student plan GMAT preparation",
     },
   },
 ];

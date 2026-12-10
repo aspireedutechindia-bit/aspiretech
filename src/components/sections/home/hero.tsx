@@ -48,7 +48,7 @@ export function Hero() {
                 what the business is; the tagline below stays the visual headline. */}
             <span className="mb-3 block font-sans text-base font-bold tracking-normal text-brand-600 sm:text-lg">
               College admission consultants in Pune
-            </span>
+            </span>{" "}
             Empowering{" "}
             <span className="relative inline-block">
               Dreams,
@@ -241,7 +241,7 @@ export function Hero() {
           <div className="absolute top-[22%] right-[23%] bottom-0 left-[27%] overflow-hidden rounded-t-full rounded-b-[2rem] border-[5px] border-white bg-brand-50 shadow-lift">
             <Picture
               name="hero-counsellors"
-              alt="Two Aspire EduTech counsellors reviewing a student's documents"
+              alt="Two people going through a student's documents at a desk"
               sizes="(min-width: 1024px) 280px, 50vw"
               priority="desktop"
               className="block size-full"

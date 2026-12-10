@@ -20,7 +20,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { site, whatsappUrl } from "@/data/site";
 import type { FormValues } from "@/components/contact/contact-schema";
 import { cn } from "@/lib/utils";
-import { submitToWeb3Forms } from "@/lib/web3forms";
+import { submitLead } from "@/lib/submit-lead";
 
 export const interestOptions = [
   "MBA / MMS admission",
@@ -77,20 +77,28 @@ export function ContactForm({
   const onSubmit = async (values: FormValues) => {
     setStatus("idle");
     try {
-      await submitToWeb3Forms(
+      await submitLead(
         {
-          subject: `New enquiry: ${values.interest} — ${values.name}`,
-          fromName: `${site.shortName} website`,
-          replyTo: values.email,
+          form: "contact",
+          name: values.name,
+          phone: values.phone,
+          email: values.email,
+          course: values.interest,
+          location: values.location,
+          message: values.message,
           botcheck: values.botcheck,
         },
         {
-          Name: values.name,
-          Phone: values.phone,
-          Email: values.email,
-          "Interested in": values.interest,
-          "Preferred location": values.location,
-          Message: values.message || "—",
+          subject: `New enquiry: ${values.interest} — ${values.name}`,
+          fromName: `${site.shortName} website`,
+          fields: {
+            Name: values.name,
+            Phone: values.phone,
+            Email: values.email,
+            "Interested in": values.interest,
+            "Preferred location": values.location,
+            Message: values.message || "—",
+          },
         },
       );
       setStatus("success");

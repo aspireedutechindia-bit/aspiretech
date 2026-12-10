@@ -15,7 +15,7 @@ export function ProgrammeStrip() {
               className="flex items-center gap-2 font-sans text-xs font-bold tracking-[0.18em] text-ink-soft uppercase"
             >
               <GraduationCap className="size-4 text-saffron-500" aria-hidden />
-              Admission guidance for
+              Admission guidance by programme
             </h2>
             <Link
               href="/colleges/"

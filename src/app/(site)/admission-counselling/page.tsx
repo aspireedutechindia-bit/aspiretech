@@ -29,7 +29,7 @@ export default function AdmissionCounsellingPage() {
         intro="We help students from cities across Maharashtra secure admission to their preferred colleges in Pune and Mumbai — for MBA, engineering, medical and other programmes."
         image={{
           name: "admission-counselling",
-          alt: "An Aspire counsellor in a meeting with students at a table",
+          alt: "A counselling meeting with students at a table",
         }}
       />
 
