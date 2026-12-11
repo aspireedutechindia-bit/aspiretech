@@ -37,19 +37,23 @@ export default function HomePage() {
       <Hero />
       <ServiceCards />
       <ProgrammeStrip />
-      <CollegesSection />
-      <WhyUsSection />
-      <StatsBand />
-      <ServicesGrid />
-      <NriSection />
-      <InternationalSection />
-      <Journey />
-      <AboutPreview />
-      <ExamsSection />
-      <Testimonials items={testimonials} />
-      <FaqSection faqs={homeFaqs} />
-      <CtaBand />
-      <ContactSection />
+      {/* Below the first screen: the browser skips laying these out until they
+          scroll near, which keeps a phone's first paint fast. */}
+      <div className="defer-render">
+        <CollegesSection />
+        <WhyUsSection />
+        <StatsBand />
+        <ServicesGrid />
+        <NriSection />
+        <InternationalSection />
+        <Journey />
+        <AboutPreview />
+        <ExamsSection />
+        <Testimonials items={testimonials} />
+        <FaqSection faqs={homeFaqs} />
+        <CtaBand />
+        <ContactSection />
+      </div>
     </>
   );
 }

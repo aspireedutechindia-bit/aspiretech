@@ -236,6 +236,20 @@
   .section {
     @apply py-20 md:py-28;
   }
+  /* Sections far down a long page: skip their layout and paint until they
+     come near the screen. "auto" remembers the real height once shown. */
+  .defer-render > section {
+    content-visibility: auto;
+    /* Typical home section height per screen size, so the scrollbar is right
+       before a section has been shown. */
+    contain-intrinsic-size: auto 1400px;
+    @variant md {
+      contain-intrinsic-size: auto 1300px;
+    }
+    @variant lg {
+      contain-intrinsic-size: auto 1000px;
+    }
+  }
   .eyebrow {
     @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-brand-600 uppercase;
   }
