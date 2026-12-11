@@ -29,7 +29,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Do you help NRI students from the UAE and Gulf countries?",
-    a: "Yes. We guide NRI students and parents in the UAE and other Gulf countries through engineering admission in top Indian colleges — NITs, BITS Pilani, VIT, SRM, COEP, VJTI and more — including NRI and international student routes. Most of the process can be handled over WhatsApp and phone.",
+    a: "Yes. We guide NRI students and parents in the UAE and other Gulf countries through engineering admission in top Indian colleges — NITs, BITS Pilani, VIT, SRM, COEP, VJTI and more — including NRI, OCI, PIO and CIWG (DASA) routes. Most of the process can be handled over WhatsApp and phone.",
   },
   {
     q: "When should I contact you?",

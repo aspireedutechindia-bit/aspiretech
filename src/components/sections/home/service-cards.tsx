@@ -11,7 +11,7 @@ const cards = [
   {
     icon: Globe2,
     title: "Management & NRI quota",
-    text: "Quota seats for students from other states and for NRI / Gulf families, with document help.",
+    text: "Quota seats for students from other states and for NRI, OCI and PIO families, with document help.",
     href: "/nri-admission/",
   },
   {

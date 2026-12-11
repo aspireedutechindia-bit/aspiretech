@@ -23,7 +23,7 @@ function header() {
   return [
     `# ${site.name}`,
     "",
-    `> ${site.name} is a college admission consultancy headquartered in Wakad, Pune, India, with ${site.experienceYears}+ years of experience. It helps students across Maharashtra — and NRI students in the UAE and Gulf countries — get admission to engineering, MBBS, MBA, law and BBA colleges in Pune, Mumbai and across India, through merit rounds or the management quota (paid seats), with a 100% legal and transparent process. It also offers study abroad counselling and SAT, GRE and GMAT coaching.`,
+    `> ${site.name} is a college admission consultancy headquartered in Wakad, Pune, India, with ${site.experienceYears}+ years of experience. It helps students across Maharashtra — and NRI, OCI, PIO and CIWG students in the UAE and Gulf countries — get admission to engineering, MBBS, MBA, law and BBA colleges in Pune, Mumbai and across India, through merit rounds or the management quota (paid seats), with a 100% legal and transparent process. It also offers study abroad counselling and SAT, GRE and GMAT coaching.`,
     "",
     `Key facts: ${statLine}. Offices in ${site.officeCities.join(", ")}. Promise: ${trustPoints.join(", ")}; no fake promises. The first advisory meet is free (by prior appointment).`,
     "",

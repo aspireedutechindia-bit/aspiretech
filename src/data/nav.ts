@@ -72,7 +72,7 @@ export const guideMenu: MenuItem[] = [
   {
     label: "NRI admission (UAE & Gulf)",
     href: "/nri-admission/",
-    description: "DASA · CIWG · NRI quota",
+    description: "DASA · CIWG · NRI / OCI / PIO quota",
     icon: Globe,
   },
 ];

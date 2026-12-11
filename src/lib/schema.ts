@@ -66,7 +66,7 @@ export function organizationSchema() {
       "Law admission (MH-CET Law, CLAT)",
       "BBA / BMS admission",
       "Management quota (institute-level) admission",
-      "NRI, DASA and CIWG admission",
+      "NRI, OCI, PIO, DASA and CIWG admission",
       "Study abroad",
       "SAT, GRE and GMAT coaching",
     ],

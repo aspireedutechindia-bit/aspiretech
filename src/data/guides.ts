@@ -209,14 +209,14 @@ export const nriGuide: Guide = {
   href: "/nri-admission/",
   name: "NRI admission",
   seo: {
-    title: "NRI Admission in India — UAE & Gulf Students",
+    title: "NRI, OCI & PIO Admission in India — UAE & Gulf",
     description:
-      "Engineering admission in India for NRI students in the UAE and Gulf — DASA and CIWG for NITs, JEE Main, BITSAT, VITEEE and NRI quota, with remote guidance.",
+      "Admission in India for NRI, OCI, PIO and CIWG (CIWGC) students in the UAE and Gulf — DASA for NITs, JEE Main, BITSAT, VITEEE and NRI quota seats.",
   },
-  eyebrow: "For students & parents in the UAE & Gulf",
+  eyebrow: "For NRI, OCI, PIO & CIWG families in the UAE & Gulf",
   title: "NRI admission in India: study engineering at top colleges",
   intro:
-    "Your dream of studying in India starts here. We guide NRI students and parents in the UAE and other Gulf countries to engineering admission at NITs, BITS Pilani, VIT, SRM, COEP, VJTI and more — remotely, step by step.",
+    "Your dream of studying in India starts here. We guide NRI, OCI, PIO and CIWG students and parents in the UAE and other Gulf countries to engineering admission at NITs, BITS Pilani, VIT, SRM, COEP, VJTI and more — remotely, step by step.",
   image: {
     name: "study-abroad-map",
     alt: "A map with travel routes, representing students moving between countries",
@@ -259,15 +259,21 @@ export const nriGuide: Guide = {
   },
   sections: [
     {
-      q: "Who can apply as an NRI student?",
+      q: "NRI, OCI, PIO and CIWG — which category is my child?",
       paragraphs: [
-        "Each admission authority defines NRI, OCI, PIO, foreign national and CIWG eligibility a little differently — usually based on citizenship, where the student studied and where the parents live and work. We check your case against the current year's brochures before you apply.",
+        "These are the four categories families abroad usually come across. Each admission authority words its rules a little differently — usually based on citizenship, where the student studied and where the parents live and work — so we check your case against the current year's brochures before you apply.",
+      ],
+      bullets: [
+        "NRI (Non-Resident Indian): an Indian citizen living abroad. In many NRI quotas, a close relative living abroad can also sponsor the student.",
+        "OCI (Overseas Citizen of India): a foreign citizen of Indian origin with an OCI card. For most admissions, OCI cardholders are treated like NRIs and apply for NRI or supernumerary seats.",
+        "PIO (Person of Indian Origin): PIO cards were merged into OCI in 2015, so PIO cardholders follow the OCI rules. Many brochures still list PIO as a category.",
+        "CIWG (Children of Indian Workers in Gulf countries, also written CIWGC): Indian students whose parents work in the Gulf, applying through the DASA scheme.",
       ],
     },
     {
-      q: "What is CIWG?",
+      q: "What is CIWG (CIWGC)?",
       paragraphs: [
-        "CIWG stands for Children of Indian Workers in Gulf countries — a category within the DASA scheme for students whose parents work in the Gulf. It lets eligible students apply for seats at NITs and other centrally funded institutes, usually at a lower fee than other DASA seats.",
+        "CIWG stands for Children of Indian Workers in Gulf countries — a category within the DASA scheme for students whose parents work in the Gulf. It lets eligible students apply for seats at NITs and other centrally funded institutes, usually at a lower fee than other DASA seats. You may also see it written as CIWGC.",
       ],
     },
     {
@@ -325,6 +331,10 @@ export const nriGuide: Guide = {
       a: "NTA has offered JEE Main exam centres in several Gulf cities. Check the current information bulletin for the list of centres when you register.",
     },
     {
+      q: "Can OCI or PIO cardholders apply for NRI quota seats?",
+      a: "Usually yes. For most admissions in India, OCI cardholders — and PIO cardholders, whose cards now count as OCI — are treated like NRIs and apply for NRI or supernumerary seats rather than general seats. Some colleges and states word this differently, so we check the current brochure for every college on your list.",
+    },
+    {
       q: "Are fees higher for NRI seats?",
       a: "Usually yes. NRI and DASA seats generally carry higher fees, often quoted in US dollars, while CIWG candidates in DASA typically pay a reduced fee. We share the current fee details for every college on your list.",
     },
@@ -337,7 +347,7 @@ export const nriGuide: Guide = {
       a: "Message Amit Kumar, our Business Development Manager, on WhatsApp at +91 87673 31852, or email aspireedutech.india@gmail.com. Counselling happens over WhatsApp or video call.",
     },
   ],
-  reviewed: "2026-12-10",
+  reviewed: "2026-12-11",
 };
 
 export const guides = [managementQuotaGuide, nriGuide];

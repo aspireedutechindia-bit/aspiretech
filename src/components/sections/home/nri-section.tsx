@@ -23,13 +23,13 @@ const nriColleges = [
 
 const features = [
   { icon: GraduationCap, title: "Expert admission guidance" },
-  { icon: Users, title: "NRI & international student assistance" },
+  { icon: Users, title: "NRI, OCI, PIO & CIWG students" },
   { icon: Handshake, title: "Personalised counselling" },
   { icon: Trophy, title: "Best career opportunities" },
 ];
 
 const nriMessage =
-  "Hi Aspire EduTech! I'm an NRI / Gulf student (or parent) interested in engineering admission in India. Please guide me.";
+  "Hi Aspire EduTech! I'm an NRI / OCI / PIO / Gulf student (or parent) interested in admission in India. Please guide me.";
 
 /** Homepage: "Study in India" for NRI students in the UAE and Gulf countries. */
 export function NriSection({
@@ -46,16 +46,16 @@ export function NriSection({
         <div>
           <SectionHeading
             id="nri-title"
-            eyebrow="For students & parents in the UAE & Gulf"
+            eyebrow="For NRI, OCI, PIO & CIWG families in the UAE & Gulf"
             title="Your dream of studying in India starts here"
-            intro="Living in the UAE or another Gulf country? We help NRI students get engineering admission in top Indian colleges — and handle the process from abroad, step by step."
+            intro="Living in the UAE or another Gulf country? We help NRI, OCI, PIO and CIWG students get engineering admission in top Indian colleges — and handle the process from abroad, step by step."
           />
           {showGuideLink && (
             <Link
               href="/nri-admission/"
               className="group mt-5 inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700"
             >
-              Read our NRI admission guide — DASA, CIWG & NRI quota
+              Read our NRI admission guide — DASA, CIWG & NRI / OCI / PIO quota
               <ArrowRight
                 className="size-4 transition-transform group-hover:translate-x-0.5"
                 aria-hidden

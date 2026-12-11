@@ -35,7 +35,7 @@ const heroSlides: HeroSlide[] = [
     eyebrow: "Management & NRI quota",
     title: "Management & NRI quota seats,",
     highlight: "done the legal way",
-    text: "For students from Maharashtra, other states and NRI / Gulf families. Transparent fees, official process, and one counsellor with you until admission.",
+    text: "For students from Maharashtra, other states and NRI, OCI & PIO families. Transparent fees, official process, and one counsellor with you until admission.",
     more: { href: "/management-quota-admission/", label: "How the management quota works" },
   },
 ];
