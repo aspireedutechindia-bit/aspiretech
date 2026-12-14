@@ -13,6 +13,7 @@ import {
   abroadMenu,
   admissionMenu,
   admissionOverviewHref,
+  footerGuideMenu,
   guideMenu,
   type MenuItem,
 } from "@/data/nav";
@@ -41,6 +42,7 @@ export function SiteHeader() {
     ...admissionMenu.map((m) => m.href),
     ...abroadMenu.map((m) => m.href),
     ...guideMenu.map((m) => m.href),
+    ...footerGuideMenu.map((m) => m.href),
     ...testPrepLinks.map((l) => l.href),
   ].some((href) => isActive(pathname, href));
 
@@ -228,7 +230,7 @@ function MenuLink({ item, children }: { item: MenuItem; children?: React.ReactNo
 
 function ServicesPanel() {
   return (
-    <div className="grid w-[min(48rem,calc(100vw-3rem))] grid-cols-[1.15fr_1fr] overflow-hidden rounded-2xl bg-white shadow-lift ring-1 ring-line">
+    <div className="grid max-h-[calc(100dvh-6.5rem)] w-[min(48rem,calc(100vw-3rem))] grid-cols-[1.15fr_1fr] overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-lift ring-1 ring-line">
       <div className="p-3">
         <p className={groupHeading + " pt-2 pb-1.5"}>Admissions · Pune &amp; Mumbai</p>
         <ul className="space-y-0.5">

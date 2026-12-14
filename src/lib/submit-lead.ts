@@ -3,9 +3,10 @@ import { isFormConfigured, submitToWeb3Forms } from "@/lib/web3forms";
 
 /** A form submission as the admin stores it (see src/lib/server/lead-input.ts). */
 export type LeadPayload = {
-  form: "apply" | "contact";
+  form: "apply" | "contact" | "alerts";
   name: string;
   phone: string;
+  /** Empty for the WhatsApp alerts sign-up, which asks only for a name and number. */
   email: string;
   city?: string;
   course?: string;
@@ -44,7 +45,7 @@ export async function submitLead(
           {
             subject: email.subject,
             fromName: email.fromName,
-            replyTo: lead.email,
+            replyTo: lead.email || "",
             botcheck: lead.botcheck,
           },
           email.fields,

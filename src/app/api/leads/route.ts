@@ -5,7 +5,7 @@ import { isDatabaseConfigured } from "@/lib/server/db";
 import { leadInputSchema } from "@/lib/server/lead-input";
 import { hashIp, insertLead, recentLeadsFrom } from "@/lib/server/leads";
 
-/** Saves an apply/contact form submission as a lead for the admin. */
+/** Saves an apply, contact or WhatsApp-alerts form submission as a lead for the admin. */
 
 const MAX_BODY_BYTES = 16 * 1024;
 const MAX_PER_WINDOW = 5;
@@ -32,6 +32,7 @@ export async function POST(request: Request) {
   }
   const parsed = leadInputSchema.safeParse(body);
   if (!parsed.success) return json({ error: "invalid" }, 400);
+  if (parsed.data.form !== "alerts" && !parsed.data.email) return json({ error: "invalid" }, 400);
 
   // Honeypot filled in: a bot. Pretend it worked and store nothing.
   if (parsed.data.botcheck) return json({ ok: true });

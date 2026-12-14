@@ -23,7 +23,7 @@ export async function submitToWeb3Forms(
       access_key: ACCESS_KEY,
       subject: meta.subject,
       from_name: meta.fromName,
-      replyto: meta.replyTo,
+      ...(meta.replyTo && { replyto: meta.replyTo }),
       ...fields,
       botcheck: meta.botcheck,
     }),

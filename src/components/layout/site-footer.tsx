@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CurrentYear } from "@/components/layout/current-year";
 import { Logo } from "@/components/layout/logo";
 import { InstagramIcon, WhatsAppIcon } from "@/components/shared/brand-icons";
-import { abroadMenu, admissionMenu, guideMenu } from "@/data/nav";
+import { abroadMenu, admissionMenu, footerGuideMenu, guideMenu } from "@/data/nav";
 import { fullAddress, mainNav, site, testPrepLinks, whatsappUrl } from "@/data/site";
 
 const heading = "text-xs font-bold tracking-[0.18em] text-saffron-300 uppercase";
@@ -89,7 +89,7 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-            {guideMenu.map((m) => (
+            {[...guideMenu, ...footerGuideMenu].map((m) => (
               <li key={m.href}>
                 <Link href={m.href} className={link}>
                   {m.label === "Management quota" ? "Management quota guide" : m.label}

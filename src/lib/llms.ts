@@ -70,6 +70,7 @@ export function llmsFullTxt() {
   out.push("## Services", "");
   for (const p of programmes) {
     out.push(`### ${p.title}`, "", p.summary, "", `Exams and processes: ${p.exams.join(", ")}.`);
+    if (p.quick) out.push("", `**Quick answer** (reviewed ${p.quick.reviewed}): ${p.quick.answer}`);
     out.push(`Page: ${absoluteUrl(p.href)}`, "");
   }
   out.push(

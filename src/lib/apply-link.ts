@@ -32,18 +32,25 @@ const SENT_KEY = "aspire_enquiry_sent"; // localStorage: not again for 30 days a
 /** Pages where a pop-up would get in the way: they already are the form. */
 const NO_AUTO_POPUP = /^\/(apply|contact)(\/|$)/;
 
-/** Course pages and college lists open the pop-up for their own course. */
+/** Course pages, college lists and college pages open the pop-up for their own course. */
+const COLLEGE_PATH = /^\/colleges\/(engineering|medical|mba|law|bba)\/(?:([a-z0-9-]+)\/)?/;
 const streamPages: [RegExp, string][] = [
-  [/^\/colleges\/(engineering|medical|mba|law|bba)\//, "$1"],
   [/^\/engineering-admission\//, "engineering"],
   [/^\/medical-admission\//, "medical"],
-  [/^\/mba-admission\//, "mba"],
+  [/^\/mba-admission/, "mba"],
+  [/^\/law-admission\//, "law"],
+  [/^\/bba-admission\//, "bba"],
 ];
 
 export function streamForPath(path: string) {
-  for (const [re, key] of streamPages)
-    if (re.test(path)) return path.replace(re, key).split("/")[0];
-  return undefined;
+  const college = COLLEGE_PATH.exec(path);
+  if (college) return college[1];
+  return streamPages.find(([re]) => re.test(path))?.[1];
+}
+
+/** The college slug on a /colleges/<stream>/<slug>/ page, so the pop-up names that college. */
+export function collegeForPath(path: string) {
+  return COLLEGE_PATH.exec(path)?.[2];
 }
 
 /** Remembers that this visitor sent a form, so the automatic pop-up leaves them alone. */

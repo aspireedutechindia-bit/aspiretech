@@ -1,9 +1,8 @@
-import { CalendarClock, Lightbulb } from "lucide-react";
-
 import { CtaBand } from "@/components/sections/cta-band";
 import { FaqSection } from "@/components/sections/faq-section";
 import { CheckList, ProcessSteps } from "@/components/sections/inner/blocks";
 import { PageHero } from "@/components/sections/inner/page-hero";
+import { QuickAnswer } from "@/components/sections/inner/quick-answer";
 import { JsonLd } from "@/components/shared/json-ld";
 import type { Guide } from "@/data/guides";
 import { articleSchema } from "@/lib/schema";
@@ -13,9 +12,6 @@ const slugify = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-
-export const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 
 /**
  * Layout for answer-first guide pages: quick answer and key facts, a comparison table,
@@ -60,37 +56,7 @@ export function GuidePage({
         primaryCta={{ label: "Apply now", href: "/apply/" }}
       />
 
-      {/* Quick answer + key facts */}
-      <section aria-labelledby="quick-answer" className="pt-4 pb-16 md:pb-20">
-        <div className="container-page grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <div className="relative overflow-hidden rounded-3xl border border-brand-100 bg-white p-7 shadow-soft md:p-9">
-            <div aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-saffron-500" />
-            <h2
-              id="quick-answer"
-              className="flex items-center gap-2 font-sans text-sm font-bold tracking-[0.14em] text-brand-600 uppercase"
-            >
-              <Lightbulb className="size-4" aria-hidden />
-              Quick answer
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-ink md:text-xl">{guide.quickAnswer}</p>
-            <p className="mt-6 flex items-center gap-2 text-sm text-ink-soft">
-              <CalendarClock className="size-4" aria-hidden />
-              Last reviewed <time dateTime={guide.reviewed}>{formatDate(guide.reviewed)}</time> by
-              the Aspire EduTech admissions team
-            </p>
-          </div>
-          <dl className="grid grid-cols-2 gap-3">
-            {guide.keyFacts.map((f) => (
-              <div key={f.label} className="rounded-2xl border border-line bg-white p-4">
-                <dt className="text-xs font-bold tracking-[0.12em] text-ink-soft uppercase">
-                  {f.label}
-                </dt>
-                <dd className="mt-1.5 text-sm leading-snug font-semibold text-ink">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <QuickAnswer answer={guide.quickAnswer} reviewed={guide.reviewed} facts={guide.keyFacts} />
 
       <section className="section bg-white" aria-label="Guide">
         <div className="container-page grid grid-cols-1 gap-12 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">

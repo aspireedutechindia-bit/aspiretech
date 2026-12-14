@@ -10,6 +10,7 @@ import {
   claimAutoPopup,
   openApply,
   preloadApplyDialog,
+  collegeForPath,
   streamForPath,
 } from "@/lib/apply-link";
 
@@ -38,7 +39,7 @@ const courseNames: Record<string, string> = {
  */
 export function ApplyDialogHost() {
   const [request, setRequest] = useState<(ApplyRequest & { id: number }) | null>(null);
-  const [prompt, setPrompt] = useState<{ stream?: string } | null>(null);
+  const [prompt, setPrompt] = useState<{ stream?: string; college?: string } | null>(null);
 
   useEffect(() => {
     const onApply = (e: Event) => {
@@ -54,11 +55,12 @@ export function ApplyDialogHost() {
       const path = window.location.pathname;
       if (busy || document.visibilityState !== "visible" || !claimAutoPopup(path)) return;
       const stream = streamForPath(path);
+      const college = collegeForPath(path);
       if (window.matchMedia("(max-width: 767px)").matches) {
-        setPrompt({ stream });
+        setPrompt({ stream, college });
         void preloadApplyDialog();
       } else {
-        setRequest((current) => current ?? { stream, auto: true, id: Date.now() });
+        setRequest((current) => current ?? { stream, college, auto: true, id: Date.now() });
       }
     }, AUTO_POPUP_DELAY_MS);
 
@@ -70,7 +72,13 @@ export function ApplyDialogHost() {
 
   return (
     <>
-      {prompt && <PhonePrompt stream={prompt.stream} onClose={() => setPrompt(null)} />}
+      {prompt && (
+        <PhonePrompt
+          stream={prompt.stream}
+          college={prompt.college}
+          onClose={() => setPrompt(null)}
+        />
+      )}
       {request && (
         <Suspense fallback={null}>
           <ApplyDialog key={request.id} request={request} onClosed={() => setRequest(null)} />
@@ -81,7 +89,15 @@ export function ApplyDialogHost() {
 }
 
 /** The phone version of the automatic offer: a slim bar, not a pop-up. */
-function PhonePrompt({ stream, onClose }: { stream?: string; onClose: () => void }) {
+function PhonePrompt({
+  stream,
+  college,
+  onClose,
+}: {
+  stream?: string;
+  college?: string;
+  onClose: () => void;
+}) {
   const course = stream ? courseNames[stream] : undefined;
   return (
     <aside
@@ -93,7 +109,7 @@ function PhonePrompt({ stream, onClose }: { stream?: string; onClose: () => void
       </span>
       <button
         type="button"
-        onClick={() => openApply({ stream, auto: true })}
+        onClick={() => openApply({ stream, college, auto: true })}
         className="min-w-0 flex-1 text-left"
       >
         <span className="block text-sm leading-snug font-semibold">

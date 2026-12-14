@@ -350,4 +350,275 @@ export const nriGuide: Guide = {
   reviewed: "2026-12-11",
 };
 
-export const guides = [managementQuotaGuide, nriGuide];
+export const mbaAfterResultsGuide: Guide = {
+  slug: "mba-admission-after-results",
+  href: "/mba-admission-after-results/",
+  name: "MBA after CAT & CET results",
+  seo: {
+    title: "MBA Admission After CAT & CET Results — Options",
+    description:
+      "Got your CAT or MAH-CET result? Your MBA options by score — IIM calls, Maharashtra CAP rounds, CMAT and institute-level seats. Free college-list call.",
+  },
+  eyebrow: "CAT 2026 · MAH-MBA CET 2027",
+  title: "MBA admission after your CAT or CET result",
+  intro:
+    "Whatever your percentile, you have real options. Here is how MBA admission works after the result — merit calls, Maharashtra CAP rounds, other exams and institute-level seats — and how to avoid costly mistakes.",
+  image: {
+    name: "gmat-mentoring",
+    alt: "A counsellor and a student reviewing MBA options together on a laptop",
+  },
+  quickAnswer:
+    "After the CAT result, top scorers move to IIM and B-school shortlists, interviews and final offers. Most other students still have strong options: Maharashtra's CAP rounds accept MAH-MBA/MMS CET as well as CAT and CMAT scores, many good institutes accept CMAT, XAT, NMAT or their own tests, and private unaided institutes may fill some seats at institute level. Plan two or three routes together.",
+  keyFacts: [
+    { label: "CAT 2026 result", value: "Expected late Dec 2026 – early Jan 2027" },
+    { label: "MAH-MBA/MMS CET 2027", value: "28–30 Jan · 1–3 Apr (tentative)" },
+    { label: "Maharashtra seats", value: "CAP rounds — MAH-CET, CAT or CMAT scores" },
+    { label: "Second chances", value: "CMAT · XAT · NMAT · university tests" },
+    { label: "Private institutes", value: "Institute-level (management) quota" },
+    { label: "Our help", value: "Free call to build your college list" },
+  ],
+  table: {
+    caption: "Your MBA options after the result",
+    columns: ["Route", "Best for", "How it works"],
+    rows: [
+      [
+        "IIM and top B-school calls",
+        "High CAT percentiles",
+        "Each institute sets its own shortlist criteria (CAT score, academics, work experience, diversity), then holds a written test or group discussion and a personal interview.",
+      ],
+      [
+        "Maharashtra CAP rounds",
+        "Students aiming for Pune and Mumbai colleges",
+        "The State CET Cell fills most MBA/MMS seats in Maharashtra on merit, using MAH-MBA/MMS CET and other accepted scores such as CAT and CMAT.",
+      ],
+      [
+        "Other entrance exams",
+        "Anyone who wants a second chance",
+        "CMAT, XAT, NMAT, SNAP and private-university tests are accepted by many well-known institutes, each with its own deadlines.",
+      ],
+      [
+        "Institute-level (management) quota",
+        "Students just below merit cut-offs at private colleges",
+        "Private unaided institutes may fill a share of seats themselves under state rules, usually at a higher fee. Government institutes have no management quota.",
+      ],
+    ],
+  },
+  sections: [
+    {
+      q: "Is my percentile good enough for an MBA?",
+      paragraphs: [
+        "It depends on the colleges you aim for, not on one number. The IIMs and a handful of top schools need very high percentiles, but many respected institutes in Pune and Mumbai admit students across a wide range of scores — especially through Maharashtra's CAP rounds, where MAH-MBA/MMS CET gives you another shot.",
+        "Look at your academics, work experience, budget and preferred city alongside the score. That is how we build a realistic list with you.",
+      ],
+    },
+    {
+      q: "What should I do in the week the result comes out?",
+      paragraphs: ["Move quickly but calmly — several deadlines fall in the same few weeks."],
+      bullets: [
+        "Download and save your scorecard.",
+        "Make three lists: reach, realistic and safe colleges.",
+        "Register for MAH-MBA/MMS CET if you haven't — attempt 1 is on 28–30 January 2027 (tentative).",
+        "Note application deadlines for institutes that accept CAT, CMAT, XAT or NMAT.",
+        "Start preparing for group discussions, written tests and interviews.",
+      ],
+    },
+    {
+      q: "How do I spot a fake “guaranteed seat” offer?",
+      paragraphs: [
+        "Result season brings agents who promise seats for cash. A genuine admission always goes through the college's official process.",
+      ],
+      bullets: [
+        "No one can guarantee a seat at an IIM or a government institute — they have no management quota.",
+        "Fees are paid to the college, with a receipt in the college's name.",
+        "Ask for the fee structure in writing and check the course's approval status.",
+        "Walk away from cash-only deals and pressure to “book today”.",
+      ],
+    },
+    {
+      q: "MBA, MMS or PGDM — does it matter?",
+      paragraphs: [
+        "MBA is a university degree; MMS is the name colleges affiliated to the University of Mumbai use for the same kind of two-year programme; PGDM is a diploma from an autonomous institute. Employers look mainly at the institute, its placements and your skills — compare those first.",
+      ],
+    },
+  ],
+  steps: [
+    { title: "Result review", text: "Your scores, academics, work experience, budget and city." },
+    {
+      title: "Realistic college list",
+      text: "Reach, realistic and safe options across CAP, other exams and institute-level seats.",
+    },
+    {
+      title: "Applications & CET",
+      text: "MAH-CET registration and institute applications, with every deadline tracked.",
+    },
+    {
+      title: "CAP & institute rounds",
+      text: "A well-ordered preference list for each round, and advice after every allotment.",
+    },
+    { title: "Admission", text: "Reporting, fee payment and confirming your seat." },
+  ],
+  documents: [
+    "CAT, MAH-CET, CMAT or other scorecards",
+    "Class 10 and 12 mark sheets",
+    "Graduation mark sheets (or a final-year bonafide certificate)",
+    "Domicile certificate, for Maharashtra state seats",
+    "Category, caste validity and non-creamy-layer certificates, if applicable",
+    "Work experience letters, if any",
+    "Aadhaar and passport-size photographs",
+  ],
+  faqs: [
+    {
+      q: "When will the CAT 2026 result come out?",
+      a: "The CAT 2026 bulletin says the result will be declared by the first week of January 2027. In recent years it has come out in the last week of December. Check iimcat.ac.in for the official announcement.",
+    },
+    {
+      q: "Can I use my CAT score for colleges in Pune and Mumbai?",
+      a: "Yes. Maharashtra's MBA/MMS CAP rounds accept CAT and CMAT scores as well as MAH-MBA/MMS CET. Many private universities in Pune and Mumbai also accept CAT for their own admission process.",
+    },
+    {
+      q: "Is management quota admission legal?",
+      a: "Yes, in private unaided institutes, where a share of seats can be filled at institute level under state rules. It is not available in government institutes or the IIMs. We guide you only through the college's official process.",
+    },
+    {
+      q: "I didn't get any IIM calls. What now?",
+      a: "Many students are in the same position. Focus on MAH-MBA/MMS CET and CAP rounds, institutes that accept CMAT, XAT or NMAT, and private institutes that fit your budget. A free call with us gives you a realistic list in about 15 minutes.",
+    },
+  ],
+  reviewed: "2026-12-14",
+};
+
+export const capGuide: Guide = {
+  slug: "cap-round-guide",
+  href: "/cap-round-guide/",
+  name: "CAP round guide",
+  seo: {
+    title: "Maharashtra CAP Rounds — Option Form & Documents",
+    description:
+      "How Maharashtra CAP rounds work for engineering, MBA, law and BBA: registration, merit lists, the option form, seat allotment and the documents you need.",
+  },
+  eyebrow: "Maharashtra State CET Cell",
+  title: "CAP rounds explained: registration, option form and documents",
+  intro:
+    "Most professional-college seats in Maharashtra are filled through CAP rounds. A small mistake in registration or the option form can cost you a better seat — here is how the process works, step by step.",
+  image: {
+    name: "admission-counselling",
+    alt: "A counsellor explaining the admission process to a student and parent",
+  },
+  quickAnswer:
+    "CAP (Centralised Admission Process) is how Maharashtra's State CET Cell fills seats in engineering, MBA/MMS, pharmacy, law, BBA/BCA and other professional colleges. After the CET result you register online, upload and verify documents, check the merit list, fill an option form listing colleges and branches in order, and accept or try to improve your allotment round by round.",
+  keyFacts: [
+    { label: "Run by", value: "State CET Cell, Maharashtra" },
+    { label: "Used for", value: "Engineering, MBA/MMS, pharmacy, law, BBA/BCA" },
+    { label: "Order", value: "Register → verify → merit list → options → allotment" },
+    { label: "After CAP", value: "Vacant and institute-level seats filled by colleges" },
+    { label: "Typical time", value: "June – September" },
+    { label: "Official site", value: "cetcell.mahacet.org" },
+  ],
+  table: {
+    caption: "The CAP process, stage by stage",
+    columns: ["Stage", "What you do", "Common mistakes"],
+    rows: [
+      [
+        "1. Registration",
+        "Create your account on the CAP portal, fill in your details and pay the fee.",
+        "Wrong category, domicile or candidate type — these decide which seats you can get.",
+      ],
+      [
+        "2. Document verification",
+        "Upload certificates for online scrutiny (or visit a facilitation centre if that year's rules ask), and fix any issues raised.",
+        "Missing caste validity, non-creamy-layer or domicile certificates.",
+      ],
+      [
+        "3. Merit lists",
+        "Check your provisional merit number and details, and raise a grievance before the deadline if something is wrong.",
+        "Not checking until the final list is out.",
+      ],
+      [
+        "4. Option form",
+        "List colleges and branches in your order of preference for each round.",
+        "Too few options, or a college you don't really want placed above one you do.",
+      ],
+      [
+        "5. Allotment",
+        "Accept the seat and stop, or accept it and stay in the next round for a better option, as the rules allow; report and pay within the deadline.",
+        "Missing the reporting deadline and losing the seat.",
+      ],
+      [
+        "6. Institute-level rounds",
+        "Apply directly to colleges for seats left vacant after CAP and for institute-level quota seats.",
+        "Assuming CAP covers these — it doesn't.",
+      ],
+    ],
+  },
+  sections: [
+    {
+      q: "What is the CAP option form?",
+      paragraphs: [
+        "It is your ranked list of college-and-branch (or college-and-course) choices. Seats are allotted on merit: the system goes down your list and gives you the highest option you qualify for in that round. The order matters more than the length.",
+        "In engineering CAP, if you are allotted your first preference the seat is usually frozen automatically — so put a college first only if you will definitely take it.",
+      ],
+    },
+    {
+      q: "How should I order my options?",
+      paragraphs: ["A simple rule: dream, then realistic, then safe."],
+      bullets: [
+        "Use the previous year's round-wise cut-offs to see where you stand.",
+        "Put the options you truly prefer first, even if they are a stretch.",
+        "Add enough realistic and safe options so you aren't left without a seat.",
+        "Decide in advance between a better college and a preferred branch.",
+      ],
+    },
+    {
+      q: "What happens to seats after CAP?",
+      paragraphs: [
+        "Seats left vacant after the CAP rounds, and institute-level (management) quota seats in private unaided colleges, are filled by the colleges themselves through their own published process. These have separate forms and deadlines.",
+      ],
+    },
+  ],
+  steps: [
+    {
+      title: "Before the result",
+      text: "Certificates checked and ready, so verification is smooth.",
+    },
+    { title: "Registration", text: "Correct candidate type, category and details from day one." },
+    {
+      title: "Option form",
+      text: "Prepared with you from cut-off data — you submit it from your own login.",
+    },
+    { title: "Each allotment", text: "Clear advice: accept, stay for betterment, or report." },
+    {
+      title: "Institute rounds",
+      text: "Vacant and institute-level seats, applied for on time.",
+    },
+  ],
+  documents: [
+    "CET scorecard (MHT-CET, MAH-MBA/MMS CET, LLB or BBA CET — or JEE Main / CAT, as accepted)",
+    "Class 10 and 12 mark sheets (and degree mark sheets for MBA and 3-year LLB)",
+    "Domicile certificate and nationality certificate (or an accepted alternative)",
+    "Caste certificate and caste validity certificate, if applicable",
+    "Non-creamy-layer certificate, if applicable",
+    "EWS or income certificate, for EWS seats and fee concessions",
+    "School or college leaving certificate, Aadhaar and passport-size photographs",
+  ],
+  faqs: [
+    {
+      q: "Is the CAP process the same for engineering and MBA?",
+      a: "The idea is the same — registration, verification, merit lists, option forms and allotment rounds — but each course has its own registration, schedule and rules. Follow the information brochure for your course and year.",
+    },
+    {
+      q: "Do I need to visit a facilitation centre?",
+      a: "It depends on that year's rules. Recent years have used online (e-scrutiny) verification for most candidates, with physical verification at facilitation centres in some cases. Check the notice for your course.",
+    },
+    {
+      q: "Can Aspire fill my option form for me?",
+      a: "We prepare the option form with you, using previous rounds' cut-offs and your priorities, and check it before the deadline. You submit it from your own login, so you stay in control.",
+    },
+    {
+      q: "What if I miss a CAP round deadline?",
+      a: "You may lose the chance to take part in that round, or lose an allotted seat if you don't report in time. Seats may still be available in later rounds or at institute level, but options shrink — so track every deadline.",
+    },
+  ],
+  reviewed: "2026-12-14",
+};
+
+export const guides = [managementQuotaGuide, nriGuide, mbaAfterResultsGuide, capGuide];

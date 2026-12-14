@@ -44,6 +44,8 @@ export type College = {
   workEx?: string;
   /** Short extra fact, e.g. "Women only". */
   note?: string;
+  /** Government, government-aided or a state university department: merit seats only, no management quota. */
+  government?: boolean;
 };
 
 export const routeLabels: Record<Route, string> = {
@@ -55,3 +57,13 @@ export const routeLabels: Record<Route, string> = {
 /** Exams to show on a college card. */
 export const examsFor = (stream: { capExams: string[] }, c: College) =>
   c.exams && c.exams.length > 0 ? c.exams : c.route === "cap" ? stream.capExams : [];
+
+/**
+ * Colleges with brochure figures (fees, placement or cut-off) get their own page at
+ * /colleges/<stream>/<slug>/. Colleges without figures stay in the list only, so the site
+ * never publishes near-empty pages.
+ */
+export const hasCollegePage = (c: College) => Boolean(c.fees || c.placement || c.cutoff);
+
+export const collegeHref = (stream: StreamKey | string, slug: string) =>
+  `/colleges/${stream}/${slug}/`;

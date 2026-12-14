@@ -13,7 +13,7 @@ import {
   StatusBadge,
 } from "@/components/admin/lead-bits";
 import { LeadEditForm } from "@/components/admin/lead-edit-form";
-import { type Enquiry, formatDateTime, type Lead, pageName } from "@/lib/lead-meta";
+import { type Enquiry, formatDateTime, formName, type Lead, pageName } from "@/lib/lead-meta";
 import { requireAdmin } from "@/lib/server/auth";
 import { getEnquiries, getLead } from "@/lib/server/leads";
 import { assignableUsers } from "@/lib/server/users";
@@ -46,7 +46,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
 
   const details: [string, string | null][] = [
     ["Phone", lead.phone],
-    ["Email", lead.email],
+    ["Email", lead.email || null],
     ["Home city", lead.city],
     [lead.form === "apply" ? "Course" : "Interested in", lead.course],
     ["Preferred college", lead.college],
@@ -60,7 +60,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
     .filter(Boolean)
     .join(" / ");
   const origin: [string, React.ReactNode][] = [
-    ["Form", lead.form_label ?? (lead.form === "apply" ? "Apply form" : "Contact form")],
+    ["Form", formName(lead.form, lead.form_label)],
     ["Source", <SourceTag key="s" source={lead.source} />],
     ["Landed on", pageName(lead.landing_page)],
     ["Form sent from", pageName(lead.page)],
@@ -198,7 +198,7 @@ function EnquiryItem({ enquiry: e, first }: { enquiry: Enquiry; first?: boolean 
     <li className="rounded-xl border border-line bg-paper px-4 py-3 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-semibold">
-          {e.form_label ?? (e.form === "apply" ? "Apply form" : "Contact form")}
+          {formName(e.form, e.form_label)}
           {first && <span className="font-normal text-ink-soft"> · first enquiry</span>}
         </span>
         <span className="text-xs text-ink-soft">{formatDateTime(e.created_at)}</span>

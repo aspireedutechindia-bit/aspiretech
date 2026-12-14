@@ -8,11 +8,16 @@ import {
   BookOpenCheck,
   Globe,
   BriefcaseBusiness,
+  CalendarDays,
+  ClipboardList,
   Cog,
   GraduationCap,
   type LucideIcon,
   Plane,
+  Presentation,
+  Scale,
   Stethoscope,
+  TrendingUp,
 } from "lucide-react";
 
 export type MenuItem = { label: string; href: string; description: string; icon: LucideIcon };
@@ -39,9 +44,21 @@ export const admissionMenu: MenuItem[] = [
     icon: Stethoscope,
   },
   {
+    label: "Law (LLB)",
+    href: "/law-admission/",
+    description: "CLAT · MAH-LLB CET · 5 & 3-year LLB",
+    icon: Scale,
+  },
+  {
+    label: "BBA / BMS / BCA",
+    href: "/bba-admission/",
+    description: "MAH-BBA/BCA CET · SET · NPAT",
+    icon: Presentation,
+  },
+  {
     label: "Other programmes",
     href: "/other-admissions/",
-    description: "Pharmacy · Law · BBA/BCA · Nursing",
+    description: "Pharmacy · Nursing · Design · more",
     icon: GraduationCap,
   },
 ];
@@ -61,7 +78,7 @@ export const abroadMenu: MenuItem[] = [
   },
 ];
 
-/** Answer-style guides (src/data/guides.ts). */
+/** Answer-style guides (src/data/guides.ts), in the header menu, mobile menu and footer. */
 export const guideMenu: MenuItem[] = [
   {
     label: "Management quota",
@@ -74,5 +91,28 @@ export const guideMenu: MenuItem[] = [
     href: "/nri-admission/",
     description: "DASA · CIWG · NRI / OCI / PIO quota",
     icon: Globe,
+  },
+
+  {
+    label: "CAP round guide",
+    href: "/cap-round-guide/",
+    description: "Option form · documents · rounds",
+    icon: ClipboardList,
+  },
+  {
+    label: "Admission calendar 2027",
+    href: "/admission-calendar/",
+    description: "CET · JEE · NEET · CAP dates",
+    icon: CalendarDays,
+  },
+];
+
+/** Extra guides listed in the footer only, to keep the header menu short. */
+export const footerGuideMenu: MenuItem[] = [
+  {
+    label: "MBA after CAT / CET results",
+    href: "/mba-admission-after-results/",
+    description: "What to do once your score is out",
+    icon: TrendingUp,
   },
 ];

@@ -1,16 +1,39 @@
 import { ArrowRight, CalendarDays, Info } from "lucide-react";
 import Link from "next/link";
 
+import { AlertsSignup, type alertCourses } from "@/components/forms/alerts-signup";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { CtaBand } from "@/components/sections/cta-band";
 import { FaqSection } from "@/components/sections/faq-section";
 import { IncludedAndAudience, ProcessSteps } from "@/components/sections/inner/blocks";
 import { PageHero } from "@/components/sections/inner/page-hero";
+import { QuickAnswer } from "@/components/sections/inner/quick-answer";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { getProgramme, programmes } from "@/data/admissions";
 import { streams } from "@/data/colleges";
 
-/** Shared layout for the admission programme pages (MBA, engineering, medical, other). */
+/** Course pre-selected in the WhatsApp alerts sign-up on each programme page. */
+const alertCourse: Record<string, (typeof alertCourses)[number]> = {
+  "mba-admission": "MBA / MMS (CAT / MAH-CET)",
+  "engineering-admission": "Engineering (MHT-CET / JEE)",
+  "medical-admission": "Medical (NEET)",
+  "law-admission": "Law (CLAT / MAH-LLB CET)",
+  "bba-admission": "BBA / BMS / BCA",
+  "other-admissions": "Other course",
+};
+
+/** Guides linked under each programme's "typical admission year". */
+const dateGuides: Record<string, { href: string; label: string }[]> = {
+  "mba-admission": [
+    { href: "/mba-admission-after-results/", label: "What to do after your CAT / CET result" },
+    { href: "/cap-round-guide/", label: "How CAP rounds work" },
+  ],
+  "engineering-admission": [{ href: "/cap-round-guide/", label: "How CAP rounds work" }],
+  "law-admission": [{ href: "/cap-round-guide/", label: "How CAP rounds work" }],
+  "bba-admission": [{ href: "/cap-round-guide/", label: "How CAP rounds work" }],
+};
+
+/** Shared layout for the admission programme pages (MBA, engineering, medical, law, BBA, other). */
 export function ProgrammePage({ slug }: { slug: string }) {
   const p = getProgramme(slug);
   const others = programmes.filter((o) => o.slug !== slug);
@@ -40,11 +63,22 @@ export function ProgrammePage({ slug }: { slug: string }) {
         </ul>
       </PageHero>
 
+      {p.quick && (
+        <QuickAnswer answer={p.quick.answer} reviewed={p.quick.reviewed} facts={p.quick.facts} />
+      )}
+
       {/* Overview + eligibility */}
-      <section aria-labelledby="overview-title" className="section">
+      <section
+        aria-labelledby="overview-title"
+        className={p.quick ? "section pt-0 md:pt-4" : "section"}
+      >
         <div className="container-page grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div>
-            <SectionHeading id="overview-title" eyebrow="Overview" title="How admission works" />
+            <SectionHeading
+              id="overview-title"
+              eyebrow="Overview"
+              title={p.overviewTitle ?? "How admission works"}
+            />
             <div className="prose-body mt-6">
               {p.overview.map((para) => (
                 <p key={para.slice(0, 32)}>{para}</p>
@@ -147,6 +181,21 @@ export function ProgrammePage({ slug }: { slug: string }) {
               </li>
             ))}
           </ol>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+            {[
+              { href: "/admission-calendar/", label: "All 2027 exam and CAP dates" },
+              ...(dateGuides[p.slug] ?? []),
+            ].map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700"
+                >
+                  {l.label} <ArrowRight className="size-4" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -183,6 +232,12 @@ export function ProgrammePage({ slug }: { slug: string }) {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section aria-label="WhatsApp alerts" className="section bg-white pb-0 md:pb-0">
+        <div className="container-page max-w-4xl">
+          <AlertsSignup course={alertCourse[p.slug]} />
         </div>
       </section>
 

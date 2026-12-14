@@ -1,12 +1,15 @@
 "use client";
 
 import { ArrowRight, MapPin, Search } from "lucide-react";
+import Link from "next/link";
 import { useDeferredValue, useId, useState } from "react";
 
 import { ApplyButton } from "@/components/apply/apply-button";
 import {
   type College,
+  collegeHref,
   examsFor,
+  hasCollegePage,
   type Region,
   regionLabels,
   routeLabels,
@@ -122,7 +125,16 @@ export function CollegeDirectory({ streamKey, noun, feesLabel, capExams, college
             >
               <div className="flex items-start justify-between gap-3">
                 <h3 className="min-w-0 font-sans text-[1.0625rem] leading-snug font-bold break-words text-ink">
-                  {c.name}
+                  {hasCollegePage(c) ? (
+                    <Link
+                      href={collegeHref(streamKey, c.slug)}
+                      className="hover:text-brand-600 hover:underline"
+                    >
+                      {c.name}
+                    </Link>
+                  ) : (
+                    c.name
+                  )}
                 </h3>
                 <span
                   className={cn(
@@ -195,7 +207,16 @@ export function CollegeDirectory({ streamKey, noun, feesLabel, capExams, college
                 </p>
               )}
 
-              <div className="mt-auto pt-6">
+              <div className="mt-auto flex flex-col gap-2 pt-6">
+                {hasCollegePage(c) && (
+                  <Link
+                    href={collegeHref(streamKey, c.slug)}
+                    className="inline-flex h-11 w-full items-center justify-center rounded-full border border-line px-5 text-sm font-bold text-ink transition-colors hover:border-brand-500 hover:text-brand-600"
+                  >
+                    Fees, cut-off & admission
+                    <span className="sr-only">: {c.name}</span>
+                  </Link>
+                )}
                 <ApplyButton
                   college={c.slug}
                   className="group inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-brand-600 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-700"

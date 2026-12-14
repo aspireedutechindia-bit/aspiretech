@@ -18,6 +18,7 @@ import {
   filtersToQuery as toQuery,
   formatDate,
   formatDateTime,
+  formName,
   leadForms,
   leadStatuses,
   one,
@@ -247,14 +248,13 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                       {lead.phone}
                     </span>
                     <span className="mb-1.5 block truncate text-xs text-ink-soft">
-                      {lead.email}
-                      {lead.city ? ` · ${lead.city}` : ""}
+                      {[lead.email, lead.city].filter(Boolean).join(" · ")}
                     </span>
                     <ContactLinks name={lead.name} phone={lead.phone} email={lead.email} />
                   </td>
                   <td className="max-w-60 px-4 py-3">
                     <span className="block font-medium">
-                      {lead.form_label ?? (lead.form === "apply" ? "Apply form" : "Contact form")}
+                      {formName(lead.form, lead.form_label)}
                     </span>
                     {(lead.landing_page ?? lead.page) && (
                       <span className="block truncate text-xs text-ink-soft">

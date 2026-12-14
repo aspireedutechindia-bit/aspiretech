@@ -49,7 +49,12 @@ export const openStatuses: LeadStatus[] = [
 export const leadForms = [
   { value: "apply", label: "Apply form" },
   { value: "contact", label: "Contact form" },
+  { value: "alerts", label: "WhatsApp alerts" },
 ] as const;
+
+/** The form a lead came from: the label the page sent, or the form type's own name. */
+export const formName = (form: string, label: string | null) =>
+  label ?? leadForms.find((f) => f.value === form)?.label ?? "Contact form";
 
 /** Where the visitor came from, worked out when the lead is saved (src/lib/server/traffic.ts). */
 export const leadSources = [

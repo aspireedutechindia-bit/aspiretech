@@ -62,14 +62,16 @@ export function ContactLinks({
         <WhatsAppIcon className="size-4" aria-hidden />
         {size === "lg" && "WhatsApp"}
       </a>
-      <a
-        href={`mailto:${email}`}
-        className={cn(base, "bg-ink/5 text-ink hover:bg-ink/10")}
-        aria-label={`Email ${name}`}
-      >
-        <Mail className="size-4" aria-hidden />
-        {size === "lg" && "Email"}
-      </a>
+      {email && (
+        <a
+          href={`mailto:${email}`}
+          className={cn(base, "bg-ink/5 text-ink hover:bg-ink/10")}
+          aria-label={`Email ${name}`}
+        >
+          <Mail className="size-4" aria-hidden />
+          {size === "lg" && "Email"}
+        </a>
+      )}
     </div>
   );
 }

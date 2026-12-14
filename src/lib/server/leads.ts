@@ -7,6 +7,7 @@ import {
   isLeadStatus,
   type Lead,
   type LeadFilters,
+  leadForms,
   type LeadStatus,
   openStatuses,
   phoneKey,
@@ -70,7 +71,7 @@ export async function insertLead(input: LeadInput, ipHash: string) {
     input.form, // $2
     input.name, // $3
     input.phone, // $4
-    input.email.toLowerCase(), // $5
+    (input.email ?? "").toLowerCase(), // $5
     blankToNull(input.city), // $6
     blankToNull(input.course), // $7
     blankToNull(input.college), // $8
@@ -207,8 +208,7 @@ function whereClause(filters: LeadFilters, viewer: Viewer) {
   if (filters.status && isLeadStatus(filters.status)) add((p) => `l.status = ${p}`, filters.status);
   if (filters.course) add((p) => `l.course = ${p}`, filters.course);
   if (filters.quota) add((p) => `l.quota = ${p}`, filters.quota);
-  if (filters.form === "apply" || filters.form === "contact")
-    add((p) => `l.form = ${p}`, filters.form);
+  if (leadForms.some((f) => f.value === filters.form)) add((p) => `l.form = ${p}`, filters.form);
   if (filters.source) add((p) => `coalesce(l.source, 'Not recorded') = ${p}`, filters.source);
   if (filters.assigned === "none") clauses.push(`l.assigned_to IS NULL`);
   else if (filters.assigned && /^\d{1,9}$/.test(filters.assigned))
@@ -398,7 +398,7 @@ export async function dashboardStats(viewer: Viewer) {
       groupBy(`coalesce(l.source, 'Not recorded')`, 12),
       groupBy(`coalesce(l.course, 'Not given')`),
       groupBy(
-        `coalesce(l.form_label, CASE l.form WHEN 'apply' THEN 'Apply form' ELSE 'Contact form' END)`,
+        `coalesce(l.form_label, CASE l.form WHEN 'apply' THEN 'Apply form' WHEN 'alerts' THEN 'WhatsApp alerts' ELSE 'Contact form' END)`,
       ),
       groupBy(`coalesce(l.landing_page, l.page, 'Unknown')`),
       own !== null

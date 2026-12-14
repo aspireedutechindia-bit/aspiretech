@@ -6,10 +6,14 @@ const text = (max: number) => z.optional(z.string().check(z.trim(), z.maxLength(
 
 /** What /api/leads/ accepts. Mirrors the apply and contact form schemas, with hard limits. */
 export const leadInputSchema = z.object({
-  form: z.enum(["apply", "contact"]),
+  form: z.enum(["apply", "contact", "alerts"]),
   name: z.string().check(z.trim(), z.minLength(2), z.maxLength(120)),
   phone: z.string().check(z.trim(), z.regex(/^\+?[\d\s()-]{8,18}$/)),
-  email: z.string().check(z.trim(), z.maxLength(200), z.email()),
+  /** Required for the apply and contact forms (checked in the route); the WhatsApp alerts
+   * sign-up asks only for a name and number. */
+  email: z.optional(
+    z.union([z.literal(""), z.string().check(z.trim(), z.maxLength(200), z.email())]),
+  ),
   city: text(120),
   course: text(120),
   college: text(200),
