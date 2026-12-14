@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Apply for Admission — Merit & Management Quota",
   description:
-    "Apply for admission help for engineering, MBBS, MBA, law and BBA colleges in Pune, Mumbai and across India. Tell us your course and college — we'll call you.",
+    "Admission help for engineering, MBBS, MBA, law and BBA colleges in Pune, Mumbai and across India. Tell us your course and college — we'll call you back.",
   path: "/apply/",
 });
 

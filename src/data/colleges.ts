@@ -764,21 +764,6 @@ const medical: College[] = [
 // Brochure: top MBA / PGDM / MMS colleges of India (non-IIMs). Fees are for the whole programme.
 const mba: College[] = [
   {
-    slug: "jbims",
-    name: "Jamnalal Bajaj Institute of Management Studies (JBIMS)",
-    short: "JBIMS",
-    city: "Mumbai",
-    region: "Mumbai",
-    area: "Churchgate",
-    courses: ["MMS / MBA"],
-    exams: ["MAH-MBA CET", "CAT"],
-    route: "cap",
-    fees: "₹9 L total",
-    placement: "32 LPA",
-    cutoff: "99.97%",
-    workEx: "Not required",
-  },
-  {
     slug: "simsree",
     name: "Sydenham Institute of Management Studies, Research and Entrepreneurship Education (SIMSREE)",
     short: "SIMSREE",
@@ -1641,13 +1626,13 @@ export const streams: Stream[] = [
     programmeHref: "/mba-admission/",
     feesLabel: "Total fees",
     intro:
-      "Top MBA, PGDM and MMS colleges — JBIMS, SIBM, NMIMS, SPJIMR, XLRI, ISB and more — with total fees, placements, cut-offs and work-experience needs.",
+      "Top MBA, PGDM and MMS colleges — SIBM, NMIMS, SPJIMR, BITSoM, XLRI, ISB and more — with total fees, placements, cut-offs and work-experience needs.",
     seo: {
       title: "Top MBA Colleges — Fees, Placements & Cut-offs",
       description:
-        "Top MBA, PGDM and MMS colleges in Pune, Mumbai and across India — JBIMS, SIBM, NMIMS, SPJIMR, XLRI — with fees, placements and cut-offs. Apply for help.",
+        "Top MBA, PGDM and MMS colleges in Pune, Mumbai and across India — SIBM, NMIMS, SPJIMR, ISB, XLRI — with fees, placements and cut-offs. Apply for help.",
     },
-    featured: ["jbims", "sibm-pune", "scmhrd", "nmims-sbm", "spjimr", "pumba"],
+    featured: ["bits-som", "sibm-pune", "scmhrd", "nmims-sbm", "spjimr", "pumba"],
     colleges: mba,
   },
   {
@@ -1692,7 +1677,7 @@ export const streams: Stream[] = [
     seo: {
       title: "Top BBA & BMS Colleges in Pune & Mumbai",
       description:
-        "Top BBA and BMS colleges in Pune and Mumbai — NMIMS, Symbiosis, St. Xavier's, HR College, BMCC — with fees, placements and cut-offs. Apply for admission help.",
+        "Top BBA and BMS colleges in Pune and Mumbai — NMIMS, Symbiosis, St. Xavier's, HR College, BMCC — with fees, placements and cut-offs. Get admission help.",
     },
     featured: ["nmims-bba", "sicsr", "st-xaviers", "hr-college", "bmcc", "ness-wadia"],
     colleges: bba,
